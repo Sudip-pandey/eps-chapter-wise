@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 34 — 성희롱 및 성추행 예방</title>
+<title>Chapter-34-성희롱 및 성추행 예방</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 34 — 성희롱 및 성추행 예방</h1><div class="sub">यौन दुर्व्यवहार र यौन उत्पीडन रोकथाम • 총 22문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-34-성희롱 및 성추행 예방</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["마두: 그래요? 그런 의도는 아니었는데…….", "마두: 그래요? 그런 짜증을 내다는 아니었는데…….", "마두: 그래요? 그런 더럽다는 아니었는데…….", "마두: 그래요? 그런 창고는 아니었는데……."], "answer": "마두: 그래요? 그런 의도는 아니었는데…….", "exp": "सही वाक्य: “마두: 그래요? 그런 의도는 아니었는데…….” — अर्थ: “हो र? मेरो मनसाय त्यस्तो थिएन...”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "가해자", "options": ["쓸다", "피해자", "가끔", "성적 농담"], "answer": "피해자", "exp": "‘가해자’ (पीडक) को विपरीतार्थी ‘피해자’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "마두: 그래요? 그런 의도는 아니었는데…….\n__________", "options": ["어떤 경우에 농담이 성희롱이 될 수 있어요?", "성 인지 감수성이 뭐예요?", "진수: 다른 사람이 오해할 수 있는 농담은 안 하는 게 좋아요. 성적 농담은 아주 예민한 문제거든요.", "강연자: 우리는 직장에서 성 인지 감수성을 가지고 행동해야 됩니다."], "answer": "진수: 다른 사람이 오해할 수 있는 농담은 안 하는 게 좋아요. 성적 농담은 아주 예민한 문제거든요.", "exp": "प्रश्न: “마두: 그래요? 그런 의도는 아니었는데…….” (हो र? मेरो मनसाय त्यस्तो थिएन...) — सही जवाफ: “진수: 다른 사람이 오해할 수 있는 농담은 안 하는 게 좋아요. 성적 농담은 아주 예민한 문제거든요.” (अरूले गलत बुझ्न सक्ने ठट्टा नगर्नु नै राम्रो हो। यौनजन्य ठट्टा निकै संवेदनशील विषय हो।)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "나는 갑자기 찾아온 손님에 __________ 놀랐다.", "options": ["냉장 창고", "물류 창고", "깜짝", "가깝다"], "answer": "깜짝", "exp": "पूरा वाक्य: “나는 갑자기 찾아온 손님에 깜짝 놀랐다.” — ‘깜짝’ भनेको ‘झस्किएर’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________가 검찰에 고소장을 제출했다.", "options": ["피해자", "두다", "도구", "놀리다"], "answer": "피해자", "exp": "पूरा वाक्य: “피해자가 검찰에 고소장을 제출했다.” — ‘피해자’ भनेको ‘पीडित’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "마두: 그래요? 그런 __________는 아니었는데…….", "options": ["가깝다", "의도", "양성평등", "심하다"], "answer": "의도", "exp": "पूरा वाक्य: “마두: 그래요? 그런 의도는 아니었는데…….” — अर्थ: “हो र? मेरो मनसाय त्यस्तो थिएन...”। ‘의도’ भनेको ‘मनसाय’ हो।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "느끼다", "options": ["발생하다", "지내다", "도구", "흐느끼다"], "answer": "흐느끼다", "exp": "‘느끼다’ (महसुस गर्नु) को समानार्थी ‘흐느끼다’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "성 인지 감수성이 뭐예요?\n__________", "options": ["강연자: 우리는 직장에서 성 인지 감수성을 가지고 행동해야 됩니다.", "성 인지 감수성이 뭐예요?", "강연자: 상대방의 말이나 행동에 불쾌감을 느끼면 불쾌한 감정을 분명하게 표현하는 것이 중요합니다. 또한 성희롱이나 성추행을 당했을 때는 증거를 확보하고 신고해야 됩니다.", "성희롱이나 성추행을 당했을 때는 어떻게 해야 돼요?"], "answer": "성희롱이나 성추행을 당했을 때는 어떻게 해야 돼요?", "exp": "प्रश्न: “성 인지 감수성이 뭐예요?” (लैङ्गिक संवेदनशीलता भनेको के हो?) — सही जवाफ: “성희롱이나 성추행을 당했을 때는 어떻게 해야 돼요?” (यौन दुर्व्यवहार वा यौन उत्पीडन भोगेमा के गर्नुपर्छ?)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "현대 사회는 __________이 당연한 사회이다.", "options": ["모두", "윗분", "깨끗하다", "양성평등"], "answer": "양성평등", "exp": "पूरा वाक्य: “현대 사회는 양성평등이 당연한 사회이다.” — ‘양성평등’ भनेको ‘लैङ्गिक समानता’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "마두: 그래요? 그런 의도는 아니었는데……. 진수: 다른 사람이 오해할 수 있는 농담은 안 하는 게 좋아요. 성적 농담은 아주 예민한 문제거든요. 마두: 네, 앞으로는 조심할게요.", "options": ["한국의 산업 구조", "마두: 그래요? 그런 의도는 아니었는데…….", "아궁: 안녕하세요? 내일부터 창고 관리를 담당할 아궁이라고 합니다.", "자하라: 일하기 전에 먼저 청소부터 합시다."], "answer": "마두: 그래요? 그런 의도는 아니었는데…….", "exp": "पाठमा भएको वाक्य नै सही हो: “마두: 그래요? 그런 의도는 아니었는데…….” — अर्थ: “हो र? मेरो मनसाय त्यस्तो थिएन...”"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "상황", "options": ["아끼다", "곧", "사정", "이해하다"], "answer": "사정", "exp": "‘상황’ (अवस्था) सँग सम्बन्धित शब्द ‘사정’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["어떤 경우에 농담이 닦다이 될 수 있어요?", "어떤 경우에 농담이 열다이 될 수 있어요?", "어떤 경우에 농담이 가깝다이 될 수 있어요?", "어떤 경우에 농담이 성희롱이 될 수 있어요?"], "answer": "어떤 경우에 농담이 성희롱이 될 수 있어요?", "exp": "सही वाक्य: “어떤 경우에 농담이 성희롱이 될 수 있어요?” — अर्थ: “कुन अवस्थामा ठट्टा यौन दुर्व्यवहार हुन सक्छ?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________이 뭐예요?", "options": ["무섭다", "거부감", "힘내다", "성 인지 감수성"], "answer": "성 인지 감수성", "exp": "पूरा वाक्य: “성 인지 감수성이 뭐예요?” — अर्थ: “लैङ्गिक संवेदनशीलता भनेको के हो?”। ‘성 인지 감수성’ भनेको ‘लैङ्गिक संवेदनशीलता’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "진수: 마두 씨, 아까 유진 씨 표정이 많이 안 좋던데요. 마두: 네, 저는 친하게 생각해서 한 말인데 유진 씨가 화를 내서 깜짝 놀랐어요. 진수: 농담이지만 상대방이 불쾌감이나 수치심을 느끼면 성희롱이 될 수 있어요.", "options": ["진수: 마두 씨, 아까 유진 씨 표정이 많이 안 좋던데요.", "자하라 씨와 마두 씨는 무엇을 할 거예요?", "아궁: 네, 알겠습니다.", "부장님: 반갑습니다. 창고 관리를 해 봤어요?"], "answer": "진수: 마두 씨, 아까 유진 씨 표정이 많이 안 좋던데요.", "exp": "पाठमा भएको वाक्य नै सही हो: “진수: 마두 씨, 아까 유진 씨 표정이 많이 안 좋던데요.” — अर्थ: “माधु, अघि युजिनको अनुहार राम्रो देखिएन।”"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "의도", "options": ["당하다", "뜻", "성별 차이", "관리하다"], "answer": "뜻", "exp": "‘의도’ (मनसाय) को समानार्थी ‘뜻’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "느끼다", "options": ["부하", "아끼다", "흐느끼다", "수치심"], "answer": "흐느끼다", "exp": "‘느끼다’ (महसुस गर्नु) सँग सम्बन्धित शब्द ‘흐느끼다’ हो।"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "피해자", "options": ["가해자", "모두", "짜증을 내다", "도구"], "answer": "가해자", "exp": "‘피해자’ (पीडित) को विपरीतार्थी ‘가해자’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "상대방", "options": ["음란물", "이해하다", "상대편", "창고"], "answer": "상대편", "exp": "‘상대방’ (अर्को व्यक्ति) सँग सम्बन्धित शब्द ‘상대편’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["열다이 뭐예요?", "부장이 뭐예요?", "놀라다이 뭐예요?", "성 인지 감수성이 뭐예요?"], "answer": "성 인지 감수성이 뭐예요?", "exp": "सही वाक्य: “성 인지 감수성이 뭐예요?” — अर्थ: “लैङ्गिक संवेदनशीलता भनेको के हो?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "승규는 지수의 진한 향수 냄새에 __________이 들었다.", "options": ["윗분", "신고하다", "아까", "거부감"], "answer": "거부감", "exp": "पूरा वाक्य: “승규는 지수의 진한 향수 냄새에 거부감이 들었다.” — ‘거부감’ भनेको ‘घृणाको भावना’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "강연자: 성 인지 감수성이란 양성평등과 성별 차이를 이해하고, 일상생활에서 성차별적 언어나 행동을 알아차리는 것을 말합니다. 성 인지 감수성은 직장 내 성희롱을 예방할 수 있습니다. 강연자: 상대방의 말이나 행동에 불쾌감을 느끼면 불쾌한 감정을 분명하게 표현하는 것이 중요합니다. 또한 성희롱이나 성추행을 당했을 때는 증거를 확보하고 신고해야 됩니다. 성 인지 감수성이 뭐예요?", "options": ["강연자: 성 인지 감수성이란 양성평등과 성별 차이를 이해하고, 일상생활에서 성차별적 언어나 행동을 알아차리는 것을 말합니다. 성 인지 감수성은 직장 내 성희롱을 예방할 수 있습니다.", "한국의 산업 구조는 기술 혁신과 글로벌화에 따라 지속적으로 변화하고 있습니다. 과거에는 농업과 경공업 중심의 산업 구조였지만, 현재는 제조업과 서비스업 등 고부가가치 산업의 비중이 높아졌습니다.", "아미나 씨는 다른 사람과 함께 기숙사 방을 사용해요?", "내일 구내식당에서는 무슨 음식을 먹을 수 있어요?"], "answer": "강연자: 성 인지 감수성이란 양성평등과 성별 차이를 이해하고, 일상생활에서 성차별적 언어나 행동을 알아차리는 것을 말합니다. 성 인지 감수성은 직장 내 성희롱을 예방할 수 있습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “강연자: 성 인지 감수성이란 양성평등과 성별 차이를 이해하고, 일상생활에서 성차별적 언어나 행동을 알아차리는 것을 말합니다. 성 인지 감수성은 직장 내 성희롱을 예방할 수 있습니다.” — अर्थ: “लैङ्गिक संवेदनशीलता भनेको लैङ्गिक समानता र लैङ्गिक भिन्नता बुझ्नु र दैनिक जीवनमा विभेदजन्य भाषा वा व्यवहार थाहा पाउनु हो। लैङ्गिक संवेदनशीलताले कार्यस्थलमा यौन दुर्व्यवहार रोक्न सक्छ।”"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "어떤 경우에 농담이 성희롱이 될 수 있어요?\n__________", "options": ["강연자: 성 인지 감수성이란 양성평등과 성별 차이를 이해하고, 일상생활에서 성차별적 언어나 행동을 알아차리는 것을 말합니다. 성 인지 감수성은 직장 내 성희롱을 예방할 수 있습니다.", "성 인지 감수성이 뭐예요?", "어떤 경우에 농담이 성희롱이 될 수 있어요?", "진수 씨는 마두 씨에게 어떤 조언을 해 줬어요?"], "answer": "진수 씨는 마두 씨에게 어떤 조언을 해 줬어요?", "exp": "प्रश्न: “어떤 경우에 농담이 성희롱이 될 수 있어요?” (कुन अवस्थामा ठट्टा यौन दुर्व्यवहार हुन सक्छ?) — सही जवाफ: “진수 씨는 마두 씨에게 어떤 조언을 해 줬어요?” (जिन्सुले माधुलाई कस्तो सल्लाह दिए?)"}];
-const KEY='eps-quiz-ch34';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "상황", "options": ["자재", "증인", "사정", "발생하다"], "answer": "사정", "exp": "‘상황’ (अवस्था) सँग सम्बन्धित शब्द ‘사정’ हो।"}, {"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "의도", "options": ["특히", "뜻", "정리하다", "이해하다"], "answer": "뜻", "exp": "‘의도’ (मनसाय) सँग सम्बन्धित शब्द ‘뜻’ हो।"}, {"type": "관계있는 단어", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "알아차리다", "options": ["닦다", "놀리다", "특히", "알아채다"], "answer": "알아채다", "exp": "‘알아차리다’ (थाहा पाउनु) सँग सम्बन्धित शब्द ‘알아채다’ हो।"}, {"type": "반대말", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "피해자", "options": ["표정", "따르다", "가해자", "놀리다"], "answer": "가해자", "exp": "‘피해자’ (पीडित) को विपरीतार्थी ‘가해자’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________이 뭐예요?", "options": ["말다툼을 하다", "따르다", "작업대", "성 인지 감수성"], "answer": "성 인지 감수성", "exp": "पूरा वाक्य: “성 인지 감수성이 뭐예요?” — अर्थ: “लैङ्गिक संवेदनशीलता भनेको के हो?”। ‘성 인지 감수성’ भनेको ‘लैङ्गिक संवेदनशीलता’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________가 검찰에 고소장을 제출했다.", "options": ["사고가 나다", "피해자", "확보하다", "냉동 창고"], "answer": "피해자", "exp": "पूरा वाक्य: “피해자가 검찰에 고소장을 제출했다.” — ‘피해자’ भनेको ‘पीडित’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________이나 성추행을 당했을 때는 어떻게 해야 돼요?", "options": ["부하", "성희롱", "아끼다", "믿다"], "answer": "성희롱", "exp": "पूरा वाक्य: “성희롱이나 성추행을 당했을 때는 어떻게 해야 돼요?” — अर्थ: “यौन दुर्व्यवहार वा यौन उत्पीडन भोगेमा के गर्नुपर्छ?”। ‘성희롱’ भनेको ‘यौन दुर्व्यवहार’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "승규는 지수의 진한 향수 냄새에 __________이 들었다.", "options": ["도구", "거부감", "놀리다", "부장"], "answer": "거부감", "exp": "पूरा वाक्य: “승규는 지수의 진한 향수 냄새에 거부감이 들었다.” — ‘거부감’ भनेको ‘घृणाको भावना’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "나는 갑자기 찾아온 손님에 __________ 놀랐다.", "options": ["깜짝", "분명하다", "믿다", "덮개를 덮다"], "answer": "깜짝", "exp": "पूरा वाक्य: “나는 갑자기 찾아온 손님에 깜짝 놀랐다.” — ‘깜짝’ भनेको ‘झस्किएर’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "마두: 그래요? 그런 의도는 아니었는데……. 진수: 다른 사람이 오해할 수 있는 농담은 안 하는 게 좋아요. 성적 농담은 아주 예민한 문제거든요. 마두: 네, 앞으로는 조심할게요.", "options": ["아미나: 불편하지는 않지만 지켜야 되는 규칙이 있어요. 기숙사에서는 여러 사람이 함께 생활하잖아요.", "농업, 어업, 임업 등의 1차 산업은 한국의 전체 GDP에서 차지하는 비중이 상대적으로 낮지만, 국민의 기본생활에 필요한 농산물, 수산물, 임산물 등의 생산에서 여전히 중요한 역할을 하고 있습니다.", "마두: 그래요? 그런 의도는 아니었는데…….", "술과 함께하는 한국의 회식 문화에 익숙하지 않은 외국인 근로자들은 비슷한 문화권에서 온 근로자들끼리 별도의 모임을 열어서 음식과 차를 나누며 즐거운 회식을 하기도 합니다."], "answer": "마두: 그래요? 그런 의도는 아니었는데…….", "exp": "पाठमा भएको वाक्य नै सही हो: “마두: 그래요? 그런 의도는 아니었는데…….” — अर्थ: “हो र? मेरो मनसाय त्यस्तो थिएन...”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "어떤 경우에 농담이 성희롱이 될 수 있어요? 진수 씨는 마두 씨에게 어떤 조언을 해 줬어요? 강연자: 우리는 직장에서 성 인지 감수성을 가지고 행동해야 됩니다.", "options": ["아궁 씨 회사는 모임이 많아요?", "어떤 경우에 농담이 성희롱이 될 수 있어요?", "자하라: 작업장이 너무 엉망이네요. 냄새도 심하고요.", "회식 자리에서는 보통 업무와 관련된 대화보다는 개인적인 이야기나 취미, 일상생활에 관한 대화를 나눕니다. 이러한 한국의 회식 문화는 직장 내에서 구성원 간의 관계를 강화하고 팀워크를 다지는 중요한 사회적 활동입니다."], "answer": "어떤 경우에 농담이 성희롱이 될 수 있어요?", "exp": "पाठमा भएको वाक्य नै सही हो: “어떤 경우에 농담이 성희롱이 될 수 있어요?” — अर्थ: “कुन अवस्थामा ठट्टा यौन दुर्व्यवहार हुन सक्छ?”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "진수 씨는 마두 씨에게 어떤 조언을 해 줬어요?\n__________", "options": ["진수 씨는 마두 씨에게 어떤 조언을 해 줬어요?", "진수: 마두 씨, 아까 유진 씨 표정이 많이 안 좋던데요.", "강연자: 우리는 직장에서 성 인지 감수성을 가지고 행동해야 됩니다.", "성희롱이나 성추행을 당했을 때는 어떻게 해야 돼요?"], "answer": "강연자: 우리는 직장에서 성 인지 감수성을 가지고 행동해야 됩니다.", "exp": "प्रश्न: “진수 씨는 마두 씨에게 어떤 조언을 해 줬어요?” (जिन्सुले माधुलाई कस्तो सल्लाह दिए?) — सही जवाफ: “강연자: 우리는 직장에서 성 인지 감수성을 가지고 행동해야 됩니다.” (कार्यस्थलमा हामीले लैङ्गिक संवेदनशीलताका साथ व्यवहार गर्नुपर्छ।)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "성 인지 감수성이 뭐예요?\n__________", "options": ["강연자: 우리는 직장에서 성 인지 감수성을 가지고 행동해야 됩니다.", "성희롱이나 성추행을 당했을 때는 어떻게 해야 돼요?", "진수: 농담이지만 상대방이 불쾌감이나 수치심을 느끼면 성희롱이 될 수 있어요.", "진수 씨는 마두 씨에게 어떤 조언을 해 줬어요?"], "answer": "성희롱이나 성추행을 당했을 때는 어떻게 해야 돼요?", "exp": "प्रश्न: “성 인지 감수성이 뭐예요?” (लैङ्गिक संवेदनशीलता भनेको के हो?) — सही जवाफ: “성희롱이나 성추행을 당했을 때는 어떻게 해야 돼요?” (यौन दुर्व्यवहार वा यौन उत्पीडन भोगेमा के गर्नुपर्छ?)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "진수: 마두 씨, __________ 유진 씨 표정이 많이 안 좋던데요.", "options": ["닦다", "부장", "아까", "잘하다"], "answer": "아까", "exp": "पूरा वाक्य: “진수: 마두 씨, 아까 유진 씨 표정이 많이 안 좋던데요.” — अर्थ: “माधु, अघि युजिनको अनुहार राम्रो देखिएन।”। ‘아까’ भनेको ‘अघि’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "나는 시험지를 받고 __________들을 쭉 한번 훑어 보았다.", "options": ["두다", "격려하다", "증거", "문제"], "answer": "문제", "exp": "पूरा वाक्य: “나는 시험지를 받고 문제들을 쭉 한번 훑어 보았다.” — ‘문제’ भनेको ‘समस्या’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "강연자: 성 인지 감수성이란 양성평등과 성별 차이를 이해하고, 일상생활에서 성차별적 언어나 행동을 알아차리는 것을 말합니다. 성 인지 감수성은 직장 내 성희롱을 예방할 수 있습니다. 강연자: 상대방의 말이나 행동에 불쾌감을 느끼면 불쾌한 감정을 분명하게 표현하는 것이 중요합니다. 또한 성희롱이나 성추행을 당했을 때는 증거를 확보하고 신고해야 됩니다. 성 인지 감수성이 뭐예요?", "options": ["강연자: 성 인지 감수성이란 양성평등과 성별 차이를 이해하고, 일상생활에서 성차별적 언어나 행동을 알아차리는 것을 말합니다. 성 인지 감수성은 직장 내 성희롱을 예방할 수 있습니다.", "아궁 씨는 왜 기숙사로 이사하고 싶어 해요?", "아궁: 아미나 씨, 기숙사 생활이 어때요? 저도 기숙사로 이사하고 싶어요.", "한국의 산업 구조"], "answer": "강연자: 성 인지 감수성이란 양성평등과 성별 차이를 이해하고, 일상생활에서 성차별적 언어나 행동을 알아차리는 것을 말합니다. 성 인지 감수성은 직장 내 성희롱을 예방할 수 있습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “강연자: 성 인지 감수성이란 양성평등과 성별 차이를 이해하고, 일상생활에서 성차별적 언어나 행동을 알아차리는 것을 말합니다. 성 인지 감수성은 직장 내 성희롱을 예방할 수 있습니다.” — अर्थ: “लैङ्गिक संवेदनशीलता भनेको लैङ्गिक समानता र लैङ्गिक भिन्नता बुझ्नु र दैनिक जीवनमा विभेदजन्य भाषा वा व्यवहार थाहा पाउनु हो। लैङ्गिक संवेदनशीलताले कार्यस्थलमा यौन दुर्व्यवहार रोक्न सक्छ।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "진수: 마두 씨, 아까 유진 씨 표정이 많이 안 좋던데요. 마두: 네, 저는 친하게 생각해서 한 말인데 유진 씨가 화를 내서 깜짝 놀랐어요. 진수: 농담이지만 상대방이 불쾌감이나 수치심을 느끼면 성희롱이 될 수 있어요.", "options": ["아궁 씨는 내일부터 무슨 일을 할 거예요?", "한국의 무역은 부족한 천연자원은 수입하고, 이를 혁신적인 기술로 가공하여 고부가가치 제품을 만들어 수출하는 특성을 보입니다. 주요 수입 품목은 원유, 천연가스, 철강 원자재, 산업 기계 및 장비, 농산물 및 식료품 등이고, 주요 수출 품목은 반도체, 스마트폰, 자동차, 조선, 석유화학 제품, 배터리 등입니다. 한국과 무역을 가장 많이 하는 국가는 중국이며, 미국, 일본, 베트남 등이 그 뒤를 잇고 있습니다.", "진수: 마두 씨, 아까 유진 씨 표정이 많이 안 좋던데요.", "아궁: 아니요, 안 해 봤지만 열심히 하겠습니다."], "answer": "진수: 마두 씨, 아까 유진 씨 표정이 많이 안 좋던데요.", "exp": "पाठमा भएको वाक्य नै सही हो: “진수: 마두 씨, 아까 유진 씨 표정이 많이 안 좋던데요.” — अर्थ: “माधु, अघि युजिनको अनुहार राम्रो देखिएन।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "직장 내 성희롱은 성에 관련된 말과 행동으로 상대방에게 불쾌감이나 굴욕감 등을 주거나 고용상 불이익을 주는 등의 피해를 입히는 행위를 말합니다. 성희롱에는 음란한 농담, 외모에 대한 비유나 평가 등의 언어적 행위뿐만 아니라 음란한 사진이나 그림, 낙서 등을 게시하거나 보여 주는 등의 시각적 행위, 회식이나 야유회 자리에서 술을 따르도록 강요하는 행위 등이 모두 포함됩니다. 직장 내 성희롱이 발생하면, 절차에 따라 신고한 후 피해자는 보호하고 가해자는 적절히 조치해야 합니다. 가해자는 형사 처벌이나 손해배상과 같은 법적 처벌을 받게 될 뿐만 아니라 도덕적 비난이나 명예 손상과 같은 사회적 처벌을 받을 수 있습니다. 또한 직장에서는 경고나 감봉, 직위 해제, 해고 등과 같은 처벌을 받게 됩니다. 직장 내 성희롱을 예방하기 위해서는 서로 존중하고 예의를 지키며, 성적인 언어나 행동을 삼가야 합니다. 상대방의 동의 없이 성적인 언어나 행동으로 모욕하거나 불편하게 만드는 행위를 해서는 안 됩니다. 성희롱은 상대방의 인격과 존엄성을 침해하는 행위이며 이를 예방하는 것은 안전한 근무 환경을 조성하는 데 도움이 됩니다.", "options": ["아궁: 윗분들은 어떠세요?", "아미나: 왜요? 원룸에서 사는 게 안 좋아요?", "직장 내 성희롱은 성에 관련된 말과 행동으로 상대방에게 불쾌감이나 굴욕감 등을 주거나 고용상 불이익을 주는 등의 피해를 입히는 행위를 말합니다. 성희롱에는 음란한 농담, 외모에 대한 비유나 평가 등의 언어적 행위뿐만 아니라 음란한 사진이나 그림, 낙서 등을 게시하거나 보여 주는 등의 시각적 행위, 회식이나 야유회 자리에서 술을 따르도록 강요하는 행위 등이 모두 포함됩니다.", "무역 의존도가 높은 한국은 다양한 국가와 자유무역협정(FTA)을 체결하여 무역의 장벽을 줄이고, 글로벌 시장에서의 경쟁력을 강화하고 있습니다. 아울러 특정 산업에 대한 의존도를 낮추고, 새로운 시장으로 진출하고자 수출 다변화를 위해 지속적으로 노력하고 있습니다."], "answer": "직장 내 성희롱은 성에 관련된 말과 행동으로 상대방에게 불쾌감이나 굴욕감 등을 주거나 고용상 불이익을 주는 등의 피해를 입히는 행위를 말합니다. 성희롱에는 음란한 농담, 외모에 대한 비유나 평가 등의 언어적 행위뿐만 아니라 음란한 사진이나 그림, 낙서 등을 게시하거나 보여 주는 등의 시각적 행위, 회식이나 야유회 자리에서 술을 따르도록 강요하는 행위 등이 모두 포함됩니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “직장 내 성희롱은 성에 관련된 말과 행동으로 상대방에게 불쾌감이나 굴욕감 등을 주거나 고용상 불이익을 주는 등의 피해를 입히는 행위를 말합니다. 성희롱에는 음란한 농담, 외모에 대한 비유나 평가 등의 언어적 행위뿐만 아니라 음란한 사진이나 그림, 낙서 등을 게시하거나 보여 주는 등의 시각적 행위, 회식이나 야유회 자리에서 술을 따르도록 강요하는 행위 등이 모두 포함됩니다.” — अर्थ: “कार्यस्थलमा यौन दुर्व्यवहार भनेको यौन प्रकृतिका बोली वा कार्यद्वारा अर्को व्यक्तिलाई असजिलो वा अपमान महसुस गराउने वा रोजगारीमा बेफाइदा पुर्‍याउने कार्य हो। यौन दुर्व्यवहारमा अश्लील ठट्टा गर्ने वा कसैको रूपबारे तुलना वा टिप्पणी गर्ने जस्ता मौखिक कार्य मात्र होइन, अश्लील फोटो, चित्र वा भित्ते लेख देखाउने वा प्रदर्शन गर्ने, वा कम्पनी डिनर (hoesik) वा बाहिर जाँदा कसैलाई मदिरा हाल्न बाध्य पार्ने जस्ता दृश्य कार्य पनि पर्छन्।”"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "현대 사회는 __________이 당연한 사회이다.", "options": ["양성평등", "소리를 지르다", "잔소리하다", "창고 관리"], "answer": "양성평등", "exp": "पूरा वाक्य: “현대 사회는 양성평등이 당연한 사회이다.” — ‘양성평등’ भनेको ‘लैङ्गिक समानता’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "한숨 자고 나니 __________보다는 기분이 훨씬 좋아졌다.", "options": ["덮개를 덮다", "심하다", "따르다", "아까"], "answer": "아까", "exp": "पूरा वाक्य: “한숨 자고 나니 아까보다는 기분이 훨씬 좋아졌다.” — ‘아까’ भनेको ‘अघि’ हो।"}];
+const KEY='eps-reading-ch34';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

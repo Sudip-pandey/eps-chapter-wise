@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 2 — 생활용품</title>
+<title>Chapter-2-생활용품</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 2 — 생활용품</h1><div class="sub">दैनिक आवश्यक सामानहरू • 총 17문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-2-생활용품</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________을 씁니다.", "options": ["지갑", "옷장", "캄보디아", "우산"], "answer": "우산", "exp": "पूरा वाक्य: “우산을 씁니다.” — ‘우산’ भनेको ‘छाता’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________를 봅니다.", "options": ["무엇/뭐", "미얀마", "소파", "시계"], "answer": "시계", "exp": "पूरा वाक्य: “시계를 봅니다.” — ‘시계’ भनेको ‘घडी’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "이건 누구의 가방이에요?\n__________", "options": ["아, 저건 시계예요.", "아궁 씨, 이건 마두 씨의 가방이에요?", "이건 아궁 씨의 가족사진이에요?", "제시된 표현을 활용하여 대화해 보세요."], "answer": "이건 아궁 씨의 가족사진이에요?", "exp": "प्रश्न: “이건 누구의 가방이에요?” (यो कसको झोला हो?) — सही जवाफ: “이건 아궁 씨의 가족사진이에요?” (के यो आगुङको परिवारको फोटो हो?)"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["이건 누구의 컵이에요?", "이건 누구의 가방이에요?", "이건 누구의 저것이에요?", "이건 누구의 식당이에요?"], "answer": "이건 누구의 가방이에요?", "exp": "सही वाक्य: “이건 누구의 가방이에요?” — अर्थ: “यो कसको झोला हो?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "저건 뭐예요?\n__________", "options": ["아, 저건 시계예요.", "이건 달력이에요?", "이건 누구의 가방이에요?", "이건 뭐예요?"], "answer": "아, 저건 시계예요.", "exp": "प्रश्न: “저건 뭐예요?” (त्यो के हो?) — सही जवाफ: “아, 저건 시계예요.” (ओहो, त्यो घडी हो।)"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "'ㅜ'는 입술을 둥글게 하여 발음하고, 'ㅡ'는 입술을 평평하게 펴서 발음한다. 아궁 씨, 이건 마두 씨의 가방이에요? 아니요, 제 가방이에요.", "options": ["아니요. 저는 근로자입니다.", "칼로 씨는 학생입니까?", "'ㅜ'는 입술을 둥글게 하여 발음하고, 'ㅡ'는 입술을 평평하게 펴서 발음한다.", "아지자 씨는 어디에 있어요?"], "answer": "'ㅜ'는 입술을 둥글게 하여 발음하고, 'ㅡ'는 입술을 평평하게 펴서 발음한다.", "exp": "पाठमा भएको वाक्य नै सही हो: “'ㅜ'는 입술을 둥글게 하여 발음하고, 'ㅡ'는 입술을 평평하게 펴서 발음한다.” — अर्थ: “स्वर ‘ㅜ’ ओठ गोलो पारेर र ‘ㅡ’ ओठ फैलाएर उच्चारण गरिन्छ।”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________이에요.", "options": ["열쇠", "태국", "의자", "달력"], "answer": "달력", "exp": "पूरा वाक्य: “달력이에요.” — अर्थ: “यो पात्रो हो।”। ‘달력’ भनेको ‘पात्रो’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["이건 네이에요?", "이건 인도네시아이에요?", "이건 국적이에요?", "이건 달력이에요?"], "answer": "이건 달력이에요?", "exp": "सही वाक्य: “이건 달력이에요?” — अर्थ: “के यो पात्रो हो?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["스리랑카이에요.", "책상이에요.", "달력이에요.", "운전기사이에요."], "answer": "달력이에요.", "exp": "सही वाक्य: “달력이에요.” — अर्थ: “यो पात्रो हो।”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "휴지", "options": ["여기", "화장지", "침대", "거기"], "answer": "화장지", "exp": "‘휴지’ (ट्वाइलेट पेपर) सँग सम्बन्धित शब्द ‘화장지’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________를 사용합니다.", "options": ["베트남", "컴퓨터", "미용실", "어디"], "answer": "컴퓨터", "exp": "पूरा वाक्य: “컴퓨터를 사용합니다.” — ‘컴퓨터’ भनेको ‘कम्प्युटर’ हो।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "휴지", "options": ["우산", "부엌", "우체국", "화장지"], "answer": "화장지", "exp": "‘휴지’ (ट्वाइलेट पेपर) को समानार्थी ‘화장지’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "지시어로 묻고 대답할 수 있다. 유진 씨, 이건 뭐예요? 달력이에요.", "options": ["네팔 사람입니다.", "지시어로 묻고 대답할 수 있다.", "가: 어서 오세요. 뭐 찾으세요?", "나: 네, 반장님. 알겠습니다."], "answer": "지시어로 묻고 대답할 수 있다.", "exp": "पाठमा भएको वाक्य नै सही हो: “지시어로 묻고 대답할 수 있다.” — अर्थ: “म संकेतवाचक शब्द प्रयोग गरेर प्रश्न सोध्न र उत्तर दिन सक्छु।”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________을 씁니다.", "options": ["근로자", "빗", "안경", "이것"], "answer": "안경", "exp": "पूरा वाक्य: “안경을 씁니다.” — ‘안경’ भनेको ‘चश्मा’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________을 맙니다.", "options": ["경찰관", "냉장고", "연필", "가방"], "answer": "가방", "exp": "पूरा वाक्य: “가방을 맙니다.” — ‘가방’ भनेको ‘झोला’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "저건 뭐예요?\n__________", "options": ["나: 네, 반장님. 내일 뵙겠습니다.", "이건 뭐예요?", "저건 뭐예요?", "제시된 표현을 활용하여 대화해 보세요."], "answer": "제시된 표현을 활용하여 대화해 보세요.", "exp": "प्रश्न: “저건 뭐예요?” (त्यो के हो?) — सही जवाफ: “제시된 표현을 활용하여 대화해 보세요.” (दिइएका अभिव्यक्तिहरू प्रयोग गरेर बोल्ने अभ्यास गर्नुहोस्।)"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "저건 뭐예요? 아, 저건 시계예요. 이건 달력이에요?", "options": ["동작과 사물에 관한 어휘들을 말할 수 있다.", "저건 뭐예요?", "안녕하세요? 마두입니다.", "\"안녕하세요?\", \"안녕하십니까?\", \"안녕?\"은 인사하는 시간에 상관없이 아침, 점심, 저녁 언제든지 사용할 수 있습니다."], "answer": "저건 뭐예요?", "exp": "पाठमा भएको वाक्य नै सही हो: “저건 뭐예요?” — अर्थ: “त्यो के हो?”"}];
-const KEY='eps-quiz-ch2';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "휴지", "options": ["화장지", "이름", "소방관", "몽골"], "answer": "화장지", "exp": "‘휴지’ (ट्वाइलेट पेपर) सँग सम्बन्धित शब्द ‘화장지’ हो।"}, {"type": "빈칸", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "__________을 맙니다.", "options": ["소파", "거울", "가방", "연필"], "answer": "가방", "exp": "पूरा वाक्य: “가방을 맙니다.” — ‘가방’ भनेको ‘झोला’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "__________이에요.", "options": ["약국", "세탁기", "달력", "책상"], "answer": "달력", "exp": "पूरा वाक्य: “달력이에요.” — अर्थ: “यो पात्रो हो।”। ‘달력’ भनेको ‘पात्रो’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "__________을 씁니다.", "options": ["안경", "미얀마", "요리사", "기술자"], "answer": "안경", "exp": "पूरा वाक्य: “안경을 씁니다.” — ‘안경’ भनेको ‘चश्मा’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "이건 __________이에요?", "options": ["저것", "회사원", "연필", "달력"], "answer": "달력", "exp": "पूरा वाक्य: “이건 달력이에요?” — अर्थ: “के यो पात्रो हो?”। ‘달력’ भनेको ‘पात्रो’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________를 봅니다.", "options": ["시계", "네", "공무원", "미얀마"], "answer": "시계", "exp": "पूरा वाक्य: “시계를 봅니다.” — ‘시계’ भनेको ‘घडी’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________로 종이를 자릅니다.", "options": ["약국", "칼", "가위", "국적"], "answer": "가위", "exp": "पूरा वाक्य: “가위로 종이를 자릅니다.” — ‘가위’ भनेको ‘कैँची’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "아, 저건 __________예요.", "options": ["어느", "이것", "시계", "냉장고"], "answer": "시계", "exp": "पूरा वाक्य: “아, 저건 시계예요.” — अर्थ: “ओहो, त्यो घडी हो।”। ‘시계’ भनेको ‘घडी’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________를 사용합니다.", "options": ["컴퓨터", "라오스", "누구", "국적"], "answer": "컴퓨터", "exp": "पूरा वाक्य: “컴퓨터를 사용합니다.” — ‘컴퓨터’ भनेको ‘कम्प्युटर’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "지시어로 묻고 대답할 수 있다. 유진 씨, 이건 뭐예요? 달력이에요.", "options": ["나: 안녕하세요? 잘 부탁드립니다.", "아니요, 아지자 씨는 미용실에 있어요.", "지시어로 묻고 대답할 수 있다.", "저는 텔레비전을 봐요. 프엉 씨도 지금 텔레비전을 봐요?"], "answer": "지시어로 묻고 대답할 수 있다.", "exp": "पाठमा भएको वाक्य नै सही हो: “지시어로 묻고 대답할 수 있다.” — अर्थ: “म संकेतवाचक शब्द प्रयोग गरेर प्रश्न सोध्न र उत्तर दिन सक्छु।”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "이건 누구의 가방이에요? 이건 아궁 씨의 가족사진이에요? 제시된 표현을 활용하여 대화해 보세요.", "options": ["'도'는 명사와 결합하여 이미 있는 어떤 것에 다른 것이 추가적으로 포함됨을 나타낸다.", "이건 누구의 가방이에요?", "마두는 어느 나라 사람입니까?", "어느 나라 사람인지 묻고 대답할 수 있다."], "answer": "이건 누구의 가방이에요?", "exp": "पाठमा भएको वाक्य नै सही हो: “이건 누구의 가방이에요?” — अर्थ: “यो कसको झोला हो?”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "이건 뭐예요?\n__________", "options": ["아궁 씨, 이건 마두 씨의 가방이에요?", "마두 씨의 가족사진이에요.", "아니요, 제 가방이에요.", "달력이에요."], "answer": "마두 씨의 가족사진이에요.", "exp": "प्रश्न: “이건 뭐예요?” (यो के हो?) — सही जवाफ: “마두 씨의 가족사진이에요.” (यो मधुको परिवारको फोटो हो।)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "이건 아궁 씨의 가족사진이에요?\n__________", "options": ["나: 네, 반장님. 내일 뵙겠습니다.", "이건 아궁 씨의 가족사진이에요?", "제시된 표현을 활용하여 대화해 보세요.", "가: 지금 퇴근하세요? 조심해서 가요."], "answer": "제시된 표현을 활용하여 대화해 보세요.", "exp": "प्रश्न: “이건 아궁 씨의 가족사진이에요?” (के यो आगुङको परिवारको फोटो हो?) — सही जवाफ: “제시된 표현을 활용하여 대화해 보세요.” (दिइएका अभिव्यक्तिहरू प्रयोग गरेर बोल्ने अभ्यास गर्नुहोस्।)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "__________로 문을 엽니다.", "options": ["거실", "볼펜", "열쇠", "가족사진"], "answer": "열쇠", "exp": "पूरा वाक्य: “열쇠로 문을 엽니다.” — ‘열쇠’ भनेको ‘साँचो’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "아니요, 제 __________이에요.", "options": ["가위", "미용실", "기숙사", "가방"], "answer": "가방", "exp": "पूरा वाक्य: “아니요, 제 가방이에요.” — अर्थ: “होइन, यो मेरो झोला हो।”। ‘가방’ भनेको ‘झोला’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "이건 뭐예요? 마두 씨의 가족사진이에요. '의'는 '명사+의 명사'의 구조로 사용되는데 앞 명사가 뒤 명사의 소유주, 소속 기관임을 나타내거나 두 명사 간에 관계가 있음을 나타낸다. 대명사 '저, 나, 너'에 '의'가 결합하면 '제, 내, 네'의 형태로 주로 쓰인다.", "options": ["아니요, 닛차난 씨는 운동해요.", "이건 뭐예요?", "무엇을 하는지 묻고 대답할 수 있다.", "동작과 사물에 관한 어휘들을 말할 수 있다."], "answer": "이건 뭐예요?", "exp": "पाठमा भएको वाक्य नै सही हो: “이건 뭐예요?” — अर्थ: “यो के हो?”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "한국에서 알뜰하게 생필품을 구입하는 팁 대형 마트에서는 종종 '1+1, 2+1' 또는 '주말 특가'와 같은 할인 행사를 열어 식료품부터 생활용품까지 다양한 상품을 싸게 판매합니다. 마트에서 나누어 주는 전단지를 통해 할인 상품 및 할인 금액, 추천 상품 등 할인 행사에 대한 정보를 얻을 수 있습니다. 온라인 쇼핑몰을 통해서도 생필품을 싸게 구매할 수 있습니다. 온라인 쇼핑몰에서는 정기적으로 할인 행사를 하거나 할인 쿠폰을 제공합니다. 이를 활용하여 특정 상품을 싸게 구매하거나 추가 할인을 받을 수 있습니다.", "options": ["집에 있는 물건의 이름을 말할 수 있다.", "한국에서 알뜰하게 생필품을 구입하는 팁", "닛차난 씨는 어디에 있어요?", "마두는 어느 나라 사람입니까?"], "answer": "한국에서 알뜰하게 생필품을 구입하는 팁", "exp": "पाठमा भएको वाक्य नै सही हो: “한국에서 알뜰하게 생필품을 구입하는 팁” — अर्थ: “कोरियामा दैनिक आवश्यक सामानहरू सस्तोमा किन्ने तरिकाहरू”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "'ㅜ'는 입술을 둥글게 하여 발음하고, 'ㅡ'는 입술을 평평하게 펴서 발음한다. 아궁 씨, 이건 마두 씨의 가방이에요? 아니요, 제 가방이에요.", "options": ["어느 나라 사람입니까?", "아니요, 옷장은 없어요. 소파가 있어요.", "'ㅏ'는 입을 짝 벌려 발음하고, 'ㅓ'는 'ㅏ'보다 입을 조금 덜 벌려 발음한다. 'ㅗ'는 'ㅓ'보다 입을 덜 벌리고 입술을 앞으로 내밀어 둥그렇게 하여 발음한다.", "'ㅜ'는 입술을 둥글게 하여 발음하고, 'ㅡ'는 입술을 평평하게 펴서 발음한다."], "answer": "'ㅜ'는 입술을 둥글게 하여 발음하고, 'ㅡ'는 입술을 평평하게 펴서 발음한다.", "exp": "पाठमा भएको वाक्य नै सही हो: “'ㅜ'는 입술을 둥글게 하여 발음하고, 'ㅡ'는 입술을 평평하게 펴서 발음한다.” — अर्थ: “स्वर ‘ㅜ’ ओठ गोलो पारेर र ‘ㅡ’ ओठ फैलाएर उच्चारण गरिन्छ।”"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "마두 씨의 __________이에요.", "options": ["식탁", "가족사진", "책상", "텔레비전"], "answer": "가족사진", "exp": "पूरा वाक्य: “마두 씨의 가족사진이에요.” — अर्थ: “यो मधुको परिवारको फोटो हो।”। ‘가족사진’ भनेको ‘परिवारको फोटो’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "__________로 자릅니다.", "options": ["볼펜", "칼", "기숙사", "키르기스스탄"], "answer": "칼", "exp": "पूरा वाक्य: “칼로 자릅니다.” — ‘칼’ भनेको ‘कटर चक्कु’ हो।"}];
+const KEY='eps-reading-ch2';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

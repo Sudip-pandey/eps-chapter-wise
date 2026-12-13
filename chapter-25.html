@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 25 — 외국인 근로자 지원기관</title>
+<title>Chapter-25-외국인 근로자 지원기관</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 25 — 외국인 근로자 지원기관</h1><div class="sub">विदेशी कामदार सहायता केन्द्र • 총 12문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-25-외국인 근로자 지원기관</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["네, 맞습니다. 반이 인기상 10만 원/모든 참가자들에게 선물 증정 개 있는데 어느 반에서 공부하고 싶어요?", "네, 맞습니다. 반이 여러 개 있는데 어느 반에서 공부하고 싶어요?", "네, 맞습니다. 반이 반찬 개 있는데 어느 반에서 공부하고 싶어요?", "네, 맞습니다. 반이 작성하다 개 있는데 어느 반에서 공부하고 싶어요?"], "answer": "네, 맞습니다. 반이 여러 개 있는데 어느 반에서 공부하고 싶어요?", "exp": "सही वाक्य: “네, 맞습니다. 반이 여러 개 있는데 어느 반에서 공부하고 싶어요?” — अर्थ: “हो। धेरै कक्षाहरू छन्। तपाईं कुन कक्षामा पढ्न चाहनुहुन्छ?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "노래자랑 대회 신청은 언제까지예요?\n__________", "options": ["한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?", "아직 시간이 많으니까 걱정하지 마세요. 연습하면 괜찮을 거예요.", "두 사람은 무엇에 대해 이야기해요?", "제시된 표현을 활용하여 대화해 보세요."], "answer": "제시된 표현을 활용하여 대화해 보세요.", "exp": "प्रश्न: “노래자랑 대회 신청은 언제까지예요?” (गायन प्रतियोगितामा आवेदन दिने अन्तिम मिति कहिले हो?) — सही जवाफ: “제시된 표현을 활용하여 대화해 보세요.” (दिइएका अभिव्यक्तिहरू प्रयोग गरेर बोल्ने अभ्यास गर्नुहोस्।)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "방송국에서 신입 아나운서 __________ 공고를 냈다.", "options": ["모집", "환율이 내리다", "계좌 번호", "떨리다"], "answer": "모집", "exp": "पूरा वाक्य: “방송국에서 신입 아나운서 모집 공고를 냈다.” — ‘모집’ भनेको ‘भर्ना’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "좋아요. 한번 해 볼게요. 그럼 얼른 신청서 갖다줄게요. 내일까지 신청해야 되기 때문에 시간이 많지 않아요. 알겠습니다.", "options": ["네, 그런데 우편 요금이 얼마예요?", "좋아요. 한번 해 볼게요.", "네, 그렇지만 네팔에는 어머니날과 아버지의 날이 따로 있어요. 어버이날 이야기를 하니까 고향에 계시는 부모님이 보고 싶네요.", "다린두 씨는 소포를 어디로 보낼 거예요?"], "answer": "좋아요. 한번 해 볼게요.", "exp": "पाठमा भएको वाक्य नै सही हो: “좋아요. 한번 해 볼게요.” — अर्थ: “हुन्छ, म प्रयास गर्छु।”"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "프엉 씨는 어느 반을 신청하려고 해요?\n__________", "options": ["저는 많은 사람들 앞에서 노래를 안 해 봐서 좀 떨려요.", "제시된 표현을 활용하여 대화해 보세요.", "알겠습니다.", "아직 시간이 많으니까 걱정하지 마세요. 연습하면 괜찮을 거예요."], "answer": "제시된 표현을 활용하여 대화해 보세요.", "exp": "प्रश्न: “프엉 씨는 어느 반을 신청하려고 해요?” (फुओङ कुन कक्षामा आवेदन दिन चाहन्छिन्?) — सही जवाफ: “제시된 표현을 활용하여 대화해 보세요.” (दिइएका अभिव्यक्तिहरू प्रयोग गरेर बोल्ने अभ्यास गर्नुहोस्।)"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "실례합니다. 실례합니다. 시내로 가는 버스는 몇 번이에요? 405번 버스예요.", "options": ["실례합니다.", "네, 동료의 아기 돌잔치에 가 봤어요.", "네, 그런데 도장이 없는데요.", "이 소포를 캄보디아로 보내고 싶은데요."], "answer": "실례합니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “실례합니다.” — अर्थ: “माफ गर्नुहोस्।”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "네, 맞습니다. 반이 __________ 개 있는데 어느 반에서 공부하고 싶어요?", "options": ["포크", "방문 접수", "돈을 찾다", "여러"], "answer": "여러", "exp": "पूरा वाक्य: “네, 맞습니다. 반이 여러 개 있는데 어느 반에서 공부하고 싶어요?” — अर्थ: “हो। धेरै कक्षाहरू छन्। तपाईं कुन कक्षामा पढ्न चाहनुहुन्छ?”। ‘여러’ भनेको ‘धेरै’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "아직 시간이 많으니까 걱정하지 마세요. 연습하면 괜찮을 거예요.\n__________", "options": ["알겠습니다.", "실례합니다. 시내로 가는 버스는 몇 번이에요?", "제시된 표현을 활용하여 대화해 보세요.", "좋아요. 한번 해 볼게요."], "answer": "좋아요. 한번 해 볼게요.", "exp": "प्रश्न: “아직 시간이 많으니까 걱정하지 마세요. 연습하면 괜찮을 거예요.” (चिन्ता नगर्नुहोस्, अझै धेरै समय छ। अभ्यास गरे ठीक हुन्छ।) — सही जवाफ: “좋아요. 한번 해 볼게요.” (हुन्छ, म प्रयास गर्छु।)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "이것이 지금 내가 가진 돈의 __________이다.", "options": ["번호표를 뽑다", "접수 기간", "다", "서류"], "answer": "다", "exp": "पूरा वाक्य: “이것이 지금 내가 가진 돈의 다이다.” — ‘다’ भनेको ‘सबै’ हो।"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "맞다", "options": ["틀리다", "참가 분야", "출금", "달러"], "answer": "틀리다", "exp": "‘맞다’ (ठीक हुनु) को विपरीतार्थी ‘틀리다’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요? 네, 맞습니다. 반이 여러 개 있는데 어느 반에서 공부하고 싶어요? 중급반하고 토픽반을 다 신청할 수 있어요?", "options": ["한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?", "통장하고 체크 카드를 만들려고 왔는데요.", "소포 발송에 대해 묻고 대답할 수 있다.", "다린두 씨는 소포를 어디로 보낼 거예요?"], "answer": "한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?", "exp": "पाठमा भएको वाक्य नै सही हो: “한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?” — अर्थ: “म कोरियाली भाषा कक्षाका लागि आवेदन दिन आएको हुँ। अहिले आवेदन अवधि हो?”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "세계 지도를 보면 __________ 나라의 위치와 수도를 알 수 있다.", "options": ["젓가락", "남은 금액", "송금", "여러"], "answer": "여러", "exp": "पूरा वाक्य: “세계 지도를 보면 여러 나라의 위치와 수도를 알 수 있다.” — ‘여러’ भनेको ‘धेरै’ हो।"}];
-const KEY='eps-quiz-ch25';
+const QS=[{"type": "빈칸", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "이것이 지금 내가 가진 돈의 __________이다.", "options": ["특별하다", "남은 금액", "다", "환율이 오르다"], "answer": "다", "exp": "पूरा वाक्य: “이것이 지금 내가 가진 돈의 다이다.” — ‘다’ भनेको ‘सबै’ हो।"}, {"type": "빈칸", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "세계 지도를 보면 __________ 나라의 위치와 수도를 알 수 있다.", "options": ["방문", "모집 기간", "여러", "돈을 보내다"], "answer": "여러", "exp": "पूरा वाक्य: “세계 지도를 보면 여러 나라의 위치와 수도를 알 수 있다.” — ‘여러’ भनेको ‘धेरै’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "네, 맞습니다. 반이 __________ 개 있는데 어느 반에서 공부하고 싶어요?", "options": ["여러", "돈을 넣다", "마당", "증명"], "answer": "여러", "exp": "पूरा वाक्य: “네, 맞습니다. 반이 여러 개 있는데 어느 반에서 공부하고 싶어요?” — अर्थ: “हो। धेरै कक्षाहरू छन्। तपाईं कुन कक्षामा पढ्न चाहनुहुन्छ?”। ‘여러’ भनेको ‘धेरै’ हो।"}, {"type": "반대말", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "맞다", "options": ["상담을 받다", "계좌 이체", "틀리다", "이용하다"], "answer": "틀리다", "exp": "‘맞다’ (ठीक हुनु) को विपरीतार्थी ‘틀리다’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "방송국에서 신입 아나운서 __________ 공고를 냈다.", "options": ["정월대보름", "현금 인출기(ATM)", "복날", "모집"], "answer": "모집", "exp": "पूरा वाक्य: “방송국에서 신입 아나운서 모집 공고를 냈다.” — ‘모집’ भनेको ‘भर्ना’ हो।"}, {"type": "대화", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "제시된 표현을 활용하여 대화해 보세요.\n__________", "options": ["중급반하고 토픽반을 다 신청할 수 있어요?", "실례합니다.", "좋아요. 한번 해 볼게요.", "노래자랑 대회 신청은 언제까지예요?"], "answer": "실례합니다.", "exp": "प्रश्न: “제시된 표현을 활용하여 대화해 보세요.” (दिइएका अभिव्यक्तिहरू प्रयोग गरेर बोल्ने अभ्यास गर्नुहोस्।) — सही जवाफ: “실례합니다.” (माफ गर्नुहोस्।)"}, {"type": "대화", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "프엉 씨는 어느 반을 신청하려고 해요?\n__________", "options": ["두 사람은 무엇에 대해 이야기해요?", "제시된 표현을 활용하여 대화해 보세요.", "실례합니다.", "실례합니다. 시내로 가는 버스는 몇 번이에요?"], "answer": "제시된 표현을 활용하여 대화해 보세요.", "exp": "प्रश्न: “프엉 씨는 어느 반을 신청하려고 해요?” (फुओङ कुन कक्षामा आवेदन दिन चाहन्छिन्?) — सही जवाफ: “제시된 표현을 활용하여 대화해 보세요.” (दिइएका अभिव्यक्तिहरू प्रयोग गरेर बोल्ने अभ्यास गर्नुहोस्।)"}, {"type": "대화", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "네, 맞습니다. 반이 여러 개 있는데 어느 반에서 공부하고 싶어요?\n__________", "options": ["중급반하고 토픽반을 다 신청할 수 있어요?", "안녕하세요? 어떻게 오셨어요?", "노래자랑 대회 신청은 언제까지예요?", "좋아요. 한번 해 볼게요."], "answer": "중급반하고 토픽반을 다 신청할 수 있어요?", "exp": "प्रश्न: “네, 맞습니다. 반이 여러 개 있는데 어느 반에서 공부하고 싶어요?” (हो। धेरै कक्षाहरू छन्। तपाईं कुन कक्षामा पढ्न चाहनुहुन्छ?) — सही जवाफ: “중급반하고 토픽반을 다 신청할 수 있어요?” (के म मध्यम तहको कक्षा र TOPIK कक्षा दुवैमा आवेदन दिन सक्छु?)"}, {"type": "대화", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "두 사람은 무엇에 대해 이야기해요?\n__________", "options": ["그럼 중급반 신청할게요. 감사합니다.", "안녕하세요? 어떻게 오셨어요?", "노래자랑 대회 신청은 언제까지예요?", "저는 많은 사람들 앞에서 노래를 안 해 봐서 좀 떨려요."], "answer": "노래자랑 대회 신청은 언제까지예요?", "exp": "प्रश्न: “두 사람은 무엇에 대해 이야기해요?” (दुई जना केबारे कुरा गर्दै छन्?) — सही जवाफ: “노래자랑 대회 신청은 언제까지예요?” (गायन प्रतियोगितामा आवेदन दिने अन्तिम मिति कहिले हो?)"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "두 사람은 무엇에 대해 이야기해요? 노래자랑 대회 신청은 언제까지예요? 제시된 표현을 활용하여 대화해 보세요.", "options": ["과장님은 왜 한옥에서 살아요?", "두 사람은 무엇에 대해 이야기해요?", "여기 신분증과 500달러 있습니다.", "저울 위에 올려 주세요. 비행기로 보내시지요?"], "answer": "두 사람은 무엇에 대해 이야기해요?", "exp": "पाठमा भएको वाक्य नै सही हो: “두 사람은 무엇에 대해 이야기해요?” — अर्थ: “दुई जना केबारे कुरा गर्दै छन्?”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "프엉 씨는 어느 반을 신청하려고 해요? 제시된 표현을 활용하여 대화해 보세요. 한 단어에서 앞 음절의 홑받침은 모음으로 시작된 뒤 음절의 첫소리로 옮겨 발음한다.", "options": ["실례합니다. 여기 앉아도 돼요?", "프엉 씨는 어느 반을 신청하려고 해요?", "왕민 씨, 중국에서도 생일에 미역국을 먹어요?", "소포 발송에 대해 묻고 대답할 수 있다."], "answer": "프엉 씨는 어느 반을 신청하려고 해요?", "exp": "पाठमा भएको वाक्य नै सही हो: “프엉 씨는 어느 반을 신청하려고 해요?” — अर्थ: “फुओङ कुन कक्षामा आवेदन दिन चाहन्छिन्?”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "실례합니다. 시내로 가는 버스는 몇 번이에요?\n__________", "options": ["405번 버스예요.", "중급반하고 토픽반을 다 신청할 수 있어요?", "좋아요. 한번 해 볼게요.", "한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?"], "answer": "405번 버스예요.", "exp": "प्रश्न: “실례합니다. 시내로 가는 버스는 몇 번이에요?” (माफ गर्नुहोस्, सहर केन्द्र जाने बस कुन हो?) — सही जवाफ: “405번 버스예요.” (405 नम्बरको बस।)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "안녕하세요? 어떻게 오셨어요?\n__________", "options": ["실례합니다. 시내로 가는 버스는 몇 번이에요?", "한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?", "아직 시간이 많으니까 걱정하지 마세요. 연습하면 괜찮을 거예요.", "저는 많은 사람들 앞에서 노래를 안 해 봐서 좀 떨려요."], "answer": "한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?", "exp": "प्रश्न: “안녕하세요? 어떻게 오셨어요?” (नमस्कार! कसरी मद्दत गरूँ?) — सही जवाफ: “한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?” (म कोरियाली भाषा कक्षाका लागि आवेदन दिन आएको हुँ। अहिले आवेदन अवधि हो?)"}, {"type": "대화", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "아직 시간이 많으니까 걱정하지 마세요. 연습하면 괜찮을 거예요.\n__________", "options": ["한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?", "실례합니다. 시내로 가는 버스는 몇 번이에요?", "405번 버스예요.", "좋아요. 한번 해 볼게요."], "answer": "좋아요. 한번 해 볼게요.", "exp": "प्रश्न: “아직 시간이 많으니까 걱정하지 마세요. 연습하면 괜찮을 거예요.” (चिन्ता नगर्नुहोस्, अझै धेरै समय छ। अभ्यास गरे ठीक हुन्छ।) — सही जवाफ: “좋아요. 한번 해 볼게요.” (हुन्छ, म प्रयास गर्छु।)"}, {"type": "대화", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "디안 씨, 추석 때 외국인 근로자 노래자랑 대회가 있는데 나가 볼래요?\n__________", "options": ["실례합니다.", "저는 많은 사람들 앞에서 노래를 안 해 봐서 좀 떨려요.", "중급반하고 토픽반을 다 신청할 수 있어요?", "노래자랑 대회 신청은 언제까지예요?"], "answer": "저는 많은 사람들 앞에서 노래를 안 해 봐서 좀 떨려요.", "exp": "प्रश्न: “디안 씨, 추석 때 외국인 근로자 노래자랑 대회가 있는데 나가 볼래요?” (दिआन, Chuseok (चाड) मा विदेशी कामदारहरूको गायन प्रतियोगिता छ। सहभागी हुने?) — सही जवाफ: “저는 많은 사람들 앞에서 노래를 안 해 봐서 좀 떨려요.” (मैले पहिले धेरै मानिसअगाडि गाएको छैन, त्यसैले अलि आत्तिएको छु।)"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "좋아요. 한번 해 볼게요. 그럼 얼른 신청서 갖다줄게요. 내일까지 신청해야 되기 때문에 시간이 많지 않아요. 알겠습니다.", "options": ["집이 정말 예쁘네요. 집 구경 좀 해도 돼요?", "좋아요. 한번 해 볼게요.", "달러를 한국 돈으로 바꾸고 싶어요. 오늘 환율이 어떻게 돼요?", "그리고 모바일 뱅킹도 이용하고 싶은데 어떻게 해야 돼요?"], "answer": "좋아요. 한번 해 볼게요.", "exp": "पाठमा भएको वाक्य नै सही हो: “좋아요. 한번 해 볼게요.” — अर्थ: “हुन्छ, म प्रयास गर्छु।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "디안 씨, 추석 때 외국인 근로자 노래자랑 대회가 있는데 나가 볼래요? 저는 많은 사람들 앞에서 노래를 안 해 봐서 좀 떨려요. 아직 시간이 많으니까 걱정하지 마세요. 연습하면 괜찮을 거예요.", "options": ["디안 씨, 추석 때 외국인 근로자 노래자랑 대회가 있는데 나가 볼래요?", "이 소포를 캄보디아로 보내고 싶은데요.", "환전할 때 뭐가 필요해요?", "어서 오세요. 뭘 도와드릴까요?"], "answer": "디안 씨, 추석 때 외국인 근로자 노래자랑 대회가 있는데 나가 볼래요?", "exp": "पाठमा भएको वाक्य नै सही हो: “디안 씨, 추석 때 외국인 근로자 노래자랑 대회가 있는데 나가 볼래요?” — अर्थ: “दिआन, Chuseok (चाड) मा विदेशी कामदारहरूको गायन प्रतियोगिता छ। सहभागी हुने?”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "한 반만 신청할 수 있어요. 이번에는 중급반에서 공부하고 다음에 토픽반을 신청하세요. 그럼 중급반 신청할게요. 감사합니다. 프엉 씨는 왜 여기에 왔어요?", "options": ["한 반만 신청할 수 있어요. 이번에는 중급반에서 공부하고 다음에 토픽반을 신청하세요.", "그럼요. 날씨가 좋으니까 우리 마당에서 차를 마셔요.", "제시된 표현을 활용하여 대화해 보세요.", "안녕하세요? 신발 구경 좀 할게요."], "answer": "한 반만 신청할 수 있어요. 이번에는 중급반에서 공부하고 다음에 토픽반을 신청하세요.", "exp": "पाठमा भएको वाक्य नै सही हो: “한 반만 신청할 수 있어요. 이번에는 중급반에서 공부하고 다음에 토픽반을 신청하세요.” — अर्थ: “एउटा कक्षामा मात्र आवेदन दिन सकिन्छ। यस पटक मध्यम तहको कक्षामा पढ्नुहोस्, अर्को पटक TOPIK कक्षामा आवेदन दिनुहोस्।”"}, {"type": "대화", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "노래자랑 대회 신청은 언제까지예요?\n__________", "options": ["제시된 표현을 활용하여 대화해 보세요.", "실례합니다. 시내로 가는 버스는 몇 번이에요?", "네, 맞습니다. 반이 여러 개 있는데 어느 반에서 공부하고 싶어요?", "한국어 수업을 신청하러 왔는데요. 지금 신청 기간이지요?"], "answer": "제시된 표현을 활용하여 대화해 보세요.", "exp": "प्रश्न: “노래자랑 대회 신청은 언제까지예요?” (गायन प्रतियोगितामा आवेदन दिने अन्तिम मिति कहिले हो?) — सही जवाफ: “제시된 표현을 활용하여 대화해 보세요.” (दिइएका अभिव्यक्तिहरू प्रयोग गरेर बोल्ने अभ्यास गर्नुहोस्।)"}, {"type": "대화", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "프엉 씨는 왜 여기에 왔어요?\n__________", "options": ["노래자랑 대회 신청은 언제까지예요?", "실례합니다.", "프엉 씨는 어느 반을 신청하려고 해요?", "그럼 얼른 신청서 갖다줄게요. 내일까지 신청해야 되기 때문에 시간이 많지 않아요."], "answer": "프엉 씨는 어느 반을 신청하려고 해요?", "exp": "प्रश्न: “프엉 씨는 왜 여기에 왔어요?” (फुओङ किन यहाँ आइन्?) — सही जवाफ: “프엉 씨는 어느 반을 신청하려고 해요?” (फुओङ कुन कक्षामा आवेदन दिन चाहन्छिन्?)"}];
+const KEY='eps-reading-ch25';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

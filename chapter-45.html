@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 45 — 농작물 재배</title>
+<title>Chapter-45-농작물 재배</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 45 — 농작물 재배</h1><div class="sub">बाली खेती • 총 20문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-45-농작물 재배</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________를 오릅니다.", "options": ["되메우기", "사다리", "붉다", "급이기"], "answer": "사다리", "exp": "पूरा वाक्य: “사다리를 오릅니다.” — ‘사다리’ भनेको ‘भर्‍याङ’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "복숭아를 처음 따 보는데 어떻게 하면 돼요?\n__________", "options": ["주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.", "복숭아를 처음 따 보는데 어떻게 하면 돼요?", "먼저 복숭아 나뭇가지를 위로 올리세요. 그리고 초록색 복숭아는 따지 말고 붉은 복숭아만 따면 돼요.", "여기 보니까 울타리망 밑으로 들어온 것 같아요."], "answer": "먼저 복숭아 나뭇가지를 위로 올리세요. 그리고 초록색 복숭아는 따지 말고 붉은 복숭아만 따면 돼요.", "exp": "प्रश्न: “복숭아를 처음 따 보는데 어떻게 하면 돼요?” (मैले पहिलो पटक आरु टिपेको हुँ, कसरी गर्ने?) — सही जवाफ: “먼저 복숭아 나뭇가지를 위로 올리세요. 그리고 초록색 복숭아는 따지 말고 붉은 복숭아만 따면 돼요.” (पहिले आरुको हाँगा माथि उठाउनुहोस्। हरियो आरु नटिप्नुहोस्, रातो मात्र टिप्नुहोस्।)"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["그런데 복숭아를 손으로 따요?", "그런데 핸드 램머를 손으로 따요?", "그런데 메우다를 손으로 따요?", "그런데 짚를 손으로 따요?"], "answer": "그런데 복숭아를 손으로 따요?", "exp": "सही वाक्य: “그런데 복숭아를 손으로 따요?” — अर्थ: “ए, आरु हातले टिपिन्छ?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________ 한 송이에 얼마죠?", "options": ["구역", "포도", "균열이 생기다", "익다"], "answer": "포도", "exp": "पूरा वाक्य: “포도 한 송이에 얼마죠?” — ‘포도’ भनेको ‘अङ्गुर’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다. 복숭아를 처음 따 보는데 어떻게 하면 돼요? 먼저 복숭아 나뭇가지를 위로 올리세요. 그리고 초록색 복숭아는 따지 말고 붉은 복숭아만 따면 돼요.", "options": ["네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.", "주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.", "한국의 육류 소비", "반장님, 세척은 고압 분사기로 하면 되지요?"], "answer": "주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.", "exp": "पाठमा भएको वाक्य नै सही हो: “주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.” — अर्थ: “सप्ताहन्तमा पानी पर्ने भएकाले आज आरु टिपौँ।”"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["경운기를 처음 따 보는데 어떻게 하면 돼요?", "복숭아를 처음 따 보는데 어떻게 하면 돼요?", "블루베리를 처음 따 보는데 어떻게 하면 돼요?", "되메우기를 처음 따 보는데 어떻게 하면 돼요?"], "answer": "복숭아를 처음 따 보는데 어떻게 하면 돼요?", "exp": "सही वाक्य: “복숭아를 처음 따 보는데 어떻게 하면 돼요?” — अर्थ: “मैले पहिलो पटक आरु टिपेको हुँ, कसरी गर्ने?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "나르다", "options": ["벼를 베다", "따 먹다", "옮기다", "오이"], "answer": "옮기다", "exp": "‘나르다’ (बोक्नु) सँग सम्बन्धित शब्द ‘옮기다’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "네. 여기 __________도 넘어져서 다시 박아야겠어요.", "options": ["지주대", "배", "어서", "감자"], "answer": "지주대", "exp": "पूरा वाक्य: “네. 여기 지주대도 넘어져서 다시 박아야겠어요.” — अर्थ: “हुन्छ। आधार खम्बाहरू पनि ढलेका छन्, त्यसैले फेरि ठाउँमा राख्नुपर्छ।”। ‘지주대’ भनेको ‘आधार खम्बा’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "그런데 __________를 손으로 따요?", "options": ["장갑을 끼다", "되메우기", "농작물", "복숭아"], "answer": "복숭아", "exp": "पूरा वाक्य: “그런데 복숭아를 손으로 따요?” — अर्थ: “ए, आरु हातले टिपिन्छ?”। ‘복숭아’ भनेको ‘आरु’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.\n__________", "options": ["주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.", "여기 보니까 울타리망 밑으로 들어온 것 같아요.", "복숭아를 처음 따 보는데 어떻게 하면 돼요?", "사장님, 밭이 엉망이에요. 땅도 파이고 나뭇가지들도 다 부러졌어요."], "answer": "복숭아를 처음 따 보는데 어떻게 하면 돼요?", "exp": "प्रश्न: “주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.” (सप्ताहन्तमा पानी पर्ने भएकाले आज आरु टिपौँ।) — सही जवाफ: “복숭아를 처음 따 보는데 어떻게 하면 돼요?” (मैले पहिलो पटक आरु टिपेको हुँ, कसरी गर्ने?)"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "그런데 복숭아를 손으로 따요? 네. 익은 복숭아는 옆으로 살짝 돌리면 쉽게 딸 수 있어요. 복숭아에 털이 있으니까 장갑을 벗지 말고 꼭 끼고 따세요. 이렇게 따면 돼요?", "options": ["창고 안이 복잡해서 찾기 힘들 텐데 내가 다녀올게요.", "일주일에 한 번씩 소독해야 소들이 병에 걸리지 않아요. 소 이동시키고 다라 씨한테 청소 도구 좀 가져오게 하고, 프엉 씨는 소독할 준비를 좀 해 주세요. 다라 씨는 소독을 해 본 적이 없거든요.", "반장님, 수풀 때문에 작업하기 힘들 것 같아요. 물을 빼기 전에 굴착기로 수풀을 먼저 제거해야겠어요.", "그런데 복숭아를 손으로 따요?"], "answer": "그런데 복숭아를 손으로 따요?", "exp": "पाठमा भएको वाक्य नै सही हो: “그런데 복숭아를 손으로 따요?” — अर्थ: “ए, आरु हातले टिपिन्छ?”"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "나르다", "options": ["감자", "과일", "퍼내다", "옮기다"], "answer": "옮기다", "exp": "‘나르다’ (बोक्नु) को समानार्थी ‘옮기다’ हो।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "뽑다", "options": ["어서", "빼내다", "토끼", "케이블타이"], "answer": "빼내다", "exp": "‘뽑다’ (उखेल्नु) को समानार्थी ‘빼내다’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["네. 여기 잎사귀도 넘어져서 다시 박아야겠어요.", "네. 여기 잡초를 제거하다도 넘어져서 다시 박아야겠어요.", "네. 여기 지주대도 넘어져서 다시 박아야겠어요.", "네. 여기 트랙터도 넘어져서 다시 박아야겠어요."], "answer": "네. 여기 지주대도 넘어져서 다시 박아야겠어요.", "exp": "सही वाक्य: “네. 여기 지주대도 넘어져서 다시 박아야겠어요.” — अर्थ: “हुन्छ। आधार खम्बाहरू पनि ढलेका छन्, त्यसैले फेरि ठाउँमा राख्नुपर्छ।”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "그럼 망치하고 케이블타이도 같이 가져오세요.\n__________", "options": ["주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.", "맞아요. 그런데 복숭아를 손으로 세게 누르면 손자국이 남고 검은색으로 변하니까 조심해야 돼요.", "네. 여기 지주대도 넘어져서 다시 박아야겠어요.", "복숭아를 처음 따 보는데 어떻게 하면 돼요?"], "answer": "주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.", "exp": "प्रश्न: “그럼 망치하고 케이블타이도 같이 가져오세요.” (त्यसो भए हथौडा र केबल टाई पनि ल्याउनुहोस्।) — सही जवाफ: “주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.” (सप्ताहन्तमा पानी पर्ने भएकाले आज आरु टिपौँ।)"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "변하다", "options": ["딱딱하다", "달라지다", "펌프", "고압"], "answer": "달라지다", "exp": "‘변하다’ (बदलिनु) सँग सम्बन्धित शब्द ‘달라지다’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "사장님, 밭이 엉망이에요. 땅도 파이고 나뭇가지들도 다 부러졌어요. 이런, 밤에 고라니가 내려와서 열매와 잎사귀를 따 먹은 것 같네요. 여기 보니까 울타리망 밑으로 들어온 것 같아요.", "options": ["네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?", "체결 상태도 확인하고 타설 준비도 해야 되니까 하루이틀 정도는 기다려야 할걸요.", "이처럼 한국에서는 육류가 많이 소비되고 있지만, 최근 들어서는 건강과 환경 문제에 대한 관심이 증가하면서 채식주의자나 육류 소비를 줄이는 사람들이 늘고 있습니다. 이에 따라 식물성 고기나 비건 제품에 대한 수요도 증가하고 있습니다.", "사장님, 밭이 엉망이에요. 땅도 파이고 나뭇가지들도 다 부러졌어요."], "answer": "사장님, 밭이 엉망이에요. 땅도 파이고 나뭇가지들도 다 부러졌어요.", "exp": "पाठमा भएको वाक्य नै सही हो: “사장님, 밭이 엉망이에요. 땅도 파이고 나뭇가지들도 다 부러졌어요.” — अर्थ: “साहुज्यू, खेत अस्तव्यस्त छ। जमिन खनिएको छ र रूखका हाँगाहरू सबै भाँचिएका छन्।”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "나는 하루 종일 밭에서 __________를 땄다.", "options": ["양계", "농작물", "고추", "낫"], "answer": "고추", "exp": "पूरा वाक्य: “나는 하루 종일 밭에서 고추를 땄다.” — ‘고추’ भनेको ‘खुर्सानी’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "뽑다", "options": ["오리", "블루베리", "빼내다", "소를 다른 우방으로 이동시켜요."], "answer": "빼내다", "exp": "‘뽑다’ (उखेल्नु) सँग सम्बन्धित शब्द ‘빼내다’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________ 덩굴이 뻗어 담장을 타고 올라갔다.", "options": ["부드럽다", "호박", "살짝", "오이"], "answer": "호박", "exp": "पूरा वाक्य: “호박 덩굴이 뻗어 담장을 타고 올라갔다.” — ‘호박’ भनेको ‘फर्सी’ हो।"}];
-const KEY='eps-quiz-ch45';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "뽑다", "options": ["빼내다", "조사료", "너비", "수확하다"], "answer": "빼내다", "exp": "‘뽑다’ (उखेल्नु) सँग सम्बन्धित शब्द ‘빼내다’ हो।"}, {"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "나르다", "options": ["옮기다", "마스크를 쓰다", "돼지", "사료/먹이"], "answer": "옮기다", "exp": "‘나르다’ (बोक्नु) सँग सम्बन्धित शब्द ‘옮기다’ हो।"}, {"type": "관계있는 단어", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "변하다", "options": ["달라지다", "물을 뿌리다", "축사 청소는 어떻게 할까요?", "호박"], "answer": "달라지다", "exp": "‘변하다’ (बदलिनु) सँग सम्बन्धित शब्द ‘달라지다’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "__________를 줍니다.", "options": ["비료", "나누다", "오리", "따다"], "answer": "비료", "exp": "पूरा वाक्य: “비료를 줍니다.” — ‘비료’ भनेको ‘मल’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________를 탑니다.", "options": ["배", "농장", "바가지", "따다"], "answer": "배", "exp": "पूरा वाक्य: “배를 탑니다.” — ‘배’ भनेको ‘नासपाती’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________ 덩굴이 뻗어 담장을 타고 올라갔다.", "options": ["계량컵", "미루다", "호박", "양우"], "answer": "호박", "exp": "पूरा वाक्य: “호박 덩굴이 뻗어 담장을 타고 올라갔다.” — ‘호박’ भनेको ‘फर्सी’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________에서 일합니다.", "options": ["마스크를 쓰다", "농약을 뿌리다", "밭", "어서"], "answer": "밭", "exp": "पूरा वाक्य: “밭에서 일합니다.” — ‘밭’ भनेको ‘खेत’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________를 처음 따 보는데 어떻게 하면 돼요?", "options": ["주문량", "양돈", "복숭아", "귤"], "answer": "복숭아", "exp": "पूरा वाक्य: “복숭아를 처음 따 보는데 어떻게 하면 돼요?” — अर्थ: “मैले पहिलो पटक आरु टिपेको हुँ, कसरी गर्ने?”। ‘복숭아’ भनेको ‘आरु’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________ 한 송이에 얼마죠?", "options": ["감자", "씨앗을 뿌리다", "경운기", "포도"], "answer": "포도", "exp": "पूरा वाक्य: “포도 한 송이에 얼마죠?” — ‘포도’ भनेको ‘अङ्गुर’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "사장님, 밭이 엉망이에요. 땅도 파이고 나뭇가지들도 다 부러졌어요. 이런, 밤에 고라니가 내려와서 열매와 잎사귀를 따 먹은 것 같네요. 여기 보니까 울타리망 밑으로 들어온 것 같아요.", "options": ["네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?", "네, 해 보겠습니다. 그런데 배합 사료랑 조사료를 같이 주면 될까요?", "사장님, 밭이 엉망이에요. 땅도 파이고 나뭇가지들도 다 부러졌어요.", "그리고 반장님, 그동안 비가 많이 안 와서 저쪽은 흙이 딱딱하게 굳어 있어요."], "answer": "사장님, 밭이 엉망이에요. 땅도 파이고 나뭇가지들도 다 부러졌어요.", "exp": "पाठमा भएको वाक्य नै सही हो: “사장님, 밭이 엉망이에요. 땅도 파이고 나뭇가지들도 다 부러졌어요.” — अर्थ: “साहुज्यू, खेत अस्तव्यस्त छ। जमिन खनिएको छ र रूखका हाँगाहरू सबै भाँचिएका छन्।”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "그런데 복숭아를 손으로 따요? 네. 익은 복숭아는 옆으로 살짝 돌리면 쉽게 딸 수 있어요. 복숭아에 털이 있으니까 장갑을 벗지 말고 꼭 끼고 따세요. 이렇게 따면 돼요?", "options": ["그런데 복숭아를 손으로 따요?", "그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요.", "유수프 씨, 지금부터 철근을 결속해야 되는데 결속하는 방법은 알고 있죠?", "네, 지난번에 해 봤습니다. 가로 철근과 세로 철근이 만나는 교차점에 결속선을 묶으면 되죠?"], "answer": "그런데 복숭아를 손으로 따요?", "exp": "पाठमा भएको वाक्य नै सही हो: “그런데 복숭아를 손으로 따요?” — अर्थ: “ए, आरु हातले टिपिन्छ?”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.\n__________", "options": ["복숭아를 처음 따 보는데 어떻게 하면 돼요?", "여기 보니까 울타리망 밑으로 들어온 것 같아요.", "네. 여기 지주대도 넘어져서 다시 박아야겠어요.", "이렇게 따면 돼요?"], "answer": "복숭아를 처음 따 보는데 어떻게 하면 돼요?", "exp": "प्रश्न: “주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.” (सप्ताहन्तमा पानी पर्ने भएकाले आज आरु टिपौँ।) — सही जवाफ: “복숭아를 처음 따 보는데 어떻게 하면 돼요?” (मैले पहिलो पटक आरु टिपेको हुँ, कसरी गर्ने?)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "먼저 복숭아 나뭇가지를 위로 올리세요. 그리고 초록색 복숭아는 따지 말고 붉은 복숭아만 따면 돼요.\n__________", "options": ["이렇게 따면 돼요?", "그럼 망치하고 케이블타이도 같이 가져오세요.", "복숭아를 처음 따 보는데 어떻게 하면 돼요?", "그런데 복숭아를 손으로 따요?"], "answer": "그런데 복숭아를 손으로 따요?", "exp": "प्रश्न: “먼저 복숭아 나뭇가지를 위로 올리세요. 그리고 초록색 복숭아는 따지 말고 붉은 복숭아만 따면 돼요.” (पहिले आरुको हाँगा माथि उठाउनुहोस्। हरियो आरु नटिप्नुहोस्, रातो मात्र टिप्नुहोस्।) — सही जवाफ: “그런데 복숭아를 손으로 따요?” (ए, आरु हातले टिपिन्छ?)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "그럼 망치하고 __________도 같이 가져오세요.", "options": ["블루베리", "케이블타이", "변하다", "비닐하우스"], "answer": "케이블타이", "exp": "पूरा वाक्य: “그럼 망치하고 케이블타이도 같이 가져오세요.” — अर्थ: “त्यसो भए हथौडा र केबल टाई पनि ल्याउनुहोस्।”। ‘케이블타이’ भनेको ‘केबल टाई’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "네. 여기 __________도 넘어져서 다시 박아야겠어요.", "options": ["하천", "사료조", "지주대", "키우다"], "answer": "지주대", "exp": "पूरा वाक्य: “네. 여기 지주대도 넘어져서 다시 박아야겠어요.” — अर्थ: “हुन्छ। आधार खम्बाहरू पनि ढलेका छन्, त्यसैले फेरि ठाउँमा राख्नुपर्छ।”। ‘지주대’ भनेको ‘आधार खम्बा’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "그러네요. 울타리망을 튼튼한 것으로 다시 쳐야겠어요. 창고에 울타리망이 있는데 좀 갖다주세요. 네. 여기 지주대도 넘어져서 다시 박아야겠어요. 그럼 망치하고 케이블타이도 같이 가져오세요.", "options": ["소독이요? 지난주에 소독을 했는데요.", "그러네요. 울타리망을 튼튼한 것으로 다시 쳐야겠어요. 창고에 울타리망이 있는데 좀 갖다주세요.", "네, 다시 확인했어요.", "프엉 씨, 오후에는 축사 청소를 해야 돼요."], "answer": "그러네요. 울타리망을 튼튼한 것으로 다시 쳐야겠어요. 창고에 울타리망이 있는데 좀 갖다주세요.", "exp": "पाठमा भएको वाक्य नै सही हो: “그러네요. 울타리망을 튼튼한 것으로 다시 쳐야겠어요. 창고에 울타리망이 있는데 좀 갖다주세요.” — अर्थ: “ठिक हो, अझ बलियो जाली बार लगाउनुपर्छ। गोदाममा छ, गएर ल्याइदिनुहुन्छ?”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다. 복숭아를 처음 따 보는데 어떻게 하면 돼요? 먼저 복숭아 나뭇가지를 위로 올리세요. 그리고 초록색 복숭아는 따지 말고 붉은 복숭아만 따면 돼요.", "options": ["네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?", "주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.", "설치 작업이 끝나면 나한테 알려 주세요. 펌프가 잘 작동하는지 같이 확인하기로 해요.", "한국인의 육류 소비량은 지난 몇십 년 동안 크게 증가했습니다. 2023년에 처음으로 1인당 육류 소비량이 60kg을 넘어섰는데, 1인당 쌀 소비량(56.4kg)보다 많은 것입니다."], "answer": "주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.", "exp": "पाठमा भएको वाक्य नै सही हो: “주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.” — अर्थ: “सप्ताहन्तमा पानी पर्ने भएकाले आज आरु टिपौँ।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "스마트팜은 농업에 정보통신기술(ICT)을 접목하여 농작물을 효율적으로 관리하는 농업 시스템입니다. 스마트팜은 농작물의 생산성을 향상시키고 노동력을 절감하게 해 주며 친환경 농업을 실현하는 데 도움을 줍니다. 스마트팜은 딸기, 수박 등의 과일류부터 상추, 청경채 등의 채소류와 바질, 로즈마리 등의 허브류에 이르기까지 다양한 농작물을 재배하는 데 활용되고 있으며 미래 농업의 중요한 요소로 더욱 주목받고 있습니다. 스마트팜은 농작물의 성장 환경을 관리하기 위하여 센서와 네트워크 기술을 활용하고, 성장 조건을 최적화하기 위하여 빅데이터와 인공지능 기술을 활용합니다. 이와 같은 스마트팜 기술은 농작물의 수확량과 품질을 향상시키고 자원을 효율적으로 관리할 수 있도록 해 줍니다. 한국은 스마트팜 분야에서 빠르게 성장하고 있는 국가 중 하나입니다. 한국 정부는 스마트팜을 미래 농업의 핵심 분야로 인식하고, 다양한 정책으로 스마트팜의 보급과 발전을 지원하고 있습니다. 그 결과 스마트팜 기술이 빠르게 보급되고 있으며, 스마트팜 농업의 시장 규모도 2021년 이후 연평균 약 15% 정도의 성장률을 보일 정도로 크게 확대되었습니다.", "options": ["누수가 발생하지 않도록 잘 연결했지요?", "2022년 수산물 생산량을 기준으로 볼 때, 양식업은 어업을 추월하여 그 비중을 높여가고 있으며, 한국은 양식 생산량에 있어 전 세계 상위 10개국에 포함되어 있습니다. 한국에서는 연근해 양식업을 통하여 굴, 새우, 조개 등 다양한 수산물이 생산되고 있는데 영양소가 풍부한 해조류나 고품질의 어류 등 고부가가치의 수산물로 범위가 확대되고 있습니다.", "스마트팜은 농업에 정보통신기술(ICT)을 접목하여 농작물을 효율적으로 관리하는 농업 시스템입니다. 스마트팜은 농작물의 생산성을 향상시키고 노동력을 절감하게 해 주며 친환경 농업을 실현하는 데 도움을 줍니다. 스마트팜은 딸기, 수박 등의 과일류부터 상추, 청경채 등의 채소류와 바질, 로즈마리 등의 허브류에 이르기까지 다양한 농작물을 재배하는 데 활용되고 있으며 미래 농업의 중요한 요소로 더욱 주목받고 있습니다.", "또한 수조의 수질을 자동으로 조절하거나 센서를 통해 양식장의 환경 변화를 실시간으로 감지하는 등 다양한 기술이 도입되어 양식업의 효율성을 높이고 있습니다. 이뿐만 아니라 친환경 양식 방법을 개발하고, 양식장 주변의 환경 모니터링을 강화하는 등 미래 세대에 건강한 먹거리를 제공하기 위해 환경 보호와 자원 관리에도 힘을 쓰고 있습니다."], "answer": "스마트팜은 농업에 정보통신기술(ICT)을 접목하여 농작물을 효율적으로 관리하는 농업 시스템입니다. 스마트팜은 농작물의 생산성을 향상시키고 노동력을 절감하게 해 주며 친환경 농업을 실현하는 데 도움을 줍니다. 스마트팜은 딸기, 수박 등의 과일류부터 상추, 청경채 등의 채소류와 바질, 로즈마리 등의 허브류에 이르기까지 다양한 농작물을 재배하는 데 활용되고 있으며 미래 농업의 중요한 요소로 더욱 주목받고 있습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “스마트팜은 농업에 정보통신기술(ICT)을 접목하여 농작물을 효율적으로 관리하는 농업 시스템입니다. 스마트팜은 농작물의 생산성을 향상시키고 노동력을 절감하게 해 주며 친환경 농업을 실현하는 데 도움을 줍니다. 스마트팜은 딸기, 수박 등의 과일류부터 상추, 청경채 등의 채소류와 바질, 로즈마리 등의 허브류에 이르기까지 다양한 농작물을 재배하는 데 활용되고 있으며 미래 농업의 중요한 요소로 더욱 주목받고 있습니다.” — अर्थ: “स्मार्ट फार्मले बाली कुशलतापूर्वक व्यवस्थापन गर्न सूचना तथा सञ्चार प्रविधि (ICT) प्रयोग गर्छ। यसले उत्पादकत्व बढाउँछ, श्रम आवश्यकता घटाउँछ र वातावरणमैत्री खेती अभ्यासलाई बढावा दिन्छ। स्ट्रबेरी, तरबुजा र अन्य फलफूलदेखि सलाद र बोकचोयजस्ता तरकारी, यहाँसम्म कि तुलसी र रोजमेरीजस्ता जडीबुटीसम्म, स्मार्ट फार्म विभिन्न बाली उब्जाउन प्रयोग गरिन्छ। यसलाई भविष्यको कृषिको मुख्य अङ्गका रूपमा झन् मान्यता दिइँदै छ।”"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "지수는 남들 몰래 떡 하나를 __________ 입에 넣었다.", "options": ["메우다", "채우다", "살짝", "나르다"], "answer": "살짝", "exp": "पूरा वाक्य: “지수는 남들 몰래 떡 하나를 살짝 입에 넣었다.” — ‘살짝’ भनेको ‘हल्का रूपमा’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "나는 배가 고파서 삶은 __________ 두 알을 간식으로 먹었다.", "options": ["제자리", "감자", "호박", "분뇨"], "answer": "감자", "exp": "पूरा वाक्य: “나는 배가 고파서 삶은 감자 두 알을 간식으로 먹었다.” — ‘감자’ भनेको ‘आलु’ हो।"}];
+const KEY='eps-reading-ch45';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

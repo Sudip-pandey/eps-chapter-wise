@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 49 — 광물 자원 개발 생산</title>
+<title>Chapter-49-광물 자원 개발 생산</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 49 — 광물 자원 개발 생산</h1><div class="sub">खनिज स्रोत विकास र उत्पादन • 총 17문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-49-광물 자원 개발 생산</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "일손", "options": ["버럭을 골라내다", "손", "장선", "벌채지"], "answer": "손", "exp": "‘일손’ (कामदार) को समानार्थी ‘손’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "롱 노즈 플라이어 전선을 접속할 때는 먼저 안전장갑, 롱 노즈 플라이어, 자를 준비합니다. 전선을 접속하기 전에 안전을 위하여 안전장갑을 착용하고 전원에서 전선을 분리합니다. 전선이 전원에 연결된 상태에서 작업을 하거나 젖은 손으로 작업을 하면 감전 사고가 발생할 수 있기 때문에 위험합니다.", "options": ["선체 표면을 물로 깨끗하게 청소했지요?", "알겠습니다. 호스를 연결할 때 주의할 점이 있어요?", "롱 노즈 플라이어", "아, 네. 알겠습니다. 얼른 가서 체인톱이랑 말뚝 챙겨 오겠습니다."], "answer": "롱 노즈 플라이어", "exp": "पाठमा भएको वाक्य नै सही हो: “롱 노즈 플라이어” — अर्थ: “लामो चुच्चे प्लास”"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["갱구 오른쪽에 있어요.", "능률 오른쪽에 있어요.", "나무 밑동 지름의 2~3배 정도 거리에 원을 그려요. 오른쪽에 있어요.", "세우다 오른쪽에 있어요."], "answer": "갱구 오른쪽에 있어요.", "exp": "सही वाक्य: “갱구 오른쪽에 있어요.” — अर्थ: “सुरुङको प्रवेशद्वारको दायाँतिर छ।”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "선탄장에서는 큰 석탄을 부수고 불순물을 골라내야 돼요. 세척도 하고요. 내일까지 거기서 일하고 모레부터는 다시 4번 막장으로 오세요.\n__________", "options": ["과장님이 폭약을 설치하시죠? 과장님 모시고 올까요?", "그럼 기다리는 동안 버럭을 좀 골라내고 있을게요.", "갱구 오른쪽에 있어요.", "알겠습니다. 그런데 선탄장은 어디 있어요?"], "answer": "알겠습니다. 그런데 선탄장은 어디 있어요?", "exp": "प्रश्न: “선탄장에서는 큰 석탄을 부수고 불순물을 골라내야 돼요. 세척도 하고요. 내일까지 거기서 일하고 모레부터는 다시 4번 막장으로 오세요.” (कोइला धुने ठाउँमा ठूलो कोइला फुटाएर फोहोर छान्नुपर्छ। सफा पनि गर्नुपर्छ। भोलिसम्म त्यहाँ काम गरेर पर्सि 4 नम्बर खण्डमा फर्कनुहोस्।) — सही जवाफ: “알겠습니다. 그런데 선탄장은 어디 있어요?” (बुझें। तर कोइला धुने ठाउँ कहाँ छ?)"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "네, 석탄이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요. 그렇죠? 그러면 이번에는 폭약 설치 간격을 좀 좁게 해야 될 것 같네요. 과장님이 폭약을 설치하시죠? 과장님 모시고 올까요?", "options": ["알겠습니다. 조심해서 연결하겠습니다.", "양식업은 연근해 혹은 인근 연안에서 조개류, 해조류, 어류 등을 양식하는 산업으로, 해양 자원 관리 및 수산물 공급에서 중요한 역할을 담당하고 있습니다. 한국은 삼면이 바다로 둘러싸여 있어 양식업에 적합한 환경을 갖추고 있습니다.", "네, 석탄이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요.", "네. 체인톱을 챙겼지요? 참, 말뚝도 가져가야 돼요. 톱질을 하다 보면 나무가 움직일 수 있으니까요."], "answer": "네, 석탄이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요.", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 석탄이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요.” — अर्थ: “हुन्छ, कोइला झन्डै सबै निकालिसकेजस्तो छ। आज कोइलाका डल्ला निकै ठूला छन्, र फोहोर पनि धेरै छ।”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________이요? 거기서는 뭘 하면 돼요?", "options": ["챙기다", "갱구", "선탄장", "조재"], "answer": "선탄장", "exp": "पूरा वाक्य: “선탄장이요? 거기서는 뭘 하면 돼요?” — अर्थ: “कोइला धुने ठाउँ? त्यहाँ के गर्ने?”। ‘선탄장’ भनेको ‘कोइला धुने ठाउँ’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________ 오른쪽에 있어요.", "options": ["대각선", "갱구", "조재", "착암기"], "answer": "갱구", "exp": "पूरा वाक्य: “갱구 오른쪽에 있어요.” — अर्थ: “सुरुङको प्रवेशद्वारको दायाँतिर छ।”। ‘갱구’ भनेको ‘सुरुङको प्रवेशद्वार’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["알겠습니다. 그런데 비계기둥은 어디 있어요?", "알겠습니다. 그런데 벌채지은 어디 있어요?", "알겠습니다. 그런데 일손은 어디 있어요?", "알겠습니다. 그런데 선탄장은 어디 있어요?"], "answer": "알겠습니다. 그런데 선탄장은 어디 있어요?", "exp": "सही वाक्य: “알겠습니다. 그런데 선탄장은 어디 있어요?” — अर्थ: “बुझें। तर कोइला धुने ठाउँ कहाँ छ?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "김 씨는 광산에서 __________을 캐는 일을 한다.", "options": ["석탄", "일손", "뿌리", "안전 로프"], "answer": "석탄", "exp": "पूरा वाक्य: “김 씨는 광산에서 석탄을 캐는 일을 한다.” — ‘석탄’ भनेको ‘कोइला’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "달걀 물을 잘 저어야 계란말이에 __________가 생기지 않고 부드럽다.", "options": ["운재", "덩어리", "대각선", "골고루"], "answer": "덩어리", "exp": "पूरा वाक्य: “달걀 물을 잘 저어야 계란말이에 덩어리가 생기지 않고 부드럽다.” — ‘덩어리’ भनेको ‘डल्लो’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "과장님은 지금 식사 중이세요. 다른 막장의 지주가 흔들려서 다시 설치하느라고 점심을 못 드셨대요. 식사 끝나면 이쪽으로 오실 거예요.\n__________", "options": ["알겠습니다. 그런데 선탄장은 어디 있어요?", "과장님이 폭약을 설치하시죠? 과장님 모시고 올까요?", "왕민 씨, 이제 폭약을 설치해도 되겠지요?", "그럼 기다리는 동안 버럭을 좀 골라내고 있을게요."], "answer": "그럼 기다리는 동안 버럭을 좀 골라내고 있을게요.", "exp": "प्रश्न: “과장님은 지금 식사 중이세요. 다른 막장의 지주가 흔들려서 다시 설치하느라고 점심을 못 드셨대요. 식사 끝나면 이쪽으로 오실 거예요.” (ग्वाजाङनिम अहिले खाना खाँदै हुनुहुन्छ। अर्को खण्डमा टेवा हल्लिएकाले फेरि राख्नुपरेर खाना खान पाउनुभएन रे। खाइसकेपछि यता आउनुहुन्छ।) — सही जवाफ: “그럼 기다리는 동안 버럭을 좀 골라내고 있을게요.” (त्यसो भए पर्खंदा म केही फोहोर छान्छु।)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "스쿨버스는 10분 __________으로 학교 앞 정류장을 지난다.", "options": ["간격", "분사하다", "선수부", "조타실"], "answer": "간격", "exp": "पूरा वाक्य: “스쿨버스는 10분 간격으로 학교 앞 정류장을 지난다.” — ‘간격’ भनेको ‘अन्तराल’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "일손", "options": ["손", "매끄럽다", "권양기", "석회석"], "answer": "손", "exp": "‘일손’ (कामदार) सँग सम्बन्धित शब्द ‘손’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "알겠습니다. 그런데 __________은 어디 있어요?", "options": ["선탄장", "금이 가다", "띳장", "레일을 깔다"], "answer": "선탄장", "exp": "पूरा वाक्य: “알겠습니다. 그런데 선탄장은 어디 있어요?” — अर्थ: “बुझें। तर कोइला धुने ठाउँ कहाँ छ?”। ‘선탄장’ भनेको ‘कोइला धुने ठाउँ’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["안전 로프이요? 거기서는 뭘 하면 돼요?", "선탄장이요? 거기서는 뭘 하면 돼요?", "임시로이요? 거기서는 뭘 하면 돼요?", "면적이요? 거기서는 뭘 하면 돼요?"], "answer": "선탄장이요? 거기서는 뭘 하면 돼요?", "exp": "सही वाक्य: “선탄장이요? 거기서는 뭘 하면 돼요?” — अर्थ: “कोइला धुने ठाउँ? त्यहाँ के गर्ने?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "알겠습니다. 그런데 선탄장은 어디 있어요? 갱구 오른쪽에 있어요. 왕민 씨, 이제 폭약을 설치해도 되겠지요?", "options": ["한국의 산림 자원", "알겠습니다. 그런데 선탄장은 어디 있어요?", "설치 작업이 끝나면 나한테 알려 주세요. 펌프가 잘 작동하는지 같이 확인하기로 해요.", "오늘 새 양식장에 펌프를 설치하기로 했지요?"], "answer": "알겠습니다. 그런데 선탄장은 어디 있어요?", "exp": "पाठमा भएको वाक्य नै सही हो: “알겠습니다. 그런데 선탄장은 어디 있어요?” — अर्थ: “बुझें। तर कोइला धुने ठाउँ कहाँ छ?”"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "알겠습니다. 그런데 선탄장은 어디 있어요?\n__________", "options": ["그럼 기다리는 동안 버럭을 좀 골라내고 있을게요.", "갱구 오른쪽에 있어요.", "그렇죠? 그러면 이번에는 폭약 설치 간격을 좀 좁게 해야 될 것 같네요.", "과장님이 폭약을 설치하시죠? 과장님 모시고 올까요?"], "answer": "갱구 오른쪽에 있어요.", "exp": "प्रश्न: “알겠습니다. 그런데 선탄장은 어디 있어요?” (बुझें। तर कोइला धुने ठाउँ कहाँ छ?) — सही जवाफ: “갱구 오른쪽에 있어요.” (सुरुङको प्रवेशद्वारको दायाँतिर छ।)"}];
-const KEY='eps-quiz-ch49';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "일손", "options": ["손", "대각선", "간격", "함마(해머)"], "answer": "손", "exp": "‘일손’ (कामदार) सँग सम्बन्धित शब्द ‘손’ हो।"}, {"type": "빈칸", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "__________ 오른쪽에 있어요.", "options": ["분사하다", "권양기", "아랫부분", "갱구"], "answer": "갱구", "exp": "पूरा वाक्य: “갱구 오른쪽에 있어요.” — अर्थ: “सुरुङको प्रवेशद्वारको दायाँतिर छ।”। ‘갱구’ भनेको ‘सुरुङको प्रवेशद्वार’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "김 씨는 광산에서 __________을 캐는 일을 한다.", "options": ["석탄", "균열", "조재", "능률"], "answer": "석탄", "exp": "पूरा वाक्य: “김 씨는 광산에서 석탄을 캐는 일을 한다.” — ‘석탄’ भनेको ‘कोइला’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "농촌에서는 모내기를 할 때면 __________이 바빠진다.", "options": ["부식", "잎", "일손", "장선"], "answer": "일손", "exp": "पूरा वाक्य: “농촌에서는 모내기를 할 때면 일손이 바빠진다.” — ‘일손’ भनेको ‘कामदार’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "알겠습니다. 그런데 __________은 어디 있어요?", "options": ["아랫부분", "선탄장", "면적", "풀리다"], "answer": "선탄장", "exp": "पूरा वाक्य: “알겠습니다. 그런데 선탄장은 어디 있어요?” — अर्थ: “बुझें। तर कोइला धुने ठाउँ कहाँ छ?”। ‘선탄장’ भनेको ‘कोइला धुने ठाउँ’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "아버지는 평생을 탄광에서 __________로 일하셨다.", "options": ["광부", "선미부", "잔뿌리", "뿌리 가위"], "answer": "광부", "exp": "पूरा वाक्य: “아버지는 평생을 탄광에서 광부로 일하셨다.” — ‘광부’ भनेको ‘खानी मजदुर’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "그렇죠? 그러면 이번에는 폭약 설치 __________을 좀 좁게 해야 될 것 같네요.", "options": ["임시로", "간격", "띳장", "착암기"], "answer": "간격", "exp": "पूरा वाक्य: “그렇죠? 그러면 이번에는 폭약 설치 간격을 좀 좁게 해야 될 것 같네요.” — अर्थ: “हो र? त्यसो भए यस पटक विस्फोटक राख्दा प्रत्येक विस्फोटकबीचको अन्तराल छोटो बनाउनुपर्ला।”। ‘간격’ भनेको ‘अन्तराल’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________이요? 거기서는 뭘 하면 돼요?", "options": ["균열", "선탄장", "물기", "에어리스 스프레이 펌프"], "answer": "선탄장", "exp": "पूरा वाक्य: “선탄장이요? 거기서는 뭘 하면 돼요?” — अर्थ: “कोइला धुने ठाउँ? त्यहाँ के गर्ने?”। ‘선탄장’ भनेको ‘कोइला धुने ठाउँ’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "스쿨버스는 10분 __________으로 학교 앞 정류장을 지난다.", "options": ["에어리스 스프레이 건", "벌채지", "풀리다", "간격"], "answer": "간격", "exp": "पूरा वाक्य: “스쿨버스는 10분 간격으로 학교 앞 정류장을 지난다.” — ‘간격’ भनेको ‘अन्तराल’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "그다음 자를 이용하여 한쪽 전선의 끝부분에서 6cm 정도 되는 위치를 재고, 롱 노즈 플라이어를 사용하여 전선 피복을 벗깁니다. 그리고 다른 전선도 동일한 방법으로 피복을 벗깁니다. 다음으로 롱 노즈 플라이어를 사용하여 피복을 벗겨낸 두 개의 구리선을 트위스트 방식으로 묶습니다. 두 구리선은 간격이 생기지 않도록 촘촘하게 묶어야 하고, 다 묶은 뒤에는 구리선의 끝부분은 롱 노즈 플라이어를 사용하여 깔끔하게 고정시켜야 합니다. 반장님, 오늘도 4번 막장에서 작업하면 돼요?", "options": ["자야, 지금 손님 물건을 옮기고 있어?", "비계 기둥은 다 세웠어요?", "하우스키핑 카트가 안 움직여서요.", "그다음 자를 이용하여 한쪽 전선의 끝부분에서 6cm 정도 되는 위치를 재고, 롱 노즈 플라이어를 사용하여 전선 피복을 벗깁니다. 그리고 다른 전선도 동일한 방법으로 피복을 벗깁니다."], "answer": "그다음 자를 이용하여 한쪽 전선의 끝부분에서 6cm 정도 되는 위치를 재고, 롱 노즈 플라이어를 사용하여 전선 피복을 벗깁니다. 그리고 다른 전선도 동일한 방법으로 피복을 벗깁니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “그다음 자를 이용하여 한쪽 전선의 끝부분에서 6cm 정도 되는 위치를 재고, 롱 노즈 플라이어를 사용하여 전선 피복을 벗깁니다. 그리고 다른 전선도 동일한 방법으로 피복을 벗깁니다.” — अर्थ: “त्यसपछि रुलरले एउटा तारको छेउबाट लगभग 6 cm नापेर लामो चुच्चे प्लासले इन्सुलेसन ताछ्नुहोस्। अर्को तारमा पनि उही प्रक्रिया दोहोर्याउनुहोस्।”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요. 선탄장이요? 거기서는 뭘 하면 돼요? 선탄장에서는 큰 석탄을 부수고 불순물을 골라내야 돼요. 세척도 하고요. 내일까지 거기서 일하고 모레부터는 다시 4번 막장으로 오세요.", "options": ["아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.", "알겠습니다. 호스를 연결할 때 주의할 점이 있어요?", "네, 반장님. 알겠습니다.", "그러나 최근 몇 년간 한국의 조선업은 세계적인 경기 침체와 경쟁의 심화로 인해 다소 어려움을 겪고 있습니다. 이를 극복하고자 한국 조선업은 기술 혁신과 구조 개선을 통해 경쟁력을 강화하는 등 조선 선두국의 입지를 유지하기 위한 노력을 끊임없이 하고 있습니다."], "answer": "아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.", "exp": "पाठमा भएको वाक्य नै सही हो: “아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.” — अर्थ: “हुँदैन, तपाईं र झाङवेई कोइला धुने ठाउँमा जानुहोस्। भोलि कोइला पठाउनुपर्ने भएकाले कामदार अझ चाहियो रे।”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "알겠습니다. 그런데 선탄장은 어디 있어요?\n__________", "options": ["반장님, 오늘도 4번 막장에서 작업하면 돼요?", "알겠습니다. 그런데 선탄장은 어디 있어요?", "아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.", "갱구 오른쪽에 있어요."], "answer": "갱구 오른쪽에 있어요.", "exp": "प्रश्न: “알겠습니다. 그런데 선탄장은 어디 있어요?” (बुझें। तर कोइला धुने ठाउँ कहाँ छ?) — सही जवाफ: “갱구 오른쪽에 있어요.” (सुरुङको प्रवेशद्वारको दायाँतिर छ।)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "반장님, 오늘도 4번 막장에서 작업하면 돼요?\n__________", "options": ["그렇죠? 그러면 이번에는 폭약 설치 간격을 좀 좁게 해야 될 것 같네요.", "아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.", "그럼 기다리는 동안 버럭을 좀 골라내고 있을게요.", "알겠습니다. 그런데 선탄장은 어디 있어요?"], "answer": "아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.", "exp": "प्रश्न: “반장님, 오늘도 4번 막장에서 작업하면 돼요?” (बान्जाङनिम, आज पनि 4 नम्बर खण्डमा काम गरे हुन्छ?) — सही जवाफ: “아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.” (हुँदैन, तपाईं र झाङवेई कोइला धुने ठाउँमा जानुहोस्। भोलि कोइला पठाउनुपर्ने भएकाले कामदार अझ चाहियो रे।)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "네, __________이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요.", "options": ["밑받침 철물", "인차", "석탄", "띳장"], "answer": "석탄", "exp": "पूरा वाक्य: “네, 석탄이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요.” — अर्थ: “हुन्छ, कोइला झन्डै सबै निकालिसकेजस्तो छ। आज कोइलाका डल्ला निकै ठूला छन्, र फोहोर पनि धेरै छ।”। ‘석탄’ भनेको ‘कोइला’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "달걀 물을 잘 저어야 계란말이에 __________가 생기지 않고 부드럽다.", "options": ["동글다", "에어리스 스프레이 펌프", "변색", "덩어리"], "answer": "덩어리", "exp": "पूरा वाक्य: “달걀 물을 잘 저어야 계란말이에 덩어리가 생기지 않고 부드럽다.” — ‘덩어리’ भनेको ‘डल्लो’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "알겠습니다. 그런데 선탄장은 어디 있어요? 갱구 오른쪽에 있어요. 왕민 씨, 이제 폭약을 설치해도 되겠지요?", "options": ["알겠습니다. 그런데 선탄장은 어디 있어요?", "반장님, 세척은 고압 분사기로 하면 되지요?", "새롭게 조성된 울창한 산림은 목재와 임산물을 제공해 줄 뿐만 아니라 다양한 동식물의 서식지가 되어 생물 다양성을 풍부하게 하고 있습니다. 또한 이산화탄소를 흡수하여 대기의 질을 개선하는 역할을 하기 때문에 기후 변화에 대처하는 데도 도움을 줍니다. 최근에는 휴양, 관광, 스포츠, 레크리에이션 등의 공간으로도 활용되고 있습니다.", "네, 맞아요. 내가 수평을 확인하는 동안 칼로 씨는 띳장 작업을 마무리해 주세요. 밑동잡이는 함께 설치합시다. 안전 로프하고 가새도 설치해야 되니까 작업을 서두르죠."], "answer": "알겠습니다. 그런데 선탄장은 어디 있어요?", "exp": "पाठमा भएको वाक्य नै सही हो: “알겠습니다. 그런데 선탄장은 어디 있어요?” — अर्थ: “बुझें। तर कोइला धुने ठाउँ कहाँ छ?”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "네, 석탄이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요. 그렇죠? 그러면 이번에는 폭약 설치 간격을 좀 좁게 해야 될 것 같네요. 과장님이 폭약을 설치하시죠? 과장님 모시고 올까요?", "options": ["아름다운 자연 경관을 즐기기에 좋은 곳으로는 제주도와 설악산이 있습니다. 제주도는 한국에서 가장 큰 섬으로 멋진 해변과 한국에서 가장 높은 한라산의 위엄이 한데 어우러져 독특한 아름다움을 선사합니다. 설악산은 계절에 따라 다양한 모습을 보여 주는 웅장한 산으로 다양한 등산로가 있어 등산객들에게 인기가 있습니다.", "네, 석탄이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요.", "네, 체인톱이랑 말뚝을 챙기겠습니다. 토막 내기도 벌채지에서 해요?", "자, 그물을 끌어올렸으니까 이제 세척을 시작합시다."], "answer": "네, 석탄이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요.", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 석탄이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요.” — अर्थ: “हुन्छ, कोइला झन्डै सबै निकालिसकेजस्तो छ। आज कोइलाका डल्ला निकै ठूला छन्, र फोहोर पनि धेरै छ।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "롱 노즈 플라이어 전선을 접속할 때는 먼저 안전장갑, 롱 노즈 플라이어, 자를 준비합니다. 전선을 접속하기 전에 안전을 위하여 안전장갑을 착용하고 전원에서 전선을 분리합니다. 전선이 전원에 연결된 상태에서 작업을 하거나 젖은 손으로 작업을 하면 감전 사고가 발생할 수 있기 때문에 위험합니다.", "options": ["롱 노즈 플라이어", "조타실 쪽입니다.", "한국은 세계적으로 유명한 조선업 국가 중 하나로, 대형 선박 및 특수 선박을 건조하는 데 있어 높은 기술을 갖추고 있습니다. 한국의 조선업은 1970년대에 정부 주도의 핵심 산업으로 시작되어, 세계적인 경쟁력을 갖추고 있습니다. 한국에는 현대중공업, 삼성중공업, 대우조선해양 등과 같은 세계적인 조선업체들이 있는데, 이들은 전 세계 대형 선박 건조 분야에서 높은 시장 점유율을 차지하고 있습니다.", "인간에게 다양한 혜택을 주는 산림을 보호하기 위해서는 불법 벌목을 방지하고, 산불 안전 수칙을 준수하여 산불을 예방하는 것이 중요합니다. 그럼에도 산불이 나면 피해를 최소화할 수 있도록 신속하게 대응하는 것도 잊어서는 안 됩니다. 이러한 노력이 있어야만 산림의 다양한 가치와 기능을 유지할 수 있고 미래 세대에 건강한 산림을 남길 수 있습니다."], "answer": "롱 노즈 플라이어", "exp": "पाठमा भएको वाक्य नै सही हो: “롱 노즈 플라이어” — अर्थ: “लामो चुच्चे प्लास”"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "아니요, 왕민 씨하고 장웨이 씨는 __________으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.", "options": ["선탄장", "지주를 세우다", "집재장", "막장/채광장"], "answer": "선탄장", "exp": "पूरा वाक्य: “아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.” — अर्थ: “हुँदैन, तपाईं र झाङवेई कोइला धुने ठाउँमा जानुहोस्। भोलि कोइला पठाउनुपर्ने भएकाले कामदार अझ चाहियो रे।”। ‘선탄장’ भनेको ‘कोइला धुने ठाउँ’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "__________에서는 큰 석탄을 부수고 불순물을 골라내야 돼요. 세척도 하고요. 내일까지 거기서 일하고 모레부터는 다시 4번 막장으로 오세요.", "options": ["석회석", "에어리스 스프레이 펌프", "아랫부분", "선탄장"], "answer": "선탄장", "exp": "पूरा वाक्य: “선탄장에서는 큰 석탄을 부수고 불순물을 골라내야 돼요. 세척도 하고요. 내일까지 거기서 일하고 모레부터는 다시 4번 막장으로 오세요.” — अर्थ: “कोइला धुने ठाउँमा ठूलो कोइला फुटाएर फोहोर छान्नुपर्छ। सफा पनि गर्नुपर्छ। भोलिसम्म त्यहाँ काम गरेर पर्सि 4 नम्बर खण्डमा फर्कनुहोस्।”। ‘선탄장’ भनेको ‘कोइला धुने ठाउँ’ हो।"}];
+const KEY='eps-reading-ch49';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

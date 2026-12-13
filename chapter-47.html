@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 47 — 연안 어업과 양식</title>
+<title>Chapter-47-연안 어업과 양식</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 47 — 연안 어업과 양식</h1><div class="sub">तटीय मत्स्य व्यवसाय र मत्स्यपालन • 총 17문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-47-연안 어업과 양식</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요. 알겠습니다. 조심해서 연결하겠습니다. 설치 작업이 끝나면 나한테 알려 주세요. 펌프가 잘 작동하는지 같이 확인하기로 해요.", "options": ["네, 물 분사기로 청소한 후에 물기를 완전히 제거해 놓았습니다.", "주말에 비가 온다고 하니까 오늘은 복숭아부터 땁시다.", "네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요.", "그럼 망치하고 케이블타이도 같이 가져오세요."], "answer": "네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요.", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요.” — अर्थ: “छ। होज अल्झिने वा दोबरिने नहोस् भनेर विशेष ध्यान दिनुपर्छ। पानी राम्ररी बग्नुपर्छ।”"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.\n__________", "options": ["반장님, 세척은 고압 분사기로 하면 되지요?", "먼저 펌프의 위치를 정하고 바닥에 고정해야 돼요. 그다음 펌프와 수조를 호스로 연결해야 돼요.", "자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.", "알겠습니다. 호스를 연결할 때 주의할 점이 있어요?"], "answer": "반장님, 세척은 고압 분사기로 하면 되지요?", "exp": "प्रश्न: “자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.” (हुन्छ, जाल तानेर उठाइसकेपछि अब सफा गर्न सुरु गरौं।) — सही जवाफ: “반장님, 세척은 고압 분사기로 하면 되지요?” (बान्जाङनिम, सफा गर्न उच्च चाप स्प्रेयर प्रयोग गरे हुन्छ, हैन?)"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "물고기", "options": ["고기", "바가지", "수질을 측정하다", "양우"], "answer": "고기", "exp": "‘물고기’ (माछा) सँग सम्बन्धित शब्द ‘고기’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요? 그물을 말린 후에 수선해야 돼요. 그물을 다 세척한 후에는 넓게 펼쳐서 말려야 돼요. 알고 있지요? 오늘 새 양식장에 펌프를 설치하기로 했지요?", "options": ["조사료를 먼저 주고 배합 사료는 나중에 주세요. 두 가지를 같이 주면 배합 사료만 골라 먹거든요.", "선체 표면을 물로 깨끗하게 청소했지요?", "네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?", "롱 노즈 플라이어"], "answer": "네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?” — अर्थ: “हुन्छ, बुझें। तर बाँधेका भाग कहिले मर्मत गर्ने?”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "자, __________을 끌어올렸으니까 이제 세척을 시작합시다.", "options": ["펌프", "중앙부", "유통기한", "그물"], "answer": "그물", "exp": "पूरा वाक्य: “자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.” — अर्थ: “हुन्छ, जाल तानेर उठाइसकेपछि अब सफा गर्न सुरु गरौं।”। ‘그물’ भनेको ‘माछा मार्ने जाल’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다. 먼저 펌프의 위치를 정하고 바닥에 고정해야 돼요. 그다음 펌프와 수조를 호스로 연결해야 돼요. 알겠습니다. 호스를 연결할 때 주의할 점이 있어요?", "options": ["이런, 밤에 고라니가 내려와서 열매와 잎사귀를 따 먹은 것 같네요.", "어디 봅시다. 표면이 깨끗해졌네요. 바로 도장 작업을 하면 되겠어요.", "선체 표면을 물로 깨끗하게 청소했지요?", "네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다."], "answer": "네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.” — अर्थ: “हो, साजाङनिम। कसरी जडान गर्ने भनेर भनिदिनुभए म गर्छु।”"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["반장님, 세척은 바늘대로 하면 되지요?", "반장님, 세척은 고압 분사기로 하면 되지요?", "반장님, 세척은 끌어올리다로 하면 되지요?", "반장님, 세척은 유통기한로 하면 되지요?"], "answer": "반장님, 세척은 고압 분사기로 하면 되지요?", "exp": "सही वाक्य: “반장님, 세척은 고압 분사기로 하면 되지요?” — अर्थ: “बान्जाङनिम, सफा गर्न उच्च चाप स्प्रेयर प्रयोग गरे हुन्छ, हैन?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "설치 작업이 끝나면 나한테 알려 주세요. __________가 잘 작동하는지 같이 확인하기로 해요.", "options": ["꼬이다", "유통기한", "펌프", "소"], "answer": "펌프", "exp": "पूरा वाक्य: “설치 작업이 끝나면 나한테 알려 주세요. 펌프가 잘 작동하는지 같이 확인하기로 해요.” — अर्थ: “जडान सकिएपछि मलाई भन्नुहोस्। पम्प राम्ररी चलेको छ कि सँगै हेरौं।”। ‘펌프’ भनेको ‘पम्प’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "알겠습니다. 호스를 연결할 때 주의할 점이 있어요?\n__________", "options": ["네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.", "네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요.", "알겠습니다. 조심해서 연결하겠습니다.", "자, 그물을 끌어올렸으니까 이제 세척을 시작합시다."], "answer": "네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요.", "exp": "प्रश्न: “알겠습니다. 호스를 연결할 때 주의할 점이 있어요?” (बुझें। होज जोड्दा ध्यान दिनुपर्ने केही छ?) — सही जवाफ: “네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요.” (छ। होज अल्झिने वा दोबरिने नहोस् भनेर विशेष ध्यान दिनुपर्छ। पानी राम्ररी बग्नुपर्छ।)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "어부들은 커다란 __________로 물고기를 잡았다.", "options": ["예비용", "산소 농도", "그물", "수조"], "answer": "그물", "exp": "पूरा वाक्य: “어부들은 커다란 그물로 물고기를 잡았다.” — ‘그물’ भनेको ‘माछा मार्ने जाल’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "반장님, 세척은 __________로 하면 되지요?", "options": ["키우다", "뜰채", "안전 로프", "고압 분사기"], "answer": "고압 분사기", "exp": "पूरा वाक्य: “반장님, 세척은 고압 분사기로 하면 되지요?” — अर्थ: “बान्जाङनिम, सफा गर्न उच्च चाप स्प्रेयर प्रयोग गरे हुन्छ, हैन?”। ‘고압 분사기’ भनेको ‘उच्च चाप स्प्रेयर’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "수족관의 __________들의 입에서는 계속 물방울들이 뽀글거리며 올라왔다.", "options": ["물고기", "수직", "소 농장/소 축사", "지지대"], "answer": "물고기", "exp": "पूरा वाक्य: “수족관의 물고기들의 입에서는 계속 물방울들이 뽀글거리며 올라왔다.” — ‘물고기’ भनेको ‘माछा’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "납치범들은 인질이 도망가지 못하도록 인질을 기둥에 __________로 꽁꽁 묶어 두었다.", "options": ["밧줄", "사료/먹이", "보고하다", "세척하다"], "answer": "밧줄", "exp": "पूरा वाक्य: “납치범들은 인질이 도망가지 못하도록 인질을 기둥에 밧줄로 꽁꽁 묶어 두었다.” — ‘밧줄’ भनेको ‘डोरी’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "오늘 새 양식장에 펌프를 설치하기로 했지요?\n__________", "options": ["설치 작업이 끝나면 나한테 알려 주세요. 펌프가 잘 작동하는지 같이 확인하기로 해요.", "알겠습니다. 호스를 연결할 때 주의할 점이 있어요?", "네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.", "반장님, 세척은 고압 분사기로 하면 되지요?"], "answer": "네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.", "exp": "प्रश्न: “오늘 새 양식장에 펌프를 설치하기로 했지요?” (आज नयाँ मत्स्यपालन फार्ममा पम्प जडान गर्ने भनेका थियौं, हैन?) — सही जवाफ: “네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.” (हो, साजाङनिम। कसरी जडान गर्ने भनेर भनिदिनुभए म गर्छु।)"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["자, 농장을 끌어올렸으니까 이제 세척을 시작합시다.", "자, 수직을 끌어올렸으니까 이제 세척을 시작합시다.", "자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.", "자, 유통기한을 끌어올렸으니까 이제 세척을 시작합시다."], "answer": "자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.", "exp": "सही वाक्य: “자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.” — अर्थ: “हुन्छ, जाल तानेर उठाइसकेपछि अब सफा गर्न सुरु गरौं।”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "물고기", "options": ["프로펠러", "고기", "건초", "금이 가다"], "answer": "고기", "exp": "‘물고기’ (माछा) को समानार्थी ‘고기’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["오늘 새 양식장에 펌프를 설치하기로 했지요?", "오늘 새 물기에 펌프를 설치하기로 했지요?", "오늘 새 유통기한에 펌프를 설치하기로 했지요?", "오늘 새 양에 펌프를 설치하기로 했지요?"], "answer": "오늘 새 양식장에 펌프를 설치하기로 했지요?", "exp": "सही वाक्य: “오늘 새 양식장에 펌프를 설치하기로 했지요?” — अर्थ: “आज नयाँ मत्स्यपालन फार्ममा पम्प जडान गर्ने भनेका थियौं, हैन?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}];
-const KEY='eps-quiz-ch47';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "물고기", "options": ["산소 농도", "고기", "균열", "돼지 농장/돼지 축사"], "answer": "고기", "exp": "‘물고기’ (माछा) सँग सम्बन्धित शब्द ‘고기’ हो।"}, {"type": "빈칸", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "오늘 새 __________에 펌프를 설치하기로 했지요?", "options": ["수조", "양식장", "소", "끌어올리다"], "answer": "양식장", "exp": "पूरा वाक्य: “오늘 새 양식장에 펌프를 설치하기로 했지요?” — अर्थ: “आज नयाँ मत्स्यपालन फार्ममा पम्प जडान गर्ने भनेका थियौं, हैन?”। ‘양식장’ भनेको ‘मत्स्यपालन फार्म’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "언덕에는 떡이 가득 담긴 __________를 이고 걸어가는 할머니들이 있었다.", "options": ["고장", "분뇨", "바구니", "급수기"], "answer": "바구니", "exp": "पूरा वाक्य: “언덕에는 떡이 가득 담긴 바구니를 이고 걸어가는 할머니들이 있었다.” — ‘바구니’ भनेको ‘टोकरी’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "수족관의 __________들의 입에서는 계속 물방울들이 뽀글거리며 올라왔다.", "options": ["차광막", "물고기", "세척하다", "접히다"], "answer": "물고기", "exp": "पूरा वाक्य: “수족관의 물고기들의 입에서는 계속 물방울들이 뽀글거리며 올라왔다.” — ‘물고기’ भनेको ‘माछा’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "자, __________을 끌어올렸으니까 이제 세척을 시작합시다.", "options": ["그물", "산소 공급기", "고압 분사기", "산소 농도"], "answer": "그물", "exp": "पूरा वाक्य: “자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.” — अर्थ: “हुन्छ, जाल तानेर उठाइसकेपछि अब सफा गर्न सुरु गरौं।”। ‘그물’ भनेको ‘माछा मार्ने जाल’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "어부들은 커다란 __________로 물고기를 잡았다.", "options": ["에어리스 스프레이 건", "균열", "품질", "그물"], "answer": "그물", "exp": "पूरा वाक्य: “어부들은 커다란 그물로 물고기를 잡았다.” — ‘그물’ भनेको ‘माछा मार्ने जाल’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "설치 작업이 끝나면 나한테 알려 주세요. __________가 잘 작동하는지 같이 확인하기로 해요.", "options": ["중앙부", "대각선", "금이 가다", "펌프"], "answer": "펌프", "exp": "पूरा वाक्य: “설치 작업이 끝나면 나한테 알려 주세요. 펌프가 잘 작동하는지 같이 확인하기로 해요.” — अर्थ: “जडान सकिएपछि मलाई भन्नुहोस्। पम्प राम्ररी चलेको छ कि सँगै हेरौं।”। ‘펌프’ भनेको ‘पम्प’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "반장님, 세척은 __________로 하면 되지요?", "options": ["고압 분사기", "밧줄", "분무기로 소독약을 뿌려요.", "사료를 주다"], "answer": "고압 분사기", "exp": "पूरा वाक्य: “반장님, 세척은 고압 분사기로 하면 되지요?” — अर्थ: “बान्जाङनिम, सफा गर्न उच्च चाप स्प्रेयर प्रयोग गरे हुन्छ, हैन?”। ‘고압 분사기’ भनेको ‘उच्च चाप स्प्रेयर’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "먼저 펌프의 위치를 정하고 바닥에 고정해야 돼요. 그다음 펌프와 __________를 호스로 연결해야 돼요.", "options": ["갑판", "수조", "바가지", "깔판"], "answer": "수조", "exp": "पूरा वाक्य: “먼저 펌프의 위치를 정하고 바닥에 고정해야 돼요. 그다음 펌프와 수조를 호스로 연결해야 돼요.” — अर्थ: “पहिले पम्पको ठाउँ तोकेर भुइँमा कस्नुपर्छ। त्यसपछि पम्पलाई होजले ट्याङ्कीसँग जोड्नुपर्छ।”। ‘수조’ भनेको ‘ट्याङ्की’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "자, 그물을 끌어올렸으니까 이제 세척을 시작합시다. 반장님, 세척은 고압 분사기로 하면 되지요? 네, 맞아요. 세척하는 동안 찢어진 곳이 있는지 그물을 잘 살펴보세요. 그리고 찢어진 곳이 있으면 그 부분을 묶어 주세요.", "options": ["칼로 씨, 오늘 작업해야 하는 구역이 어디예요?", "자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.", "이렇게 따면 돼요?", "여기 보니까 울타리망 밑으로 들어온 것 같아요."], "answer": "자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.", "exp": "पाठमा भएको वाक्य नै सही हो: “자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.” — अर्थ: “हुन्छ, जाल तानेर उठाइसकेपछि अब सफा गर्न सुरु गरौं।”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다. 먼저 펌프의 위치를 정하고 바닥에 고정해야 돼요. 그다음 펌프와 수조를 호스로 연결해야 돼요. 알겠습니다. 호스를 연결할 때 주의할 점이 있어요?", "options": ["잘 가르쳐 주신 덕분이에요. 띳장 작업이 끝나면 밑동잡이를 설치하는 거 맞지요?", "네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.", "이렇게 따면 돼요?", "알겠습니다. 그런데 선탄장은 어디 있어요?"], "answer": "네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.” — अर्थ: “हो, साजाङनिम। कसरी जडान गर्ने भनेर भनिदिनुभए म गर्छु।”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "오늘 새 양식장에 펌프를 설치하기로 했지요?\n__________", "options": ["네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?", "네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.", "오늘 새 양식장에 펌프를 설치하기로 했지요?", "알겠습니다. 호스를 연결할 때 주의할 점이 있어요?"], "answer": "네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.", "exp": "प्रश्न: “오늘 새 양식장에 펌프를 설치하기로 했지요?” (आज नयाँ मत्स्यपालन फार्ममा पम्प जडान गर्ने भनेका थियौं, हैन?) — सही जवाफ: “네, 사장님. 어떻게 설치하면 되는지 알려 주시면 제가 하겠습니다.” (हो, साजाङनिम। कसरी जडान गर्ने भनेर भनिदिनुभए म गर्छु।)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "그물을 말린 후에 수선해야 돼요. 그물을 다 세척한 후에는 넓게 펼쳐서 말려야 돼요. 알고 있지요?\n__________", "options": ["오늘 새 양식장에 펌프를 설치하기로 했지요?", "알겠습니다. 호스를 연결할 때 주의할 점이 있어요?", "네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?", "알겠습니다. 조심해서 연결하겠습니다."], "answer": "오늘 새 양식장에 펌프를 설치하기로 했지요?", "exp": "प्रश्न: “그물을 말린 후에 수선해야 돼요. 그물을 다 세척한 후에는 넓게 펼쳐서 말려야 돼요. 알고 있지요?” (जाल सुकाएपछि मर्मत गर्नुपर्छ। जाल सफा गरिसकेपछि फिँजाएर सुकाउनुपर्छ। थाहा छ, हैन?) — सही जवाफ: “오늘 새 양식장에 펌프를 설치하기로 했지요?” (आज नयाँ मत्स्यपालन फार्ममा पम्प जडान गर्ने भनेका थियौं, हैन?)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "__________을 말린 후에 수선해야 돼요. 그물을 다 세척한 후에는 넓게 펼쳐서 말려야 돼요. 알고 있지요?", "options": ["뜰채", "지지대", "양돈", "그물"], "answer": "그물", "exp": "पूरा वाक्य: “그물을 말린 후에 수선해야 돼요. 그물을 다 세척한 후에는 넓게 펼쳐서 말려야 돼요. 알고 있지요?” — अर्थ: “जाल सुकाएपछि मर्मत गर्नुपर्छ। जाल सफा गरिसकेपछि फिँजाएर सुकाउनुपर्छ। थाहा छ, हैन?”। ‘그물’ भनेको ‘माछा मार्ने जाल’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "납치범들은 인질이 도망가지 못하도록 인질을 기둥에 __________로 꽁꽁 묶어 두었다.", "options": ["톱밥과 분뇨를 치워요.", "장선", "변색", "밧줄"], "answer": "밧줄", "exp": "पूरा वाक्य: “납치범들은 인질이 도망가지 못하도록 인질을 기둥에 밧줄로 꽁꽁 묶어 두었다.” — ‘밧줄’ भनेको ‘डोरी’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요? 그물을 말린 후에 수선해야 돼요. 그물을 다 세척한 후에는 넓게 펼쳐서 말려야 돼요. 알고 있지요? 오늘 새 양식장에 펌프를 설치하기로 했지요?", "options": ["아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.", "왕민 씨, 이제 폭약을 설치해도 되겠지요?", "네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?", "알겠습니다. 그런데 선탄장은 어디 있어요?"], "answer": "네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 알겠습니다. 그런데 묶은 부분은 언제 수선해요?” — अर्थ: “हुन्छ, बुझें। तर बाँधेका भाग कहिले मर्मत गर्ने?”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요. 알겠습니다. 조심해서 연결하겠습니다. 설치 작업이 끝나면 나한테 알려 주세요. 펌프가 잘 작동하는지 같이 확인하기로 해요.", "options": ["잘 가르쳐 주신 덕분이에요. 띳장 작업이 끝나면 밑동잡이를 설치하는 거 맞지요?", "그러나 최근 몇 년간 한국의 조선업은 세계적인 경기 침체와 경쟁의 심화로 인해 다소 어려움을 겪고 있습니다. 이를 극복하고자 한국 조선업은 기술 혁신과 구조 개선을 통해 경쟁력을 강화하는 등 조선 선두국의 입지를 유지하기 위한 노력을 끊임없이 하고 있습니다.", "전선을 접속하기 전에 안전을 위하여 안전장갑을 착용하고 전원에서 전선을 분리합니다. 전선이 전원에 연결된 상태에서 작업을 하거나 젖은 손으로 작업을 하면 감전 사고가 발생할 수 있기 때문에 위험합니다.", "네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요."], "answer": "네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요.", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 호스가 꼬이거나 접히지 않도록 특별히 주의해야 돼요. 물이 잘 흐르게 해야 하니까요.” — अर्थ: “छ। होज अल्झिने वा दोबरिने नहोस् भनेर विशेष ध्यान दिनुपर्छ। पानी राम्ररी बग्नुपर्छ।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "양식업은 연근해 혹은 인근 연안에서 조개류, 해조류, 어류 등을 양식하는 산업으로, 해양 자원 관리 및 수산물 공급에서 중요한 역할을 담당하고 있습니다. 한국은 삼면이 바다로 둘러싸여 있어 양식업에 적합한 환경을 갖추고 있습니다. 2022년 수산물 생산량을 기준으로 볼 때, 양식업은 어업을 추월하여 그 비중을 높여가고 있으며, 한국은 양식 생산량에 있어 전 세계 상위 10개국에 포함되어 있습니다. 한국에서는 연근해 양식업을 통하여 굴, 새우, 조개 등 다양한 수산물이 생산되고 있는데 영양소가 풍부한 해조류나 고품질의 어류 등 고부가가치의 수산물로 범위가 확대되고 있습니다. 또한 수조의 수질을 자동으로 조절하거나 센서를 통해 양식장의 환경 변화를 실시간으로 감지하는 등 다양한 기술이 도입되어 양식업의 효율성을 높이고 있습니다. 이뿐만 아니라 친환경 양식 방법을 개발하고, 양식장 주변의 환경 모니터링을 강화하는 등 미래 세대에 건강한 먹거리를 제공하기 위해 환경 보호와 자원 관리에도 힘을 쓰고 있습니다.", "options": ["양식업은 연근해 혹은 인근 연안에서 조개류, 해조류, 어류 등을 양식하는 산업으로, 해양 자원 관리 및 수산물 공급에서 중요한 역할을 담당하고 있습니다. 한국은 삼면이 바다로 둘러싸여 있어 양식업에 적합한 환경을 갖추고 있습니다.", "네. 익은 복숭아는 옆으로 살짝 돌리면 쉽게 딸 수 있어요. 복숭아에 털이 있으니까 장갑을 벗지 말고 꼭 끼고 따세요.", "네, 물 분사기로 청소한 후에 물기를 완전히 제거해 놓았습니다.", "프엉 씨, 오후에는 축사 청소를 해야 돼요."], "answer": "양식업은 연근해 혹은 인근 연안에서 조개류, 해조류, 어류 등을 양식하는 산업으로, 해양 자원 관리 및 수산물 공급에서 중요한 역할을 담당하고 있습니다. 한국은 삼면이 바다로 둘러싸여 있어 양식업에 적합한 환경을 갖추고 있습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “양식업은 연근해 혹은 인근 연안에서 조개류, 해조류, 어류 등을 양식하는 산업으로, 해양 자원 관리 및 수산물 공급에서 중요한 역할을 담당하고 있습니다. 한국은 삼면이 바다로 둘러싸여 있어 양식업에 적합한 환경을 갖추고 있습니다.” — अर्थ: “मत्स्यपालन भनेको तटीय पानी वा नजिकका तटीय क्षेत्रमा खोल भएका जलचर, समुद्री झार, माछा र अन्य जलचर पाल्ने उद्योग हो। यसले समुद्री स्रोत व्यवस्थापन र समुद्री खानाको आपूर्तिमा महत्त्वपूर्ण भूमिका खेल्छ। कोरिया तीनतिरबाट समुद्रले घेरिएको हुनाले मत्स्यपालनका लागि उपयुक्त वातावरण छ।”"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "네, 맞아요. 세척하는 동안 찢어진 곳이 있는지 __________을 잘 살펴보세요. 그리고 찢어진 곳이 있으면 그 부분을 묶어 주세요.", "options": ["사료/먹이", "고압 분사기", "그물", "트랙터"], "answer": "그물", "exp": "पूरा वाक्य: “네, 맞아요. 세척하는 동안 찢어진 곳이 있는지 그물을 잘 살펴보세요. 그리고 찢어진 곳이 있으면 그 부분을 묶어 주세요.” — अर्थ: “हो, हुन्छ। सफा गर्दा जालमा च्यातिएको ठाउँ छ कि राम्ररी हेर्नुहोस्। च्यातिएको ठाउँ भए त्यो भाग बाँधिदिनुहोस्।”। ‘그물’ भनेको ‘माछा मार्ने जाल’ हो।"}, {"type": "대화", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.\n__________", "options": ["오늘 새 양식장에 펌프를 설치하기로 했지요?", "반장님, 세척은 고압 분사기로 하면 되지요?", "알겠습니다. 조심해서 연결하겠습니다.", "설치 작업이 끝나면 나한테 알려 주세요. 펌프가 잘 작동하는지 같이 확인하기로 해요."], "answer": "반장님, 세척은 고압 분사기로 하면 되지요?", "exp": "प्रश्न: “자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.” (हुन्छ, जाल तानेर उठाइसकेपछि अब सफा गर्न सुरु गरौं।) — सही जवाफ: “반장님, 세척은 고압 분사기로 하면 되지요?” (बान्जाङनिम, सफा गर्न उच्च चाप स्प्रेयर प्रयोग गरे हुन्छ, हैन?)"}];
+const KEY='eps-reading-ch47';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

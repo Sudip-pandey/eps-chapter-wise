@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 18 — 취미</title>
+<title>Chapter-18-취미</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 18 — 취미</h1><div class="sub">रुचिहरू • 총 19문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-18-취미</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "실내", "options": ["찌다", "실외", "민속촌", "동호회"], "answer": "실외", "exp": "‘실내’ (घरभित्र) को विपरीतार्थी ‘실외’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "나는 겨울 운동을 하기 위해 __________를 하나 장만했다.", "options": ["살다", "설탕", "스키", "숙소"], "answer": "스키", "exp": "पूरा वाक्य: “나는 겨울 운동을 하기 위해 스키를 하나 장만했다.” — ‘스키’ भनेको ‘स्की’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "여름철 __________ 온도를 적절하게 유지해 주세요.", "options": ["호텔", "요리법", "실내", "농구"], "answer": "실내", "exp": "पूरा वाक्य: “여름철 실내 온도를 적절하게 유지해 주세요.” — ‘실내’ भनेको ‘घरभित्र’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "먼저 들어가세요.\n__________", "options": ["아궁: 네, 좋아요. 이번 주말에 만나요.", "가: 퇴근 시간인데 집에 안 가요?", "왕민: 자야 씨는 취미가 뭐예요?", "민수: 그럼 이번 주말에 같이 축구할까요?"], "answer": "가: 퇴근 시간인데 집에 안 가요?", "exp": "प्रश्न: “먼저 들어가세요.” (तपाईं पहिले जान सक्नुहुन्छ।) — सही जवाफ: “가: 퇴근 시간인데 집에 안 가요?” (घर जाने समय भयो, जानुहुन्न?)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "지수는 너무 오래 걸어서 __________고 투덜댔다.", "options": ["힘들다", "수영", "휴가", "양념"], "answer": "힘들다", "exp": "पूरा वाक्य: “지수는 너무 오래 걸어서 힘들다고 투덜댔다.” — ‘힘들다’ भनेको ‘गाह्रो हुनु’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["왕민: 그럼 자야 씨도 영화관에 짐을 풀다 가요?", "왕민: 그럼 자야 씨도 영화관에 자주 가요?", "왕민: 그럼 자야 씨도 영화관에 유명하다 가요?", "왕민: 그럼 자야 씨도 영화관에 축구 가요?"], "answer": "왕민: 그럼 자야 씨도 영화관에 자주 가요?", "exp": "सही वाक्य: “왕민: 그럼 자야 씨도 영화관에 자주 가요?” — अर्थ: “त्यसोभए जाया पनि प्रायः सिनेमा हलमा जानुहुन्छ?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "가: 퇴근 시간인데 집에 안 가요?\n__________", "options": ["민수: 그럼 이번 주말에 같이 축구할까요?", "나: 네, 먼저 들어가세요. 저는 이따가 갈게요.", "아궁: 저는 축구를 좋아해요. 민수 씨는요?", "먼저 들어가세요."], "answer": "나: 네, 먼저 들어가세요. 저는 이따가 갈게요.", "exp": "प्रश्न: “가: 퇴근 시간인데 집에 안 가요?” (घर जाने समय भयो, जानुहुन्न?) — सही जवाफ: “나: 네, 먼저 들어가세요. 저는 이따가 갈게요.” (हजुर, तपाईं पहिले जानुहोस्। म पछि जान्छु।)"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "민수: 아궁 씨, 무슨 운동을 좋아해요?\n__________", "options": ["자야: 아니요, 저는 보통 집에서 인터넷으로 영화를 봐요.", "아궁: 저는 축구를 좋아해요. 민수 씨는요?", "아궁: 그래요? 저도 같이 하고 싶어요.", "왕민: 전 영화 보는 것을 좋아해서 영화관에 자주 가요."], "answer": "아궁: 저는 축구를 좋아해요. 민수 씨는요?", "exp": "प्रश्न: “민수: 아궁 씨, 무슨 운동을 좋아해요?” (आगुङ, तपाईंलाई कुन खेल मन पर्छ?) — सही जवाफ: “아궁: 저는 축구를 좋아해요. 민수 씨는요?” (मलाई फुटबल मन पर्छ। मिन्सु, तपाईंलाई नि?)"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["민수: 그럼 이번 주말에 같이 묵다할까요?", "민수: 그럼 이번 주말에 같이 축구할까요?", "민수: 그럼 이번 주말에 같이 스케이트할까요?", "민수: 그럼 이번 주말에 같이 그림을 그리다할까요?"], "answer": "민수: 그럼 이번 주말에 같이 축구할까요?", "exp": "सही वाक्य: “민수: 그럼 이번 주말에 같이 축구할까요?” — अर्थ: “त्यसो भए यो सप्ताहन्तमा सँगै फुटबल खेलौँ त?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "민수: 아궁 씨, 무슨 운동을 좋아해요? 아궁: 저는 축구를 좋아해요. 민수 씨는요? 민수: 저도 축구를 좋아해요. 그래서 토요일마다 동호회 친구들하고 같이 축구를 해요.", "options": ["직원: 지하철역 근처에 조용한 원룸이 하나 있어요.", "민수: 아궁 씨, 무슨 운동을 좋아해요?", "진수: 어떤 사진을 올려요?", "칼로: 원룸을 알아보고 싶어서 왔어요."], "answer": "민수: 아궁 씨, 무슨 운동을 좋아해요?", "exp": "पाठमा भएको वाक्य नै सही हो: “민수: 아궁 씨, 무슨 운동을 좋아해요?” — अर्थ: “आगुङ, तपाईंलाई कुन खेल मन पर्छ?”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________를 탑니다.", "options": ["치다", "자전거", "닭고기", "달다"], "answer": "자전거", "exp": "पूरा वाक्य: “자전거를 탑니다.” — ‘자전거’ भनेको ‘साइकल’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "승규는 아침마다 __________을 하고 학교에 온다.", "options": ["유명하다", "조깅", "양념", "양파"], "answer": "조깅", "exp": "पूरा वाक्य: “승규는 아침마다 조깅을 하고 학교에 온다.” — ‘조깅’ भनेको ‘जोगिङ’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "왕민: 자야 씨는 취미가 뭐예요? 자야: 제 취미는 등산이에요. 왕민 씨는 시간이 있을 때 뭐 해요? 왕민: 전 영화 보는 것을 좋아해서 영화관에 자주 가요.", "options": ["가: 여기 무슨 고기 들어갔어요?", "나: 아, 여기는 닭고기가 조금 들어갔어요.", "다라: 네, 불고기예요. 한번 먹어 보세요.", "왕민: 자야 씨는 취미가 뭐예요?"], "answer": "왕민: 자야 씨는 취미가 뭐예요?", "exp": "पाठमा भएको वाक्य नै सही हो: “왕민: 자야 씨는 취미가 뭐예요?” — अर्थ: “जाया, तपाईंको रुचि के हो?”"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["아궁: 저는 유명하다를 좋아해요. 민수 씨는요?", "아궁: 저는 도착하다를 좋아해요. 민수 씨는요?", "아궁: 저는 산를 좋아해요. 민수 씨는요?", "아궁: 저는 축구를 좋아해요. 민수 씨는요?"], "answer": "아궁: 저는 축구를 좋아해요. 민수 씨는요?", "exp": "सही वाक्य: “아궁: 저는 축구를 좋아해요. 민수 씨는요?” — अर्थ: “मलाई फुटबल मन पर्छ। मिन्सु, तपाईंलाई नि?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "아궁: 저는 __________를 좋아해요. 민수 씨는요?", "options": ["짜다", "축구", "떡", "설탕"], "answer": "축구", "exp": "पूरा वाक्य: “아궁: 저는 축구를 좋아해요. 민수 씨는요?” — अर्थ: “मलाई फुटबल मन पर्छ। मिन्सु, तपाईंलाई नि?”। ‘축구’ भनेको ‘फुटबल’ हो।"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "살다", "options": ["구경하다", "죽다", "등산하다", "치다"], "answer": "죽다", "exp": "‘살다’ (बस्नु) को विपरीतार्थी ‘죽다’ हो।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "힘들다", "options": ["피아노를 치다", "외국어를 배우다", "어렵다", "그림을 그리다"], "answer": "어렵다", "exp": "‘힘들다’ (गाह्रो हुनु) को समानार्थी ‘어렵다’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "자야: 저도 영화 보는 것을 좋아해요. 왕민: 그럼 자야 씨도 영화관에 자주 가요? 자야: 아니요, 저는 보통 집에서 인터넷으로 영화를 봐요.", "options": ["프엉: 블로그에 글을 자주 써요?", "프엉: 네, 요리하는 게 취미예요.", "자야: 제주도에서 뭐 했어요?", "자야: 저도 영화 보는 것을 좋아해요."], "answer": "자야: 저도 영화 보는 것을 좋아해요.", "exp": "पाठमा भएको वाक्य नै सही हो: “자야: 저도 영화 보는 것을 좋아해요.” — अर्थ: “मलाई पनि फिल्म हेर्न मन पर्छ।”"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "힘들다", "options": ["볼링", "경치가 좋다", "피아노를 치다", "어렵다"], "answer": "어렵다", "exp": "‘힘들다’ (गाह्रो हुनु) सँग सम्बन्धित शब्द ‘어렵다’ हो।"}];
-const KEY='eps-quiz-ch18';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "힘들다", "options": ["실내", "어렵다", "찌다", "배드민턴"], "answer": "어렵다", "exp": "‘힘들다’ (गाह्रो हुनु) सँग सम्बन्धित शब्द ‘어렵다’ हो।"}, {"type": "빈칸", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "아이들은 햇살이 가득한 __________에서 공놀이를 하였다.", "options": ["당근", "레몬", "실외", "강"], "answer": "실외", "exp": "पूरा वाक्य: “아이들은 햇살이 가득한 실외에서 공놀이를 하였다.” — ‘실외’ भनेको ‘बाहिर’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "지수는 너무 오래 걸어서 __________고 투덜댔다.", "options": ["짜다", "민박", "조깅", "힘들다"], "answer": "힘들다", "exp": "पूरा वाक्य: “지수는 너무 오래 걸어서 힘들다고 투덜댔다.” — ‘힘들다’ भनेको ‘गाह्रो हुनु’ हो।"}, {"type": "반대말", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "살다", "options": ["죽다", "쓰다", "휴가", "이번"], "answer": "죽다", "exp": "‘살다’ (बस्नु) को विपरीतार्थी ‘죽다’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "보통 키가 큰 사람들이 __________를 할 때 유리하다.", "options": ["아주", "농구", "휴가", "주로"], "answer": "농구", "exp": "पूरा वाक्य: “보통 키가 큰 사람들이 농구를 할 때 유리하다.” — ‘농구’ भनेको ‘बास्केटबल’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________를 탑니다.", "options": ["숙소를 예약하다", "자전거", "강", "요리법"], "answer": "자전거", "exp": "पूरा वाक्य: “자전거를 탑니다.” — ‘자전거’ भनेको ‘साइकल’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "나는 __________으로 버스 노선과 시간표를 알아보았다.", "options": ["굽다", "시다", "인터넷", "양파"], "answer": "인터넷", "exp": "पूरा वाक्य: “나는 인터넷으로 버스 노선과 시간표를 알아보았다.” — ‘인터넷’ भनेको ‘इन्टरनेट’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "그는 자기 앞가림을 할 줄 모르는 바보 __________이다.", "options": ["인터넷", "구경하다", "축구", "그래요?"], "answer": "축구", "exp": "पूरा वाक्य: “그는 자기 앞가림을 할 줄 모르는 바보 축구이다.” — ‘축구’ भनेको ‘फुटबल’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "여름철 __________ 온도를 적절하게 유지해 주세요.", "options": ["실내", "표를 사다", "등산하다", "치다"], "answer": "실내", "exp": "पूरा वाक्य: “여름철 실내 온도를 적절하게 유지해 주세요.” — ‘실내’ भनेको ‘घरभित्र’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "먼저 들어가세요. 가: 퇴근 시간인데 집에 안 가요? 나: 네, 먼저 들어가세요. 저는 이따가 갈게요.", "options": ["직원: 지하철역 근처에 조용한 원룸이 하나 있어요.", "아궁: 친구하고 부산에 여행을 갈 거예요.", "먼저 들어가세요.", "프엉: 블로그가 있어요? 어떤 블로그예요?"], "answer": "먼저 들어가세요.", "exp": "पाठमा भएको वाक्य नै सही हो: “먼저 들어가세요.” — अर्थ: “तपाईं पहिले जान सक्नुहुन्छ।”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "자야: 저도 영화 보는 것을 좋아해요. 왕민: 그럼 자야 씨도 영화관에 자주 가요? 자야: 아니요, 저는 보통 집에서 인터넷으로 영화를 봐요.", "options": ["왕민: 블로그에 글을 쓰고 있어요.", "자야: 저도 영화 보는 것을 좋아해요.", "자야: 다음 달에 원룸 계약이 끝나요. 월세가 비싸서 이사하고 싶어요.", "한국의 주거 형태"], "answer": "자야: 저도 영화 보는 것을 좋아해요.", "exp": "पाठमा भएको वाक्य नै सही हो: “자야: 저도 영화 보는 것을 좋아해요.” — अर्थ: “मलाई पनि फिल्म हेर्न मन पर्छ।”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "먼저 들어가세요.\n__________", "options": ["나: 네, 먼저 들어가세요. 저는 이따가 갈게요.", "먼저 들어가세요.", "왕민: 자야 씨는 취미가 뭐예요?", "가: 퇴근 시간인데 집에 안 가요?"], "answer": "가: 퇴근 시간인데 집에 안 가요?", "exp": "प्रश्न: “먼저 들어가세요.” (तपाईं पहिले जान सक्नुहुन्छ।) — सही जवाफ: “가: 퇴근 시간인데 집에 안 가요?” (घर जाने समय भयो, जानुहुन्न?)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "민수: 그럼 이번 주말에 같이 축구할까요?\n__________", "options": ["먼저 들어가세요.", "왕민: 그럼 자야 씨도 영화관에 자주 가요?", "아궁: 네, 좋아요. 이번 주말에 만나요.", "민수: 아궁 씨, 무슨 운동을 좋아해요?"], "answer": "아궁: 네, 좋아요. 이번 주말에 만나요.", "exp": "प्रश्न: “민수: 그럼 이번 주말에 같이 축구할까요?” (त्यसो भए यो सप्ताहन्तमा सँगै फुटबल खेलौँ त?) — सही जवाफ: “아궁: 네, 좋아요. 이번 주말에 만나요.” (हुन्छ, राम्रो हुन्छ। यो सप्ताहन्तमा भेटौँला।)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "우리는 오랜만에 모여 __________을 즐겼다.", "options": ["달다", "영화를 보다", "살다", "볼링"], "answer": "볼링", "exp": "पूरा वाक्य: “우리는 오랜만에 모여 볼링을 즐겼다.” — ‘볼링’ भनेको ‘बलिङ’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "우리 부모님은 아침마다 공원에서 __________을 치신다.", "options": ["온천", "구경하다", "레몬", "배드민턴"], "answer": "배드민턴", "exp": "पूरा वाक्य: “우리 부모님은 아침마다 공원에서 배드민턴을 치신다.” — ‘배드민턴’ भनेको ‘बैडमिन्टन’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "왕민: 자야 씨는 취미가 뭐예요? 자야: 제 취미는 등산이에요. 왕민 씨는 시간이 있을 때 뭐 해요? 왕민: 전 영화 보는 것을 좋아해서 영화관에 자주 가요.", "options": ["왕민: 자야 씨는 취미가 뭐예요?", "왕민: 그래요? 해수욕장하고 한라산에 꼭 가세요. 정말 아름다워요.", "아무거나 잘 먹어요.", "다라: 알겠어요. 그런데 부동산은 왜 가요?"], "answer": "왕민: 자야 씨는 취미가 뭐예요?", "exp": "पाठमा भएको वाक्य नै सही हो: “왕민: 자야 씨는 취미가 뭐예요?” — अर्थ: “जाया, तपाईंको रुचि के हो?”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "아궁: 그래요? 저도 같이 하고 싶어요. 민수: 그럼 이번 주말에 같이 축구할까요? 아궁: 네, 좋아요. 이번 주말에 만나요.", "options": ["프엉: 왕민 씨, 지금 뭐 해요?", "왕민: 떡볶이는 어떻게 만들어요?", "떡국은 설날 아침에 온 가족이 둘러앉아 먹는 음식입니다. 떡국은 소고기, 멸치 등을 넣고 오래 끓여 만든 국물에 흰떡을 넣고 끓인 다음 계란 지단이나 김, 파 등을 올려 먹는 음식입니다. 한국 사람들은 떡국을 먹으면서 새해의 시작을 기념하며 서로 덕담을 주고받습니다.", "아궁: 그래요? 저도 같이 하고 싶어요."], "answer": "아궁: 그래요? 저도 같이 하고 싶어요.", "exp": "पाठमा भएको वाक्य नै सही हो: “아궁: 그래요? 저도 같이 하고 싶어요.” — अर्थ: “हो र? म पनि सहभागी हुन चाहन्छु।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "민수: 아궁 씨, 무슨 운동을 좋아해요? 아궁: 저는 축구를 좋아해요. 민수 씨는요? 민수: 저도 축구를 좋아해요. 그래서 토요일마다 동호회 친구들하고 같이 축구를 해요.", "options": ["진수: 닛차난 씨 아이디 좀 가르쳐 줄래요? 닛차난 씨 사진을 보고 싶어요.", "‘하고 같이/함께’는 명사와 결합하여 그 명사가 지시하는 대상이 어떤 행위를 함께 하는 대상임을 나타낸다. ‘같이/함께’는 생략할 수 있다.", "민수: 아궁 씨, 무슨 운동을 좋아해요?", "배달 앱을 이용하면 식당과 메뉴에 대한 정보를 손쉽게 얻을 수 있습니다. 사용자들은 배달 앱을 통해 한식, 중식, 양식, 분식 등 여러 종류의 음식 중 자신이 원하는 음식을 선택하여 배달시킬 수 있습니다. 주문할 때는 다른 사용자들이 남긴 평점과 리뷰를 참고하여 자신에게 맞는 메뉴를 고를 수도 있습니다."], "answer": "민수: 아궁 씨, 무슨 운동을 좋아해요?", "exp": "पाठमा भएको वाक्य नै सही हो: “민수: 아궁 씨, 무슨 운동을 좋아해요?” — अर्थ: “आगुङ, तपाईंलाई कुन खेल मन पर्छ?”"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "나는 겨울 운동을 하기 위해 __________를 하나 장만했다.", "options": ["스키", "여행하다", "조리법", "축구"], "answer": "스키", "exp": "पूरा वाक्य: “나는 겨울 운동을 하기 위해 스키를 하나 장만했다.” — ‘스키’ भनेको ‘स्की’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "승규는 아침마다 __________을 하고 학교에 온다.", "options": ["사진을 찍다", "유스 호스텔", "조깅", "자전거"], "answer": "조깅", "exp": "पूरा वाक्य: “승규는 아침마다 조깅을 하고 학교에 온다.” — ‘조깅’ भनेको ‘जोगिङ’ हो।"}];
+const KEY='eps-reading-ch18';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

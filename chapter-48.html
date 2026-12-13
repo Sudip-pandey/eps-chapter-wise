@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 48 — 선체 건조</title>
+<title>Chapter-48-선체 건조</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 48 — 선체 건조</h1><div class="sub">जहाजको ढाँचा निर्माण • 총 20문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-48-선체 건조</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________으로 작업하면 되지요?", "options": ["끌어올리다", "고객", "에어 스프레이 건", "물기"], "answer": "에어 스프레이 건", "exp": "पूरा वाक्य: “에어 스프레이 건으로 작업하면 되지요?” — अर्थ: “एयर स्प्रे गन प्रयोग गरे हुन्छ, हैन?”। ‘에어 스프레이 건’ भनेको ‘एयर स्प्रे गन’ हो।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "물기", "options": ["세척하다", "광부", "부표", "수분"], "answer": "수분", "exp": "‘물기’ (ओसिलोपन) को समानार्थी ‘수분’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "물기", "options": ["어류를 선별하다", "녹", "부식", "수분"], "answer": "수분", "exp": "‘물기’ (ओसिलोपन) सँग सम्बन्धित शब्द ‘수분’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________ 쪽입니다.", "options": ["지주를 세우다", "대각선", "조타실", "균열"], "answer": "조타실", "exp": "पूरा वाक्य: “조타실 쪽입니다.” — अर्थ: “चालक कक्ष नजिकै हो।”। ‘조타실’ भनेको ‘चालक कक्ष’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다. 생각보다 많이 진행했네요. 잘 가르쳐 주신 덕분이에요. 띳장 작업이 끝나면 밑동잡이를 설치하는 거 맞지요?", "options": ["그다음 자를 이용하여 한쪽 전선의 끝부분에서 6cm 정도 되는 위치를 재고, 롱 노즈 플라이어를 사용하여 전선 피복을 벗깁니다. 그리고 다른 전선도 동일한 방법으로 피복을 벗깁니다.", "네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.", "알겠습니다. 호스를 연결할 때 주의할 점이 있어요?", "오늘은 분 감기 작업을 합시다. 해 본 적 있어요?"], "answer": "네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.” — अर्थ: “हो, मचानका खम्बा सबै खडा गरिए, र तेर्सो पाइप जोड्ने काम पनि झन्डै सकियो।”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________이 좋습니다.", "options": ["석탄", "꼬이다", "착암기", "품질"], "answer": "품질", "exp": "पूरा वाक्य: “품질이 좋습니다.” — ‘품질’ भनेको ‘गुणस्तर’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "농부는 기계를 이용해 밭에 씨앗을 __________ 뿌렸다.", "options": ["탄광", "골고루", "간격", "착암기"], "answer": "골고루", "exp": "पूरा वाक्य: “농부는 기계를 이용해 밭에 씨앗을 골고루 뿌렸다.” — ‘골고루’ भनेको ‘समान रूपमा’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["수평 표면을 물로 깨끗하게 청소했지요?", "티플링실 표면을 물로 깨끗하게 청소했지요?", "선체 표면을 물로 깨끗하게 청소했지요?", "끌어올리다 표면을 물로 깨끗하게 청소했지요?"], "answer": "선체 표면을 물로 깨끗하게 청소했지요?", "exp": "सही वाक्य: “선체 표면을 물로 깨끗하게 청소했지요?” — अर्थ: “जहाजको सतह पानीले सफा गर्नुभयो?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "선체 표면을 물로 깨끗하게 청소했지요?\n__________", "options": ["어디 봅시다. 표면이 깨끗해졌네요. 바로 도장 작업을 하면 되겠어요.", "네, 맞아요. 내가 수평을 확인하는 동안 칼로 씨는 띳장 작업을 마무리해 주세요. 밑동잡이는 함께 설치합시다. 안전 로프하고 가새도 설치해야 되니까 작업을 서두르죠.", "네, 물 분사기로 청소한 후에 물기를 완전히 제거해 놓았습니다.", "생각보다 많이 진행했네요."], "answer": "네, 물 분사기로 청소한 후에 물기를 완전히 제거해 놓았습니다.", "exp": "प्रश्न: “선체 표면을 물로 깨끗하게 청소했지요?” (जहाजको सतह पानीले सफा गर्नुभयो?) — सही जवाफ: “네, 물 분사기로 청소한 후에 물기를 완전히 제거해 놓았습니다.” (हो, पानी स्प्रेयरले सफा गरेर ओसिलोपन पूरै हटाएँ।)"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "면적", "options": ["수조", "수평갱", "스크레이퍼", "넓이"], "answer": "넓이", "exp": "‘면적’ (क्षेत्रफल) को समानार्थी ‘넓이’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "반장님, 도장 준비를 마쳤습니다. 선체 표면을 물로 깨끗하게 청소했지요? 네, 물 분사기로 청소한 후에 물기를 완전히 제거해 놓았습니다.", "options": ["알겠습니다. 그런데 선탄장은 어디 있어요?", "반장님, 오늘도 4번 막장에서 작업하면 돼요?", "한국의 육류 소비", "반장님, 도장 준비를 마쳤습니다."], "answer": "반장님, 도장 준비를 마쳤습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “반장님, 도장 준비를 마쳤습니다.” — अर्थ: “बान्जाङनिम, मैले रङ्गाउने तयारी सकें।”"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "에어 스프레이 건 말고 에어리스 스프레이 건으로 작업하세요. 그래야 짧은 시간에 넓은 면적을 도장할 수 있어요. 분사 작업 끝나면 붓으로 마무리하는 것도 잊지 마시고요.\n__________", "options": ["칼로 씨, 오늘 작업해야 하는 구역이 어디예요?", "네, 물 분사기로 청소한 후에 물기를 완전히 제거해 놓았습니다.", "잘 가르쳐 주신 덕분이에요. 띳장 작업이 끝나면 밑동잡이를 설치하는 거 맞지요?", "선체 표면을 물로 깨끗하게 청소했지요?"], "answer": "칼로 씨, 오늘 작업해야 하는 구역이 어디예요?", "exp": "प्रश्न: “에어 스프레이 건 말고 에어리스 스프레이 건으로 작업하세요. 그래야 짧은 시간에 넓은 면적을 도장할 수 있어요. 분사 작업 끝나면 붓으로 마무리하는 것도 잊지 마시고요.” (एयर स्प्रे गनको सट्टा एयरलेस स्प्रे गन प्रयोग गर्नुहोस्। त्यसरी छोटो समयमा ठूलो क्षेत्रफल रङ्गाउन सकिन्छ। छर्किसकेपछि ब्रसले अन्तिम रूप दिन नबिर्सनुहोस्।) — सही जवाफ: “칼로 씨, 오늘 작업해야 하는 구역이 어디예요?” (कार्लो, आज काम गर्नुपर्ने क्षेत्र कहाँ हो?)"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["에어 스프레이 건으로 작업하면 되지요?", "수조으로 작업하면 되지요?", "발파하다/폭파하다으로 작업하면 되지요?", "조타실으로 작업하면 되지요?"], "answer": "에어 스프레이 건으로 작업하면 되지요?", "exp": "सही वाक्य: “에어 스프레이 건으로 작업하면 되지요?” — अर्थ: “एयर स्प्रे गन प्रयोग गरे हुन्छ, हैन?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "칼로 씨, 오늘 작업해야 하는 구역이 어디예요? 조타실 쪽입니다. 비계 기둥은 다 세웠어요?", "options": ["네, 석탄이 거의 다 나온 것 같아요. 오늘은 석탄 덩어리가 크네요. 버럭도 많고요.", "칼로 씨, 오늘 작업해야 하는 구역이 어디예요?", "갱구 오른쪽에 있어요.", "일주일에 한 번씩 소독해야 소들이 병에 걸리지 않아요. 소 이동시키고 다라 씨한테 청소 도구 좀 가져오게 하고, 프엉 씨는 소독할 준비를 좀 해 주세요. 다라 씨는 소독을 해 본 적이 없거든요."], "answer": "칼로 씨, 오늘 작업해야 하는 구역이 어디예요?", "exp": "पाठमा भएको वाक्य नै सही हो: “칼로 씨, 오늘 작업해야 하는 구역이 어디예요?” — अर्थ: “कार्लो, आज काम गर्नुपर्ने क्षेत्र कहाँ हो?”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "건강 진단은 건강할 때 __________으로 받는 것이 좋다.", "options": ["부표", "작업발판", "선탄장", "정기적"], "answer": "정기적", "exp": "पूरा वाक्य: “건강 진단은 건강할 때 정기적으로 받는 것이 좋다.” — ‘정기적’ भनेको ‘नियमित’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "고객", "options": ["바늘대", "끌어올리다", "손님", "수조"], "answer": "손님", "exp": "‘고객’ (ग्राहक) सँग सम्बन्धित शब्द ‘손님’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["조타실 쪽입니다.", "에어 스프레이 건 쪽입니다.", "변색 쪽입니다.", "통발 쪽입니다."], "answer": "조타실 쪽입니다.", "exp": "सही वाक्य: “조타실 쪽입니다.” — अर्थ: “चालक कक्ष नजिकै हो।”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "비계 기둥은 다 세웠어요?\n__________", "options": ["네, 물 분사기로 청소한 후에 물기를 완전히 제거해 놓았습니다.", "에어 스프레이 건 말고 에어리스 스프레이 건으로 작업하세요. 그래야 짧은 시간에 넓은 면적을 도장할 수 있어요. 분사 작업 끝나면 붓으로 마무리하는 것도 잊지 마시고요.", "네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.", "선체 표면을 물로 깨끗하게 청소했지요?"], "answer": "네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.", "exp": "प्रश्न: “비계 기둥은 다 세웠어요?” (मचानका खम्बा सबै खडा गरिए?) — सही जवाफ: “네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.” (हो, मचानका खम्बा सबै खडा गरिए, र तेर्सो पाइप जोड्ने काम पनि झन्डै सकियो।)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "사냥꾼의 총에 맞은 새가 __________으로 떨어졌다.", "options": ["수직", "임시로", "온도계", "함마(해머)"], "answer": "수직", "exp": "पूरा वाक्य: “사냥꾼의 총에 맞은 새가 수직으로 떨어졌다.” — ‘수직’ भनेको ‘ठाडो’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "면적", "options": ["넓이", "금이 가다", "채탄", "고장"], "answer": "넓이", "exp": "‘면적’ (क्षेत्रफल) सँग सम्बन्धित शब्द ‘넓이’ हो।"}];
-const KEY='eps-quiz-ch48';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "면적", "options": ["넓이", "수평갱", "차광막", "밑동잡이"], "answer": "넓이", "exp": "‘면적’ (क्षेत्रफल) सँग सम्बन्धित शब्द ‘넓이’ हो।"}, {"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "물기", "options": ["고압 분사기", "수분", "사갱", "밑받침 철물"], "answer": "수분", "exp": "‘물기’ (ओसिलोपन) सँग सम्बन्धित शब्द ‘수분’ हो।"}, {"type": "관계있는 단어", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "고객", "options": ["손님", "물고기/어류", "양망기", "장선"], "answer": "손님", "exp": "‘고객’ (ग्राहक) सँग सम्बन्धित शब्द ‘손님’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "__________ 쪽입니다.", "options": ["갱구", "금이 가다", "사료를 주다", "조타실"], "answer": "조타실", "exp": "पूरा वाक्य: “조타실 쪽입니다.” — अर्थ: “चालक कक्ष नजिकै हो।”। ‘조타실’ भनेको ‘चालक कक्ष’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________이 좋습니다.", "options": ["유통기한", "품질", "지주를 세우다", "사갱"], "answer": "품질", "exp": "पूरा वाक्य: “품질이 좋습니다.” — ‘품질’ भनेको ‘गुणस्तर’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________ 표면을 물로 깨끗하게 청소했지요?", "options": ["탄광", "선체", "채탄", "마무리하다"], "answer": "선체", "exp": "पूरा वाक्य: “선체 표면을 물로 깨끗하게 청소했지요?” — अर्थ: “जहाजको सतह पानीले सफा गर्नुभयो?”। ‘선체’ भनेको ‘जहाजको ढाँचा’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "호텔은 더 많은 __________을 유치하기 위해 숙박비를 내렸다.", "options": ["펌프", "바구니", "차광막", "고객"], "answer": "고객", "exp": "पूरा वाक्य: “호텔은 더 많은 고객을 유치하기 위해 숙박비를 내렸다.” — ‘고객’ भनेको ‘ग्राहक’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "사냥꾼의 총에 맞은 새가 __________으로 떨어졌다.", "options": ["수직", "가새", "밑받침 철물", "지지대"], "answer": "수직", "exp": "पूरा वाक्य: “사냥꾼의 총에 맞은 새가 수직으로 떨어졌다.” — ‘수직’ भनेको ‘ठाडो’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________으로 작업하면 되지요?", "options": ["에어 스프레이 건", "티플링실", "닻", "금이 가다"], "answer": "에어 스프레이 건", "exp": "पूरा वाक्य: “에어 스프레이 건으로 작업하면 되지요?” — अर्थ: “एयर स्प्रे गन प्रयोग गरे हुन्छ, हैन?”। ‘에어 스프레이 건’ भनेको ‘एयर स्प्रे गन’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "칼로 씨, 오늘 작업해야 하는 구역이 어디예요? 조타실 쪽입니다. 비계 기둥은 다 세웠어요?", "options": ["자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.", "갱구 오른쪽에 있어요.", "조사료를 먼저 주고 배합 사료는 나중에 주세요. 두 가지를 같이 주면 배합 사료만 골라 먹거든요.", "칼로 씨, 오늘 작업해야 하는 구역이 어디예요?"], "answer": "칼로 씨, 오늘 작업해야 하는 구역이 어디예요?", "exp": "पाठमा भएको वाक्य नै सही हो: “칼로 씨, 오늘 작업해야 하는 구역이 어디예요?” — अर्थ: “कार्लो, आज काम गर्नुपर्ने क्षेत्र कहाँ हो?”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "반장님, 도장 준비를 마쳤습니다. 선체 표면을 물로 깨끗하게 청소했지요? 네, 물 분사기로 청소한 후에 물기를 완전히 제거해 놓았습니다.", "options": ["반장님, 도장 준비를 마쳤습니다.", "아니요, 왕민 씨하고 장웨이 씨는 선탄장으로 가세요. 내일 석탄 출하를 해야 돼서 일손이 더 필요하대요.", "네, 해 보겠습니다. 그런데 배합 사료랑 조사료를 같이 주면 될까요?", "오늘은 분 감기 작업을 합시다. 해 본 적 있어요?"], "answer": "반장님, 도장 준비를 마쳤습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “반장님, 도장 준비를 마쳤습니다.” — अर्थ: “बान्जाङनिम, मैले रङ्गाउने तयारी सकें।”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "비계 기둥은 다 세웠어요?\n__________", "options": ["선체 표면을 물로 깨끗하게 청소했지요?", "네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.", "반장님, 도장 준비를 마쳤습니다.", "생각보다 많이 진행했네요."], "answer": "네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.", "exp": "प्रश्न: “비계 기둥은 다 세웠어요?” (मचानका खम्बा सबै खडा गरिए?) — सही जवाफ: “네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.” (हो, मचानका खम्बा सबै खडा गरिए, र तेर्सो पाइप जोड्ने काम पनि झन्डै सकियो।)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "에어 스프레이 건 말고 에어리스 스프레이 건으로 작업하세요. 그래야 짧은 시간에 넓은 면적을 도장할 수 있어요. 분사 작업 끝나면 붓으로 마무리하는 것도 잊지 마시고요.\n__________", "options": ["조타실 쪽입니다.", "칼로 씨, 오늘 작업해야 하는 구역이 어디예요?", "잘 가르쳐 주신 덕분이에요. 띳장 작업이 끝나면 밑동잡이를 설치하는 거 맞지요?", "어디 봅시다. 표면이 깨끗해졌네요. 바로 도장 작업을 하면 되겠어요."], "answer": "칼로 씨, 오늘 작업해야 하는 구역이 어디예요?", "exp": "प्रश्न: “에어 스프레이 건 말고 에어리스 스프레이 건으로 작업하세요. 그래야 짧은 시간에 넓은 면적을 도장할 수 있어요. 분사 작업 끝나면 붓으로 마무리하는 것도 잊지 마시고요.” (एयर स्प्रे गनको सट्टा एयरलेस स्प्रे गन प्रयोग गर्नुहोस्। त्यसरी छोटो समयमा ठूलो क्षेत्रफल रङ्गाउन सकिन्छ। छर्किसकेपछि ब्रसले अन्तिम रूप दिन नबिर्सनुहोस्।) — सही जवाफ: “칼로 씨, 오늘 작업해야 하는 구역이 어디예요?” (कार्लो, आज काम गर्नुपर्ने क्षेत्र कहाँ हो?)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "화살은 지면과 __________을 이루며 날아가 과녁에 꽂혔다.", "options": ["분사하다", "안정성", "물고기/어류", "수평"], "answer": "수평", "exp": "पूरा वाक्य: “화살은 지면과 수평을 이루며 날아가 과녁에 꽂혔다.” — ‘수평’ भनेको ‘तेर्सो’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "네, 물 분사기로 청소한 후에 __________를 완전히 제거해 놓았습니다.", "options": ["안전 로프", "물기", "장선", "띳장"], "answer": "물기", "exp": "पूरा वाक्य: “네, 물 분사기로 청소한 후에 물기를 완전히 제거해 놓았습니다.” — अर्थ: “हो, पानी स्प्रेयरले सफा गरेर ओसिलोपन पूरै हटाएँ।”। ‘물기’ भनेको ‘ओसिलोपन’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다. 생각보다 많이 진행했네요. 잘 가르쳐 주신 덕분이에요. 띳장 작업이 끝나면 밑동잡이를 설치하는 거 맞지요?", "options": ["벌채지에서 연락이 왔어요. 벌목이 끝났대요.", "반장님, 오늘도 4번 막장에서 작업하면 돼요?", "네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.", "그럼 오늘 한번 해 보세요. 소에게 사료를 줄 때는 저울로 재서 양을 맞추세요. 그리고 바가지로 퍼서 주세요."], "answer": "네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 비계 기둥은 모두 세웠고, 띳장도 거의 다 붙였습니다.” — अर्थ: “हो, मचानका खम्बा सबै खडा गरिए, र तेर्सो पाइप जोड्ने काम पनि झन्डै सकियो।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "어디 봅시다. 표면이 깨끗해졌네요. 바로 도장 작업을 하면 되겠어요. 에어 스프레이 건으로 작업하면 되지요? 에어 스프레이 건 말고 에어리스 스프레이 건으로 작업하세요. 그래야 짧은 시간에 넓은 면적을 도장할 수 있어요. 분사 작업 끝나면 붓으로 마무리하는 것도 잊지 마시고요.", "options": ["자, 그물을 끌어올렸으니까 이제 세척을 시작합시다.", "어디 봅시다. 표면이 깨끗해졌네요. 바로 도장 작업을 하면 되겠어요.", "선탄장이요? 거기서는 뭘 하면 돼요?", "혼자 하기 힘드니까 다라 씨랑 같이 하세요. 나는 트랙터로 톱밥 좀 가져올게요. 참, 소독도 해야 되는데……."], "answer": "어디 봅시다. 표면이 깨끗해졌네요. 바로 도장 작업을 하면 되겠어요.", "exp": "पाठमा भएको वाक्य नै सही हो: “어디 봅시다. 표면이 깨끗해졌네요. 바로 도장 작업을 하면 되겠어요.” — अर्थ: “हेरौं। सतह अब सफा भयो। तुरुन्तै सतह रङ्गाउन सुरु गर्न सक्नुहुन्छ।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "한국은 세계적으로 유명한 조선업 국가 중 하나로, 대형 선박 및 특수 선박을 건조하는 데 있어 높은 기술을 갖추고 있습니다. 한국의 조선업은 1970년대에 정부 주도의 핵심 산업으로 시작되어, 세계적인 경쟁력을 갖추고 있습니다. 한국에는 현대중공업, 삼성중공업, 대우조선해양 등과 같은 세계적인 조선업체들이 있는데, 이들은 전 세계 대형 선박 건조 분야에서 높은 시장 점유율을 차지하고 있습니다. 한국의 조선업은 기술력, 생산성, 가격 경쟁력 등에서 높은 평가를 받고 있습니다. 2020년을 기준으로 한국의 조선업은 R&D 및 설계, 생산 부문의 경쟁력을 포함한 종합경쟁력에서 세계 1위를 차지하였습니다. 선종별 경쟁력에 있어서도 가스운반선, 유조선, 컨테이너선 등에서 높은 경쟁력을 확보하고 있습니다. 그러나 최근 몇 년간 한국의 조선업은 세계적인 경기 침체와 경쟁의 심화로 인해 다소 어려움을 겪고 있습니다. 이를 극복하고자 한국 조선업은 기술 혁신과 구조 개선을 통해 경쟁력을 강화하는 등 조선 선두국의 입지를 유지하기 위한 노력을 끊임없이 하고 있습니다.", "options": ["양식업은 연근해 혹은 인근 연안에서 조개류, 해조류, 어류 등을 양식하는 산업으로, 해양 자원 관리 및 수산물 공급에서 중요한 역할을 담당하고 있습니다. 한국은 삼면이 바다로 둘러싸여 있어 양식업에 적합한 환경을 갖추고 있습니다.", "한국은 세계적으로 유명한 조선업 국가 중 하나로, 대형 선박 및 특수 선박을 건조하는 데 있어 높은 기술을 갖추고 있습니다. 한국의 조선업은 1970년대에 정부 주도의 핵심 산업으로 시작되어, 세계적인 경쟁력을 갖추고 있습니다. 한국에는 현대중공업, 삼성중공업, 대우조선해양 등과 같은 세계적인 조선업체들이 있는데, 이들은 전 세계 대형 선박 건조 분야에서 높은 시장 점유율을 차지하고 있습니다.", "그럼 지금 소들을 다른 우방으로 이동시킬까요?", "한국의 육류 소비"], "answer": "한국은 세계적으로 유명한 조선업 국가 중 하나로, 대형 선박 및 특수 선박을 건조하는 데 있어 높은 기술을 갖추고 있습니다. 한국의 조선업은 1970년대에 정부 주도의 핵심 산업으로 시작되어, 세계적인 경쟁력을 갖추고 있습니다. 한국에는 현대중공업, 삼성중공업, 대우조선해양 등과 같은 세계적인 조선업체들이 있는데, 이들은 전 세계 대형 선박 건조 분야에서 높은 시장 점유율을 차지하고 있습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “한국은 세계적으로 유명한 조선업 국가 중 하나로, 대형 선박 및 특수 선박을 건조하는 데 있어 높은 기술을 갖추고 있습니다. 한국의 조선업은 1970년대에 정부 주도의 핵심 산업으로 시작되어, 세계적인 경쟁력을 갖추고 있습니다. 한국에는 현대중공업, 삼성중공업, 대우조선해양 등과 같은 세계적인 조선업체들이 있는데, 이들은 전 세계 대형 선박 건조 분야에서 높은 시장 점유율을 차지하고 있습니다.” — अर्थ: “दक्षिण कोरिया विश्वका अग्रणी जहाज निर्माण राष्ट्रहरूमध्ये एक हो र ठूला तथा विशेष जहाज निर्माणमा उन्नत प्रविधिका लागि चिनिन्छ। देशको जहाज निर्माण उद्योग 1970 को दशकमा सरकारले अघि बढाएको मुख्य क्षेत्रका रूपमा सुरु भयो, र त्यसपछि उल्लेखनीय विश्वव्यापी प्रतिस्पर्धात्मकता विकास गरेको छ। Hyundai Heavy Industries, Samsung Heavy Industries र Daewoo Shipbuilding & Marine Engineering जस्ता प्रमुख दक्षिण कोरियाली जहाज निर्माताहरूले विश्वव्यापी ठूला जहाज निर्माण क्षेत्रमा ठूलो बजार हिस्सा ओगटेका छन्।”"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "유난히 까맣고 반짝이는 영수의 눈동자는 __________를 머금은 듯 촉촉하고 은은했다.", "options": ["물기", "선수부", "선원실", "펌프"], "answer": "물기", "exp": "पूरा वाक्य: “유난히 까맣고 반짝이는 영수의 눈동자는 물기를 머금은 듯 촉촉하고 은은했다.” — ‘물기’ भनेको ‘ओसिलोपन’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "나는 서울에서만 살아온 대학 친구를 우리 __________의 유명한 음식 축제에 데려갔다.", "options": ["안전난간", "차광막", "안정성", "고장"], "answer": "고장", "exp": "पूरा वाक्य: “나는 서울에서만 살아온 대학 친구를 우리 고장의 유명한 음식 축제에 데려갔다.” — ‘고장’ भनेको ‘खराबी’ हो।"}];
+const KEY='eps-reading-ch48';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

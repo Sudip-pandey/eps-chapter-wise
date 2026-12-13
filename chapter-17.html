@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 17 — 휴가</title>
+<title>Chapter-17-휴가</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 17 — 휴가</h1><div class="sub">बिदा • 총 21문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-17-휴가</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "우리는 관광을 마치고 __________로 돌아갔다.", "options": ["숙소", "호텔", "도착하다", "동호회"], "answer": "숙소", "exp": "पूरा वाक्य: “우리는 관광을 마치고 숙소로 돌아갔다.” — ‘숙소’ भनेको ‘बासस्थान’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요. 자야: 저도 다음 휴가 때 가족하고 제주도에 가려고 해요. 왕민: 그래요? 해수욕장하고 한라산에 꼭 가세요. 정말 아름다워요.", "options": ["‘하고 같이/함께’는 명사와 결합하여 그 명사가 지시하는 대상이 어떤 행위를 함께 하는 대상임을 나타낸다. ‘같이/함께’는 생략할 수 있다.", "왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요.", "직원: 지하철역 근처에 조용한 원룸이 하나 있어요.", "프엉: 네, 요리하는 게 취미예요."], "answer": "왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요.", "exp": "पाठमा भएको वाक्य नै सही हो: “왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요.” — अर्थ: “म समुद्र तटमा गएँ। हान्लासान पहाड पनि चढेँ।”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________이 높습니다.", "options": ["짐을 풀다", "산", "조깅", "인터넷"], "answer": "산", "exp": "पूरा वाक्य: “산이 높습니다.” — ‘산’ भनेको ‘पहाड’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["마두: 아궁 씨, 사진을 찍다 휴가 때 뭐 할 거예요?", "마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?", "마두: 아궁 씨, 유스 호스텔 휴가 때 뭐 할 거예요?", "마두: 아궁 씨, 낚시하다 휴가 때 뭐 할 거예요?"], "answer": "마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?", "exp": "सही वाक्य: “마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?” — अर्थ: “आगुङ, यो बिदामा के गर्नुहुन्छ?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "등산", "options": ["짐을 풀다", "집", "도착하다", "등반"], "answer": "등반", "exp": "‘등산’ (पदयात्रा) को समानार्थी ‘등반’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "바다", "options": ["해양", "집을 보다", "축구", "부동산에 가다"], "answer": "해양", "exp": "‘바다’ (समुद्र) सँग सम्बन्धित शब्द ‘해양’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "자야: 왕민 씨, 제주도 여행은 어땠어요? 왕민: 아주 좋았어요. 경치가 좋고 음식도 맛있었어요. 자야: 제주도에서 뭐 했어요?", "options": ["셔츠하고 반바지를 입고 있어요.", "아궁: 네, 좋아요. 이번 주말에 만나요.", "자야: 왕민 씨, 제주도 여행은 어땠어요?", "이 노란색 치마가 예쁘네요. 이 치마 어때요?"], "answer": "자야: 왕민 씨, 제주도 여행은 어땠어요?", "exp": "पाठमा भएको वाक्य नै सही हो: “자야: 왕민 씨, 제주도 여행은 어땠어요?” — अर्थ: “वाङमिन, जेजु टापुको भ्रमण कस्तो भयो?”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________가 넓습니다.", "options": ["방", "편의 시설", "다음", "바다"], "answer": "바다", "exp": "पूरा वाक्य: “바다가 넓습니다.” — ‘바다’ भनेको ‘समुद्र’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요? 아궁: 친구하고 부산에 여행을 갈 거예요. 마두: 그래요? 부산에 갈 때 뭘 타고 가요?", "options": ["아, 저기 왕민 씨가 있네요. 왕민 씨!", "자야: 다음 달에 원룸 계약이 끝나요. 월세가 비싸서 이사하고 싶어요.", "마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?", "‘하고 같이/함께’는 명사와 결합하여 그 명사가 지시하는 대상이 어떤 행위를 함께 하는 대상임을 나타낸다. ‘같이/함께’는 생략할 수 있다."], "answer": "마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?", "exp": "पाठमा भएको वाक्य नै सही हो: “마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?” — अर्थ: “आगुङ, यो बिदामा के गर्नुहुन्छ?”"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "바다", "options": ["해양", "기타를 치다", "짐을 싸다", "테니스"], "answer": "해양", "exp": "‘바다’ (समुद्र) को समानार्थी ‘해양’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "마두: 숙소는 예약했어요?\n__________", "options": ["이따가 전화 드릴게요.", "마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?", "아궁: 네, 싸고 좋은 호텔이 있어서 그 호텔을 예약했어요.", "아궁: 친구하고 부산에 여행을 갈 거예요."], "answer": "아궁: 네, 싸고 좋은 호텔이 있어서 그 호텔을 예약했어요.", "exp": "प्रश्न: “마두: 숙소는 예약했어요?” (बासस्थान बुक गर्नुभयो?) — सही जवाफ: “아궁: 네, 싸고 좋은 호텔이 있어서 그 호텔을 예약했어요.” (हजुर, सस्तो र राम्रो होटेल भएकाले त्यो होटेल बुक गरेँ।)"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "바다", "options": ["집을 보다", "아파트", "많다", "육지"], "answer": "육지", "exp": "‘바다’ (समुद्र) को विपरीतार्थी ‘육지’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?\n__________", "options": ["아궁: 친구하고 부산에 여행을 갈 거예요.", "왕민: 아주 좋았어요. 경치가 좋고 음식도 맛있었어요.", "자야: 제주도에서 뭐 했어요?", "왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요."], "answer": "아궁: 친구하고 부산에 여행을 갈 거예요.", "exp": "प्रश्न: “마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?” (आगुङ, यो बिदामा के गर्नुहुन्छ?) — सही जवाफ: “아궁: 친구하고 부산에 여행을 갈 거예요.” (साथीसँग बुसान भ्रमणमा जानेछु।)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "마두: 아궁 씨, __________ 휴가 때 뭐 할 거예요?", "options": ["스키", "아파트", "이번", "교통"], "answer": "이번", "exp": "पूरा वाक्य: “마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?” — अर्थ: “आगुङ, यो बिदामा के गर्नुहुन्छ?”। ‘이번’ भनेको ‘यस पटक’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["마두: 해수욕장는 예약했어요?", "마두: 숙소는 예약했어요?", "마두: 실외는 예약했어요?", "마두: 편하다는 예약했어요?"], "answer": "마두: 숙소는 예약했어요?", "exp": "सही वाक्य: “마두: 숙소는 예약했어요?” — अर्थ: “बासस्थान बुक गर्नुभयो?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "아이들은 __________에서 헤엄을 치며 즐거워했다.", "options": ["강", "배드민턴", "시끄럽다", "유적지"], "answer": "강", "exp": "पूरा वाक्य: “아이들은 강에서 헤엄을 치며 즐거워했다.” — ‘강’ भनेको ‘नदी’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["마두: 많다 부산에 갈 때 뭘 타고 가요?", "마두: 골프 부산에 갈 때 뭘 타고 가요?", "마두: 도착하다 부산에 갈 때 뭘 타고 가요?", "마두: 그래요? 부산에 갈 때 뭘 타고 가요?"], "answer": "마두: 그래요? 부산에 갈 때 뭘 타고 가요?", "exp": "सही वाक्य: “마두: 그래요? 부산에 갈 때 뭘 타고 가요?” — अर्थ: “साँचै? बुसान कसरी जानुहुन्छ?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "아주", "options": ["이사하다", "좁다", "매우", "사진을 찍다"], "answer": "매우", "exp": "‘아주’ (धेरै) सँग सम्बन्धित शब्द ‘매우’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "등산", "options": ["등반", "타다", "농구", "강"], "answer": "등반", "exp": "‘등산’ (पदयात्रा) सँग सम्बन्धित शब्द ‘등반’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "가: 여보세요? 자야 씨, 바빠요?\n__________", "options": ["아궁: 네, 싸고 좋은 호텔이 있어서 그 호텔을 예약했어요.", "나: 네, 좀 바빠요. 이따가 전화 드릴게요.", "가: 여보세요? 자야 씨, 바빠요?", "이따가 전화 드릴게요."], "answer": "나: 네, 좀 바빠요. 이따가 전화 드릴게요.", "exp": "प्रश्न: “가: 여보세요? 자야 씨, 바빠요?” (हेलो? जाया, तपाईं व्यस्त हुनुहुन्छ?) — सही जवाफ: “나: 네, 좀 바빠요. 이따가 전화 드릴게요.” (हो, म अलि व्यस्त छु। म पछि फोन गर्छु।)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "마두: __________는 예약했어요?", "options": ["좋다", "숙소", "주로", "테니스"], "answer": "숙소", "exp": "पूरा वाक्य: “마두: 숙소는 예약했어요?” — अर्थ: “बासस्थान बुक गर्नुभयो?”। ‘숙소’ भनेको ‘बासस्थान’ हो।"}];
-const KEY='eps-quiz-ch17';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "바다", "options": ["좁다", "유적지", "펜션", "해양"], "answer": "해양", "exp": "‘바다’ (समुद्र) सँग सम्बन्धित शब्द ‘해양’ हो।"}, {"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "아주", "options": ["호수", "깨끗하다", "콘도", "매우"], "answer": "매우", "exp": "‘아주’ (धेरै) सँग सम्बन्धित शब्द ‘매우’ हो।"}, {"type": "관계있는 단어", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "등산", "options": ["등반", "독서하다", "사진을 찍다", "시끄럽다"], "answer": "등반", "exp": "‘등산’ (पदयात्रा) सँग सम्बन्धित शब्द ‘등반’ हो।"}, {"type": "반대말", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "바다", "options": ["육지", "전망", "집을 보다", "표를 사다"], "answer": "육지", "exp": "‘바다’ (समुद्र) को विपरीतार्थी ‘육지’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________가 넓습니다.", "options": ["골프", "오피스텔", "출발하다", "바다"], "answer": "바다", "exp": "पूरा वाक्य: “바다가 넓습니다.” — ‘바다’ भनेको ‘समुद्र’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________이 높습니다.", "options": ["조용하다", "자주", "배드민턴", "산"], "answer": "산", "exp": "पूरा वाक्य: “산이 높습니다.” — ‘산’ भनेको ‘पहाड’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "우리는 관광을 마치고 __________로 돌아갔다.", "options": ["출발하다", "하다", "숙소", "농구"], "answer": "숙소", "exp": "पूरा वाक्य: “우리는 관광을 마치고 숙소로 돌아갔다.” — ‘숙소’ भनेको ‘बासस्थान’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "아이들은 __________에서 헤엄을 치며 즐거워했다.", "options": ["편하다", "수영", "강", "자주"], "answer": "강", "exp": "पूरा वाक्य: “아이들은 강에서 헤엄을 치며 즐거워했다.” — ‘강’ भनेको ‘नदी’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "마두: 아궁 씨, __________ 휴가 때 뭐 할 거예요?", "options": ["묵다", "집", "콘도", "이번"], "answer": "이번", "exp": "पूरा वाक्य: “마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?” — अर्थ: “आगुङ, यो बिदामा के गर्नुहुन्छ?”। ‘이번’ भनेको ‘यस पटक’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "아궁: KTX를 탈 거예요. 마두: 숙소는 예약했어요? 아궁: 네, 싸고 좋은 호텔이 있어서 그 호텔을 예약했어요.", "options": ["자야: 아니요, 안 싱거워요. 아주 맛있어요.", "그럼 이 파란색 원피스는 어때요?", "아궁: KTX를 탈 거예요.", "가: 무슨 음식을 좋아해요?"], "answer": "아궁: KTX를 탈 거예요.", "exp": "पाठमा भएको वाक्य नै सही हो: “아궁: KTX를 탈 거예요.” — अर्थ: “KTX चढेर जानेछु।”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "자야: 왕민 씨, 제주도 여행은 어땠어요? 왕민: 아주 좋았어요. 경치가 좋고 음식도 맛있었어요. 자야: 제주도에서 뭐 했어요?", "options": ["자야: 왕민 씨, 제주도 여행은 어땠어요?", "프엉: 네, 요리하는 게 취미예요.", "자야: 아니요, 저는 보통 집에서 인터넷으로 영화를 봐요.", "여기 무슨 고기 들어갔어요?"], "answer": "자야: 왕민 씨, 제주도 여행은 어땠어요?", "exp": "पाठमा भएको वाक्य नै सही हो: “자야: 왕민 씨, 제주도 여행은 어땠어요?” — अर्थ: “वाङमिन, जेजु टापुको भ्रमण कस्तो भयो?”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "가: 여보세요? 자야 씨, 바빠요?\n__________", "options": ["왕민: 아주 좋았어요. 경치가 좋고 음식도 맛있었어요.", "자야: 제주도에서 뭐 했어요?", "아궁: KTX를 탈 거예요.", "나: 네, 좀 바빠요. 이따가 전화 드릴게요."], "answer": "나: 네, 좀 바빠요. 이따가 전화 드릴게요.", "exp": "प्रश्न: “가: 여보세요? 자야 씨, 바빠요?” (हेलो? जाया, तपाईं व्यस्त हुनुहुन्छ?) — सही जवाफ: “나: 네, 좀 바빠요. 이따가 전화 드릴게요.” (हो, म अलि व्यस्त छु। म पछि फोन गर्छु।)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "자야: 제주도에서 뭐 했어요?\n__________", "options": ["마두: 그래요? 부산에 갈 때 뭘 타고 가요?", "자야: 왕민 씨, 제주도 여행은 어땠어요?", "아궁: KTX를 탈 거예요.", "왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요."], "answer": "왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요.", "exp": "प्रश्न: “자야: 제주도에서 뭐 했어요?” (जेजु टापुमा के गर्नुभयो?) — सही जवाफ: “왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요.” (म समुद्र तटमा गएँ। हान्लासान पहाड पनि चढेँ।)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "나는 가족들과 __________으로 여행을 가서 함께 목욕했다.", "options": ["좋다", "온천", "주로", "펜션"], "answer": "온천", "exp": "पूरा वाक्य: “나는 가족들과 온천으로 여행을 가서 함께 목욕했다.” — ‘온천’ भनेको ‘तातो पानी कुण्ड’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "자동차가 __________ 빠르게 도로 위를 달려간다.", "options": ["아주", "낚시하다", "출발하다", "독서하다"], "answer": "아주", "exp": "पूरा वाक्य: “자동차가 아주 빠르게 도로 위를 달려간다.” — ‘아주’ भनेको ‘धेरै’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "이따가 전화 드릴게요. 가: 여보세요? 자야 씨, 바빠요? 나: 네, 좀 바빠요. 이따가 전화 드릴게요.", "options": ["자야: 다음 달에 원룸 계약이 끝나요. 월세가 비싸서 이사하고 싶어요.", "직원: 오십만 원이에요. 조금 비싸지만 깨끗해요. 그리고 근처에 편의 시설이 많아서 좋아요.", "이따가 전화 드릴게요.", "민수: 저도 축구를 좋아해요. 그래서 토요일마다 동호회 친구들하고 같이 축구를 해요."], "answer": "이따가 전화 드릴게요.", "exp": "पाठमा भएको वाक्य नै सही हो: “이따가 전화 드릴게요.” — अर्थ: “पछि फोन गर्छु।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요. 자야: 저도 다음 휴가 때 가족하고 제주도에 가려고 해요. 왕민: 그래요? 해수욕장하고 한라산에 꼭 가세요. 정말 아름다워요.", "options": ["자야: 제 취미는 등산이에요. 왕민 씨는 시간이 있을 때 뭐 해요?", "최근 들어서는 한복 페스티벌이나 한복 패션쇼 등을 통해 한복의 아름다움을 세계적으로 널리 알리려는 노력이 이어지고 있습니다.", "왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요.", "영화관 앞에 있어요."], "answer": "왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요.", "exp": "पाठमा भएको वाक्य नै सही हो: “왕민: 해수욕장에 갔어요. 그리고 한라산 등산도 했어요.” — अर्थ: “म समुद्र तटमा गएँ। हान्लासान पहाड पनि चढेँ।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요? 아궁: 친구하고 부산에 여행을 갈 거예요. 마두: 그래요? 부산에 갈 때 뭘 타고 가요?", "options": ["떡국은 설날 아침에 온 가족이 둘러앉아 먹는 음식입니다. 떡국은 소고기, 멸치 등을 넣고 오래 끓여 만든 국물에 흰떡을 넣고 끓인 다음 계란 지단이나 김, 파 등을 올려 먹는 음식입니다. 한국 사람들은 떡국을 먹으면서 새해의 시작을 기념하며 서로 덕담을 주고받습니다.", "왕민: 그럼 자야 씨도 영화관에 자주 가요?", "칼로: 월세가 얼마예요?", "마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?"], "answer": "마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?", "exp": "पाठमा भएको वाक्य नै सही हो: “마두: 아궁 씨, 이번 휴가 때 뭐 할 거예요?” — अर्थ: “आगुङ, यो बिदामा के गर्नुहुन्छ?”"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "마두: __________는 예약했어요?", "options": ["이사하다", "여행을 계획하다", "숙소", "그래요?"], "answer": "숙소", "exp": "पूरा वाक्य: “마두: 숙소는 예약했어요?” — अर्थ: “बासस्थान बुक गर्नुभयो?”। ‘숙소’ भनेको ‘बासस्थान’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "__________을 할 때에는 산에 쓰레기를 버리지 말아야 한다.", "options": ["좁다", "치다", "등산", "구하다"], "answer": "등산", "exp": "पूरा वाक्य: “등산을 할 때에는 산에 쓰레기를 버리지 말아야 한다.” — ‘등산’ भनेको ‘पदयात्रा’ हो।"}];
+const KEY='eps-reading-ch17';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

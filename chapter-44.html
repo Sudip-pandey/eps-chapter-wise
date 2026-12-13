@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 44 — 토목 시공</title>
+<title>Chapter-44-토목 시공</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 44 — 토목 시공</h1><div class="sub">सिभिल इन्जिनियरिङ • 총 21문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-44-토목 시공</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요. 반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요? 네, 그렇게 하죠. 다지기 작업 전에 돌부터 먼저 제거하고요. 안 그러면 다칠 수 있어요.", "options": ["한국인은 소고기, 닭고기, 돼지고기 등 다양한 육류를 즐깁니다. 그중에서도 한국을 대표하는 음식 중 하나로 삼겹살이 꼽힐 정도로 한국인은 돼지고기를 많이 먹습니다.", "반장님, 원목 준비해 뒀습니다. 이제 재단하면 되지요?", "좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요.", "그럼 망치하고 케이블타이도 같이 가져오세요."], "answer": "좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요.", "exp": "पाठमा भएको वाक्य नै सही हो: “좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요.” — अर्थ: “राम्रो। त्यसो भए एक्स्काभेटरले पुनः पुर्ने काम केही अगाडि बढेपछि दाब्ने काम सुरु गर्नुहोस्।”"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "나누다", "options": ["콘크리트", "참외", "땅을 파다(터파기)", "가르다"], "answer": "가르다", "exp": "‘나누다’ (बाँड्नु) सँग सम्बन्धित शब्द ‘가르다’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "너비", "options": ["호미", "넓이", "너비", "빨아들이다/흡입하다"], "answer": "넓이", "exp": "‘너비’ (चौडाइ) सँग सम्बन्धित शब्द ‘넓이’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "여덟 시야. __________ 일어나. 지각하겠다.", "options": ["배근하다", "트럭에 싣다", "어서", "결속선"], "answer": "어서", "exp": "पूरा वाक्य: “여덟 시야. 어서 일어나. 지각하겠다.” — ‘어서’ भनेको ‘छिटो’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "여기가 오늘 준설 작업을 할 곳이에요?\n__________", "options": ["그럼 그곳은 고압 호스로 물을 뿌려서 흙을 부드럽게 만듭시다.", "네. 하천에 토사가 많이 쌓여서 물이 잘 흐르지 못하네요. 시간이 많이 걸리겠어요. 어서 물부터 뺍시다.", "네, 다시 확인했어요.", "좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요."], "answer": "네. 하천에 토사가 많이 쌓여서 물이 잘 흐르지 못하네요. 시간이 많이 걸리겠어요. 어서 물부터 뺍시다.", "exp": "प्रश्न: “여기가 오늘 준설 작업을 할 곳이에요?” (आज ड्रेजिङ काम गर्ने ठाउँ यही हो?) — सही जवाफ: “네. 하천에 토사가 많이 쌓여서 물이 잘 흐르지 못하네요. 시간이 많이 걸리겠어요. 어서 물부터 뺍시다.” (हो। खोलामा धेरै थिग्रिएको पदार्थ थुप्रिएको छ, त्यसैले पानी राम्ररी बगिरहेको छैन। धेरै समय लाग्छ। पहिले पानी निकालौँ।)"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "학생들은 봄이 되자 학교 __________에 있는 공원으로 소풍을 갔다.", "options": ["가까이", "포도", "굳다", "철근"], "answer": "가까이", "exp": "पूरा वाक्य: “학생들은 봄이 되자 학교 가까이에 있는 공원으로 소풍을 갔다.” — ‘가까이’ भनेको ‘नजिकै’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["그럼 그곳은 잎사귀 호스로 물을 뿌려서 흙을 부드럽게 만듭시다.", "그럼 그곳은 트랙터 호스로 물을 뿌려서 흙을 부드럽게 만듭시다.", "그럼 그곳은 웨지 핀 호스로 물을 뿌려서 흙을 부드럽게 만듭시다.", "그럼 그곳은 고압 호스로 물을 뿌려서 흙을 부드럽게 만듭시다."], "answer": "그럼 그곳은 고압 호스로 물을 뿌려서 흙을 부드럽게 만듭시다.", "exp": "सही वाक्य: “그럼 그곳은 고압 호스로 물을 뿌려서 흙을 부드럽게 만듭시다.” — अर्थ: “त्यसो भए उच्च चापको होसले पानी छर्केर माटो नरम बनाऔँ।”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "인공위성은 지구 __________를 돌며 지구 사진을 찍는다.", "options": ["수확하다", "잎사귀", "주위", "비닐하우스"], "answer": "주위", "exp": "पूरा वाक्य: “인공위성은 지구 주위를 돌며 지구 사진을 찍는다.” — ‘주위’ भनेको ‘वरिपरि’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["배관 연결 작업이 끝났어요. 이제 변하다를 하면 될 것 같아요.", "배관 연결 작업이 끝났어요. 이제 파이다를 하면 될 것 같아요.", "배관 연결 작업이 끝났어요. 이제 충분히를 하면 될 것 같아요.", "배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요."], "answer": "배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요.", "exp": "सही वाक्य: “배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요.” — अर्थ: “पाइप जोड्ने काम सकियो। अब पुनः पुर्ने काम सुरु गर्न सकिन्छ जस्तो छ।”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "너비", "options": ["넓이", "익다", "관을 배치하다", "굳다"], "answer": "넓이", "exp": "‘너비’ (चौडाइ) को समानार्थी ‘넓이’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________ 연락이 없어서 궁금했어요.", "options": ["수로", "그동안", "부드럽다", "결속선"], "answer": "그동안", "exp": "पूरा वाक्य: “그동안 연락이 없어서 궁금했어요.” — ‘그동안’ भनेको ‘यसबीचमा’ हो।"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "굳다", "options": ["삽", "교차점", "부드럽다", "녹다"], "answer": "녹다", "exp": "‘굳다’ (कडा हुनु) को विपरीतार्थी ‘녹다’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요?\n__________", "options": ["네. 하천에 토사가 많이 쌓여서 물이 잘 흐르지 못하네요. 시간이 많이 걸리겠어요. 어서 물부터 뺍시다.", "그리고 반장님, 그동안 비가 많이 안 와서 저쪽은 흙이 딱딱하게 굳어 있어요.", "네, 그렇게 하죠. 다지기 작업 전에 돌부터 먼저 제거하고요. 안 그러면 다칠 수 있어요.", "좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요."], "answer": "네, 그렇게 하죠. 다지기 작업 전에 돌부터 먼저 제거하고요. 안 그러면 다칠 수 있어요.", "exp": "प्रश्न: “반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요?” (टोली प्रमुखज्यू, जलमार्ग साँघुरो भएकाले ह्यान्ड र्‍यामरले दाब्नुपर्छ, होइन?) — सही जवाफ: “네, 그렇게 하죠. 다지기 작업 전에 돌부터 먼저 제거하고요. 안 그러면 다칠 수 있어요.” (हो। त्यस्तै गरौँ। दाब्नुअघि पहिले ढुङ्गा हटाउनुपर्छ; नत्र कसैलाई चोट लाग्न सक्छ।)"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요. 누수가 발생하지 않도록 잘 연결했지요? 네, 다시 확인했어요.", "options": ["아, 아직 안 들고 왔습니다. 지금 바로 가지러 가겠습니다.", "네, 가져왔습니다. 그런데 웨지핀하고 플랫타이를 어떻게 사용해야 돼요?", "반장님, 원목 준비해 뒀습니다. 이제 재단하면 되지요?", "배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요."], "answer": "배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요.", "exp": "पाठमा भएको वाक्य नै सही हो: “배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요.” — अर्थ: “पाइप जोड्ने काम सकियो। अब पुनः पुर्ने काम सुरु गर्न सकिन्छ जस्तो छ।”"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "미루다", "options": ["울타리망을 설치하다/치다", "모래", "상자에 담다", "당기다"], "answer": "당기다", "exp": "‘미루다’ (स्थगित गर्नु) को विपरीतार्थी ‘당기다’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["반장님, 물을 빼다가 좁아서 핸드 램머로 다져야겠는데요?", "반장님, 감가 좁아서 핸드 램머로 다져야겠는데요?", "반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요?", "반장님, 그동안가 좁아서 핸드 램머로 다져야겠는데요?"], "answer": "반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요?", "exp": "सही वाक्य: “반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요?” — अर्थ: “टोली प्रमुखज्यू, जलमार्ग साँघुरो भएकाले ह्यान्ड र्‍यामरले दाब्नुपर्छ, होइन?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "반장님, __________가 좁아서 핸드 램머로 다져야겠는데요?", "options": ["자갈", "양", "펌프", "수로"], "answer": "수로", "exp": "पूरा वाक्य: “반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요?” — अर्थ: “टोली प्रमुखज्यू, जलमार्ग साँघुरो भएकाले ह्यान्ड र्‍यामरले दाब्नुपर्छ, होइन?”। ‘수로’ भनेको ‘जलमार्ग’ हो।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "나누다", "options": ["시멘트", "진행되다", "나뭇가지", "가르다"], "answer": "가르다", "exp": "‘나누다’ (बाँड्नु) को समानार्थी ‘가르다’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "민준이는 정장을 맞추기 위해 어깨 __________부터 쟀다.", "options": ["공사장", "살짝", "귤", "너비"], "answer": "너비", "exp": "पूरा वाक्य: “민준이는 정장을 맞추기 위해 어깨 너비부터 쟀다.” — ‘너비’ भनेको ‘चौडाइ’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "누수가 발생하지 않도록 잘 연결했지요?\n__________", "options": ["여기가 오늘 준설 작업을 할 곳이에요?", "네, 그렇게 하죠. 다지기 작업 전에 돌부터 먼저 제거하고요. 안 그러면 다칠 수 있어요.", "그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요.", "네, 다시 확인했어요."], "answer": "네, 다시 확인했어요.", "exp": "प्रश्न: “누수가 발생하지 않도록 잘 연결했지요?” (चुहिन नदिन राम्ररी जोड्नुभयो?) — सही जवाफ: “네, 다시 확인했어요.” (हो। फेरि जाँच गरेँ।)"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요. 그리고 반장님, 그동안 비가 많이 안 와서 저쪽은 흙이 딱딱하게 굳어 있어요. 그럼 그곳은 고압 호스로 물을 뿌려서 흙을 부드럽게 만듭시다.", "options": ["네, 가져왔습니다. 그런데 웨지핀하고 플랫타이를 어떻게 사용해야 돼요?", "한국의 육류 소비", "프엉 씨, 오후에는 축사 청소를 해야 돼요.", "그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요."], "answer": "그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요.", "exp": "पाठमा भएको वाक्य नै सही हो: “그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요.” — अर्थ: “त्यस्तै गरौँ। त्यसपछि सक्सन होसले थिग्रिएको पदार्थ चुस्नु राम्रो हुन्छ।”"}];
-const KEY='eps-quiz-ch44';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "너비", "options": ["넓이", "기둥", "지주대", "하중을 받다"], "answer": "넓이", "exp": "‘너비’ (चौडाइ) सँग सम्बन्धित शब्द ‘넓이’ हो।"}, {"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "나누다", "options": ["농약을 뿌리다", "낫", "가르다", "익다"], "answer": "가르다", "exp": "‘나누다’ (बाँड्नु) सँग सम्बन्धित शब्द ‘가르다’ हो।"}, {"type": "빈칸", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "여덟 시야. __________ 일어나. 지각하겠다.", "options": ["어서", "고구마", "침전물", "철근"], "answer": "어서", "exp": "पूरा वाक्य: “여덟 시야. 어서 일어나. 지각하겠다.” — ‘어서’ भनेको ‘छिटो’ हो।"}, {"type": "반대말", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "굳다", "options": ["건물을 짓다", "녹다", "딱딱하다", "진행되다"], "answer": "녹다", "exp": "‘굳다’ (कडा हुनु) को विपरीतार्थी ‘녹다’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "민준이는 정장을 맞추기 위해 어깨 __________부터 쟀다.", "options": ["너비", "구역", "채우다", "가까이"], "answer": "너비", "exp": "पूरा वाक्य: “민준이는 정장을 맞추기 위해 어깨 너비부터 쟀다.” — ‘너비’ भनेको ‘चौडाइ’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "나는 책을 다 보고 난 후 __________에 꽂아 놓았다.", "options": ["붉다", "제자리", "물을 빼다", "케이블타이"], "answer": "제자리", "exp": "पूरा वाक्य: “나는 책을 다 보고 난 후 제자리에 꽂아 놓았다.” — ‘제자리’ भनेको ‘ठाउँमा’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "반장님, __________가 좁아서 핸드 램머로 다져야겠는데요?", "options": ["수로", "기둥", "복잡하다", "나누다"], "answer": "수로", "exp": "पूरा वाक्य: “반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요?” — अर्थ: “टोली प्रमुखज्यू, जलमार्ग साँघुरो भएकाले ह्यान्ड र्‍यामरले दाब्नुपर्छ, होइन?”। ‘수로’ भनेको ‘जलमार्ग’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "인공위성은 지구 __________를 돌며 지구 사진을 찍는다.", "options": ["비닐하우스", "거푸집", "주위", "고추"], "answer": "주위", "exp": "पूरा वाक्य: “인공위성은 지구 주위를 돌며 지구 사진을 찍는다.” — ‘주위’ भनेको ‘वरिपरि’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "학생들은 봄이 되자 학교 __________에 있는 공원으로 소풍을 갔다.", "options": ["되메우기", "경운기", "사라지다", "가까이"], "answer": "가까이", "exp": "पूरा वाक्य: “학생들은 봄이 되자 학교 가까이에 있는 공원으로 소풍을 갔다.” — ‘가까이’ भनेको ‘नजिकै’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요. 누수가 발생하지 않도록 잘 연결했지요? 네, 다시 확인했어요.", "options": ["그런데 복숭아를 손으로 따요?", "체결 상태도 확인하고 타설 준비도 해야 되니까 하루이틀 정도는 기다려야 할걸요.", "배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요.", "그거 말고 의자도 있잖아요. 그것도 도색까지 하려면 시간이 꽤 걸릴 것 같은데요."], "answer": "배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요.", "exp": "पाठमा भएको वाक्य नै सही हो: “배관 연결 작업이 끝났어요. 이제 되메우기를 하면 될 것 같아요.” — अर्थ: “पाइप जोड्ने काम सकियो। अब पुनः पुर्ने काम सुरु गर्न सकिन्छ जस्तो छ।”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요. 그리고 반장님, 그동안 비가 많이 안 와서 저쪽은 흙이 딱딱하게 굳어 있어요. 그럼 그곳은 고압 호스로 물을 뿌려서 흙을 부드럽게 만듭시다.", "options": ["그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요.", "콘크리트 펌프 트럭", "여기 보니까 울타리망 밑으로 들어온 것 같아요.", "그런데 복숭아를 손으로 따요?"], "answer": "그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요.", "exp": "पाठमा भएको वाक्य नै सही हो: “그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요.” — अर्थ: “त्यस्तै गरौँ। त्यसपछि सक्सन होसले थिग्रिएको पदार्थ चुस्नु राम्रो हुन्छ।”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요.\n__________", "options": ["반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요?", "네, 다시 확인했어요.", "그럼 그곳은 고압 호스로 물을 뿌려서 흙을 부드럽게 만듭시다.", "그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요."], "answer": "반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요?", "exp": "प्रश्न: “좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요.” (राम्रो। त्यसो भए एक्स्काभेटरले पुनः पुर्ने काम केही अगाडि बढेपछि दाब्ने काम सुरु गर्नुहोस्।) — सही जवाफ: “반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요?” (टोली प्रमुखज्यू, जलमार्ग साँघुरो भएकाले ह्यान्ड र्‍यामरले दाब्नुपर्छ, होइन?)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "누수가 발생하지 않도록 잘 연결했지요?\n__________", "options": ["네, 그렇게 하죠. 다지기 작업 전에 돌부터 먼저 제거하고요. 안 그러면 다칠 수 있어요.", "네, 다시 확인했어요.", "그리고 반장님, 그동안 비가 많이 안 와서 저쪽은 흙이 딱딱하게 굳어 있어요.", "그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요."], "answer": "네, 다시 확인했어요.", "exp": "प्रश्न: “누수가 발생하지 않도록 잘 연결했지요?” (चुहिन नदिन राम्ररी जोड्नुभयो?) — सही जवाफ: “네, 다시 확인했어요.” (हो। फेरि जाँच गरेँ।)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "모든 시험장은 금연 __________이오니 흡연을 삼가시기 바랍니다.", "options": ["공사장", "제자리", "구역", "수확하다"], "answer": "구역", "exp": "पूरा वाक्य: “모든 시험장은 금연 구역이오니 흡연을 삼가시기 바랍니다.” — ‘구역’ भनेको ‘क्षेत्र’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "__________ 연락이 없어서 궁금했어요.", "options": ["파종 상자/육모 상자", "시멘트", "양", "그동안"], "answer": "그동안", "exp": "पूरा वाक्य: “그동안 연락이 없어서 궁금했어요.” — ‘그동안’ भनेको ‘यसबीचमा’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "여기가 오늘 준설 작업을 할 곳이에요? 네. 하천에 토사가 많이 쌓여서 물이 잘 흐르지 못하네요. 시간이 많이 걸리겠어요. 어서 물부터 뺍시다. 반장님, 수풀 때문에 작업하기 힘들 것 같아요. 물을 빼기 전에 굴착기로 수풀을 먼저 제거해야겠어요.", "options": ["그런데 복숭아를 손으로 따요?", "소독이요? 지난주에 소독을 했는데요.", "여기가 오늘 준설 작업을 할 곳이에요?", "아, 아직 안 들고 왔습니다. 지금 바로 가지러 가겠습니다."], "answer": "여기가 오늘 준설 작업을 할 곳이에요?", "exp": "पाठमा भएको वाक्य नै सही हो: “여기가 오늘 준설 작업을 할 곳이에요?” — अर्थ: “आज ड्रेजिङ काम गर्ने ठाउँ यही हो?”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요. 반장님, 수로가 좁아서 핸드 램머로 다져야겠는데요? 네, 그렇게 하죠. 다지기 작업 전에 돌부터 먼저 제거하고요. 안 그러면 다칠 수 있어요.", "options": ["오늘은 거푸집을 설치해야 할 텐데 웨지핀하고 플랫타이는 가져왔죠?", "그러나 빌트인 가구는 설치와 철거에 비용이 많이 들고, 디자인 트렌드가 바뀌거나 더 이상 필요하지 않아도 쉽게 교체하거나 철거하기 어렵다는 단점이 있습니다.", "이처럼 한국에서는 육류가 많이 소비되고 있지만, 최근 들어서는 건강과 환경 문제에 대한 관심이 증가하면서 채식주의자나 육류 소비를 줄이는 사람들이 늘고 있습니다. 이에 따라 식물성 고기나 비건 제품에 대한 수요도 증가하고 있습니다.", "좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요."], "answer": "좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요.", "exp": "पाठमा भएको वाक्य नै सही हो: “좋아요. 그럼 굴착기로 되메우기가 어느 정도 진행되면 다지기 작업을 시작해 주세요.” — अर्थ: “राम्रो। त्यसो भए एक्स्काभेटरले पुनः पुर्ने काम केही अगाडि बढेपछि दाब्ने काम सुरु गर्नुहोस्।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "토목은 도로, 철도, 공항, 교량, 댐 등 사회 기반 시설을 건설하는 공사를 말하는데 한국은 우수한 기술력을 바탕으로 국내외의 다양한 대규모 토목 공사를 수행해 오고 있습니다. 사막을 녹지로 만들기 위한 20세기 최대 규모의 토목 공사로 ‘사막의 녹색혁명’이라 불리는 리비아의 대수로 공사도 한국의 기술력으로 진행되었습니다. 한국에서도 한국의 지도를 바꿀 정도의 대규모 토목 공사가 여러 차례 이루어졌습니다. 먼저 세계로 통하는 한국의 관문인 ‘인천국제공항’은 대규모 토목 공사로 이루어진 결과물입니다. 인천국제공항은 인천 앞바다에 있던 몇 개의 섬을 간척하여 건설한 동북아시아의 허브 공항입니다. 인천국제공항을 송도국제도시와 연결하는 ‘인천대교’는 수상 교량의 길이가 21.38km나 되는 한국에서 가장 긴 다리입니다. 2009년에 개통된 인천대교는 왕복 6차로로 주탑의 높이가 무려 238.5m에 이르는 한국에서 가장 거대한 사장교입니다. 2010년에 개통된 거가대교는 부산과 거제를 연결하는 다리입니다. 사장교와 육상터널, 해저침매터널(Submarine immersed tunnel)로 이루어진 총 길이 8.2km의 세계에서 가장 긴 해상 다리 중 하나입니다. 거가대교는 부산과 거제를 연결하는 중요한 교통로로 사용되고 있을 뿐만 아니라 인근 지역 간의 교류를 촉진하는 데도 크게 기여하고 있습니다.", "options": ["오늘은 거푸집을 설치해야 할 텐데 웨지핀하고 플랫타이는 가져왔죠?", "토목은 도로, 철도, 공항, 교량, 댐 등 사회 기반 시설을 건설하는 공사를 말하는데 한국은 우수한 기술력을 바탕으로 국내외의 다양한 대규모 토목 공사를 수행해 오고 있습니다. 사막을 녹지로 만들기 위한 20세기 최대 규모의 토목 공사로 ‘사막의 녹색혁명’이라 불리는 리비아의 대수로 공사도 한국의 기술력으로 진행되었습니다.", "스마트팜은 농작물의 성장 환경을 관리하기 위하여 센서와 네트워크 기술을 활용하고, 성장 조건을 최적화하기 위하여 빅데이터와 인공지능 기술을 활용합니다. 이와 같은 스마트팜 기술은 농작물의 수확량과 품질을 향상시키고 자원을 효율적으로 관리할 수 있도록 해 줍니다.", "소독이요? 지난주에 소독을 했는데요."], "answer": "토목은 도로, 철도, 공항, 교량, 댐 등 사회 기반 시설을 건설하는 공사를 말하는데 한국은 우수한 기술력을 바탕으로 국내외의 다양한 대규모 토목 공사를 수행해 오고 있습니다. 사막을 녹지로 만들기 위한 20세기 최대 규모의 토목 공사로 ‘사막의 녹색혁명’이라 불리는 리비아의 대수로 공사도 한국의 기술력으로 진행되었습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “토목은 도로, 철도, 공항, 교량, 댐 등 사회 기반 시설을 건설하는 공사를 말하는데 한국은 우수한 기술력을 바탕으로 국내외의 다양한 대규모 토목 공사를 수행해 오고 있습니다. 사막을 녹지로 만들기 위한 20세기 최대 규모의 토목 공사로 ‘사막의 녹색혁명’이라 불리는 리비아의 대수로 공사도 한국의 기술력으로 진행되었습니다.” — अर्थ: “सिभिल इन्जिनियरिङ भनेको सडक, रेलमार्ग, विमानस्थल, पुल र बाँधजस्ता पूर्वाधार निर्माण हो। कोरियाले उत्कृष्ट प्राविधिक क्षमताका साथ स्वदेश र विदेशमा विभिन्न ठूला सिभिल इन्जिनियरिङ परियोजना सञ्चालन गरेको छ। एउटा उल्लेखनीय उदाहरण लिबियाको विशाल सिभिल इन्जिनियरिङ परियोजना “मरुभूमिमा हरित क्रान्ति” हो, जसको उद्देश्य मरुभूमि क्षेत्रलाई हरियाली ठाउँमा बदल्नु थियो। २०औँ शताब्दीको आफ्नो किसिमको सबैभन्दा ठूलो यो परियोजना कोरियाली प्रविधि प्रयोग गरेर सञ्चालन गरिएको थियो।”"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "그렇게 하죠. 그다음에 흡입 __________로 토사를 빨아들이는 게 좋겠어요.", "options": ["사라지다", "논", "호스", "다지다"], "answer": "호스", "exp": "पूरा वाक्य: “그렇게 하죠. 그다음에 흡입 호스로 토사를 빨아들이는 게 좋겠어요.” — अर्थ: “त्यस्तै गरौँ। त्यसपछि सक्सन होसले थिग्रिएको पदार्थ चुस्नु राम्रो हुन्छ।”। ‘호스’ भनेको ‘होस’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "그리고 반장님, __________ 비가 많이 안 와서 저쪽은 흙이 딱딱하게 굳어 있어요.", "options": ["그동안", "배", "참외", "제자리"], "answer": "그동안", "exp": "पूरा वाक्य: “그리고 반장님, 그동안 비가 많이 안 와서 저쪽은 흙이 딱딱하게 굳어 있어요.” — अर्थ: “अनि टोली प्रमुखज्यू, आजभोलि धेरै पानी परेको छैन, त्यसैले उता माटो कडा छ।”। ‘그동안’ भनेको ‘यसबीचमा’ हो।"}];
+const KEY='eps-reading-ch44';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

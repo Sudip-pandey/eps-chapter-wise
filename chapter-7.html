@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 7 — 계절과 날씨</title>
+<title>Chapter-7-계절과 날씨</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 7 — 계절과 날씨</h1><div class="sub">ऋतु र मौसम • 총 22문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-7-계절과 날씨</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "지난 밤에 술을 __________ 마셨더니 속이 거북했다.", "options": ["집", "많이", "남편", "할머니"], "answer": "많이", "exp": "पूरा वाक्य: “지난 밤에 술을 많이 마셨더니 속이 거북했다.” — ‘많이’ भनेको ‘धेरै’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "자야 씨는 무슨 __________을 좋아해요?", "options": ["딸", "계절", "많이", "영어"], "answer": "계절", "exp": "पूरा वाक्य: “자야 씨는 무슨 계절을 좋아해요?” — अर्थ: “जया, तपाईंलाई कुन ऋतु मन पर्छ?”। ‘계절’ भनेको ‘ऋतुहरू’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "그게 좋겠어요. 점심부터 먹고 일할까요? 네, 그게 좋겠어요.", "options": ["네, 반장님도 맛있게 드세요.", "키오스크를 이용하면 메뉴를 자세히 볼 수 있고, 주문을 빠르게 할 수 있습니다. 키오스크 덕분에 사람들이 간편하게 음식을 주문할 수 있게 되었습니다.", "어떤 사람들은 출근 전이나 퇴근 후에 자신의 건강을 위해 운동을 하거나, 자기 계발을 위해 외국어 학원에 다니기도 합니다.", "그게 좋겠어요."], "answer": "그게 좋겠어요.", "exp": "पाठमा भएको वाक्य नै सही हो: “그게 좋겠어요.” — अर्थ: “राम्रो छ।”"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["저는 아침을 좋아해요.", "저는 매점을 좋아해요.", "저는 여름을 좋아해요.", "저는 형제을 좋아해요."], "answer": "저는 여름을 좋아해요.", "exp": "सही वाक्य: “저는 여름을 좋아해요.” — अर्थ: “मलाई गर्मी याम मन पर्छ।”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "계절", "options": ["점심", "어렵다", "눈이 오다", "시절"], "answer": "시절", "exp": "‘계절’ (ऋतुहरू) सँग सम्बन्धित शब्द ‘시절’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "저는 __________을 좋아해요.", "options": ["여름", "몇 시", "오전", "4시 (네 시)"], "answer": "여름", "exp": "पूरा वाक्य: “저는 여름을 좋아해요.” — अर्थ: “मलाई गर्मी याम मन पर्छ।”। ‘여름’ भनेको ‘गर्मी याम’ हो।"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "춥다", "options": ["덥다", "키가 작다", "차갑다", "공원"], "answer": "덥다", "exp": "‘춥다’ (जाडो हुनु) को विपरीतार्थी ‘덥다’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "몽골의 겨울은 어때요?\n__________", "options": ["자야 씨는 무슨 계절을 좋아해요?", "아니요, 비가 안 와요.", "몽골의 겨울은 너무 추워요.", "오늘은 바람이 불어요. 별로 안 더워요."], "answer": "몽골의 겨울은 너무 추워요.", "exp": "प्रश्न: “몽골의 겨울은 어때요?” (मङ्गोलियामा जाडो याम कस्तो हुन्छ?) — सही जवाफ: “몽골의 겨울은 너무 추워요.” (मङ्गोलियामा जाडो याम धेरै जाडो हुन्छ।)"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "덥다", "options": ["요즘", "춥다", "자매", "귀엽다"], "answer": "춥다", "exp": "‘덥다’ (गर्मी हुनु) को विपरीतार्थी ‘춥다’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "비가 많이 와요. 서울에도 비가 와요?\n__________", "options": ["저는 여름을 좋아해요.", "그게 좋겠어요.", "아니요, 비가 안 와요.", "몽골의 겨울은 어때요?"], "answer": "아니요, 비가 안 와요.", "exp": "प्रश्न: “비가 많이 와요. 서울에도 비가 와요?” (धेरै पानी परिरहेको छ। सियोलमा पनि पानी परिरहेको छ?) — सही जवाफ: “아니요, 비가 안 와요.” (होइन, पानी परिरहेको छैन।)"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "정말", "options": ["공원", "사실", "낮", "여동생"], "answer": "사실", "exp": "‘정말’ (साँच्चै) सँग सम्बन्धित शब्द ‘사실’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "그럼 __________ 더워요?", "options": ["할아버지", "많이", "샤워하다", "이를 닦다"], "answer": "많이", "exp": "पूरा वाक्य: “그럼 많이 더워요?” — अर्थ: “त्यसो भए धेरै गर्मी छ?”। ‘많이’ भनेको ‘धेरै’ हो।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "계절", "options": ["많이", "시절", "30분 (삼십 분) = 반", "할머니"], "answer": "시절", "exp": "‘계절’ (ऋतुहरू) को समानार्थी ‘시절’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["그럼 오후 더워요?", "그럼 많이 더워요?", "그럼 예쁘다 더워요?", "그럼 보통 더워요?"], "answer": "그럼 많이 더워요?", "exp": "सही वाक्य: “그럼 많이 더워요?” — अर्थ: “त्यसो भए धेरै गर्मी छ?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "저는 여름을 좋아해요. 몽골의 겨울은 어때요? 몽골의 겨울은 너무 추워요.", "options": ["저는 여름을 좋아해요.", "아버지께서는 경찰관이세요.", "네, 잘 먹겠습니다.", "저는 비빔밥 주세요."], "answer": "저는 여름을 좋아해요.", "exp": "पाठमा भएको वाक्य नै सही हो: “저는 여름을 좋아해요.” — अर्थ: “मलाई गर्मी याम मन पर्छ।”"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "아니요, 비가 안 와요. 그럼 많이 더워요? 오늘은 바람이 불어요. 별로 안 더워요.", "options": ["아니요, 비가 안 와요.", "푸캄 씨는 매일 한국어를 배워요?", "어머니께서는 한국에서 무슨 일을 하세요?", "한 번 더 말씀해 주시겠어요?"], "answer": "아니요, 비가 안 와요.", "exp": "पाठमा भएको वाक्य नै सही हो: “아니요, 비가 안 와요.” — अर्थ: “होइन, पानी परिरहेको छैन।”"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "점심부터 먹고 일할까요?\n__________", "options": ["몽골의 겨울은 너무 추워요.", "자야 씨는 무슨 계절을 좋아해요?", "그게 좋겠어요.", "네, 그게 좋겠어요."], "answer": "네, 그게 좋겠어요.", "exp": "प्रश्न: “점심부터 먹고 일할까요?” (काम गर्नुअघि खाना खाऔँ?) — सही जवाफ: “네, 그게 좋겠어요.” (हुन्छ, राम्रो छ।)"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["몽골의 연세은 어때요?", "몽골의 쉽다은 어때요?", "몽골의 게임하다은 어때요?", "몽골의 겨울은 어때요?"], "answer": "몽골의 겨울은 어때요?", "exp": "सही वाक्य: “몽골의 겨울은 어때요?” — अर्थ: “मङ्गोलियामा जाडो याम कस्तो हुन्छ?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "날씨", "options": ["키가 작다", "기상", "편찮으시다", "자매"], "answer": "기상", "exp": "‘날씨’ (मौसम) सँग सम्बन्धित शब्द ‘기상’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "몽골의 __________은 너무 추워요.", "options": ["몇 시", "요즘", "겨울", "집"], "answer": "겨울", "exp": "पूरा वाक्य: “몽골의 겨울은 너무 추워요.” — अर्थ: “मङ्गोलियामा जाडो याम धेरै जाडो हुन्छ।”। ‘겨울’ भनेको ‘जाडो याम’ हो।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "날씨", "options": ["기상", "편찮으시다", "산책하다", "10시 (열 시)"], "answer": "기상", "exp": "‘날씨’ (मौसम) को समानार्थी ‘기상’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "몽골의 __________은 어때요?", "options": ["어머니(엄마)", "겨울", "얌전하다", "똑똑하다"], "answer": "겨울", "exp": "पूरा वाक्य: “몽골의 겨울은 어때요?” — अर्थ: “मङ्गोलियामा जाडो याम कस्तो हुन्छ?”। ‘겨울’ भनेको ‘जाडो याम’ हो।"}];
-const KEY='eps-quiz-ch7';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "계절", "options": ["시절", "낮", "가을", "피자"], "answer": "시절", "exp": "‘계절’ (ऋतुहरू) सँग सम्बन्धित शब्द ‘시절’ हो।"}, {"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "날씨", "options": ["나(남자)", "흐리다", "기상", "어머니(엄마)"], "answer": "기상", "exp": "‘날씨’ (मौसम) सँग सम्बन्धित शब्द ‘기상’ हो।"}, {"type": "관계있는 단어", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "정말", "options": ["사실", "낮", "말하다", "3시 (세 시)"], "answer": "사실", "exp": "‘정말’ (साँच्चै) सँग सम्बन्धित शब्द ‘사실’ हो।"}, {"type": "반대말", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "차갑다", "options": ["낮", "휴게실", "뜨겁다", "재미있다"], "answer": "뜨겁다", "exp": "‘차갑다’ (चिसो हुनु (वस्तु)) को विपरीतार्थी ‘뜨겁다’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "그럼 __________ 더워요?", "options": ["많이", "먹다", "할머니", "너무"], "answer": "많이", "exp": "पूरा वाक्य: “그럼 많이 더워요?” — अर्थ: “त्यसो भए धेरै गर्मी छ?”। ‘많이’ भनेको ‘धेरै’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "몽골의 __________은 어때요?", "options": ["성함", "겨울", "닦다", "어때요?"], "answer": "겨울", "exp": "पूरा वाक्य: “몽골의 겨울은 어때요?” — अर्थ: “मङ्गोलियामा जाडो याम कस्तो हुन्छ?”। ‘겨울’ भनेको ‘जाडो याम’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "저는 __________을 좋아해요.", "options": ["저녁", "여름", "얌전하다", "가족"], "answer": "여름", "exp": "पूरा वाक्य: “저는 여름을 좋아해요.” — अर्थ: “मलाई गर्मी याम मन पर्छ।”। ‘여름’ भनेको ‘गर्मी याम’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "자야 씨는 무슨 __________을 좋아해요?", "options": ["가족", "어렵다", "말하다", "계절"], "answer": "계절", "exp": "पूरा वाक्य: “자야 씨는 무슨 계절을 좋아해요?” — अर्थ: “जया, तपाईंलाई कुन ऋतु मन पर्छ?”। ‘계절’ भनेको ‘ऋतुहरू’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________ 걱정하지 마십시오.", "options": ["식사하다", "나이", "너무", "말씀하시다"], "answer": "너무", "exp": "पूरा वाक्य: “너무 걱정하지 마십시오.” — ‘너무’ भनेको ‘धेरै’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "그게 좋겠어요. 점심부터 먹고 일할까요? 네, 그게 좋겠어요.", "options": ["아, 이천 원 더 주셔야 돼요.", "그게 좋겠어요.", "그럼 커피 두 잔하고 케이크 주세요.", "퇴근 및 개인 시간"], "answer": "그게 좋겠어요.", "exp": "पाठमा भएको वाक्य नै सही हो: “그게 좋겠어요.” — अर्थ: “राम्रो छ।”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "아니요, 비가 안 와요. 그럼 많이 더워요? 오늘은 바람이 불어요. 별로 안 더워요.", "options": ["아니요, 비가 안 와요.", "퇴근 및 개인 시간", "네, 알겠습니다.", "낱말의 첫음절 이외의 'ㅢ'는 [의] 또는 [이]로 발음한다. 조사 '의'는 [의] 또는 [에]로 발음한다."], "answer": "아니요, 비가 안 와요.", "exp": "पाठमा भएको वाक्य नै सही हो: “아니요, 비가 안 와요.” — अर्थ: “होइन, पानी परिरहेको छैन।”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "비가 많이 와요. 서울에도 비가 와요?\n__________", "options": ["그게 좋겠어요.", "아니요, 비가 안 와요.", "몽골의 겨울은 너무 추워요.", "점심부터 먹고 일할까요?"], "answer": "아니요, 비가 안 와요.", "exp": "प्रश्न: “비가 많이 와요. 서울에도 비가 와요?” (धेरै पानी परिरहेको छ। सियोलमा पनि पानी परिरहेको छ?) — सही जवाफ: “아니요, 비가 안 와요.” (होइन, पानी परिरहेको छैन।)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "점심부터 먹고 일할까요?\n__________", "options": ["몽골의 겨울은 너무 추워요.", "자야 씨는 무슨 계절을 좋아해요?", "네, 그게 좋겠어요.", "저는 여름을 좋아해요."], "answer": "네, 그게 좋겠어요.", "exp": "प्रश्न: “점심부터 먹고 일할까요?” (काम गर्नुअघि खाना खाऔँ?) — सही जवाफ: “네, 그게 좋겠어요.” (हुन्छ, राम्रो छ।)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "이른 봄철은 황사가 오는 __________이다.", "options": ["편찮으시다", "계절", "시원하다", "춥다"], "answer": "계절", "exp": "पूरा वाक्य: “이른 봄철은 황사가 오는 계절이다.” — ‘계절’ भनेको ‘ऋतुहरू’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "남편은 조용한 성격이어서 말이 __________ 없다.", "options": ["게임하다", "겨울", "이를 닦다", "별로"], "answer": "별로", "exp": "पूरा वाक्य: “남편은 조용한 성격이어서 말이 별로 없다.” — ‘별로’ भनेको ‘खासै होइन’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "저는 여름을 좋아해요. 몽골의 겨울은 어때요? 몽골의 겨울은 너무 추워요.", "options": ["저는 여름을 좋아해요.", "네, 알겠습니다.", "한편, 자신보다 나이가 많아도 가족과 같이 아주 가까운 관계라면 반말을 사용하기도 합니다. 딸이나 아들이 부모님께 반말을 하는 것을 쉽게 들을 수 있는 것도 이 때문입니다. 이와 같이 높임말과 반말은 존중의 정도뿐만 아니라 친밀감의 정도를 드러내는 중요한 역할을 합니다.", "저는 비빔밥 주세요."], "answer": "저는 여름을 좋아해요.", "exp": "पाठमा भएको वाक्य नै सही हो: “저는 여름을 좋아해요.” — अर्थ: “मलाई गर्मी याम मन पर्छ।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "‘예, 례’의 ‘ㅖ’는 반드시 이중모음으로 발음한다. 그러나 다른 자음 뒤에 있는 ‘ㅖ’는 [ㅔ]로도 발음할 수 있다. 여보세요? 투이 씨, 하노이는 지금 날씨가 어때요? 비가 많이 와요. 서울에도 비가 와요?", "options": ["‘예, 례’의 ‘ㅖ’는 반드시 이중모음으로 발음한다. 그러나 다른 자음 뒤에 있는 ‘ㅖ’는 [ㅔ]로도 발음할 수 있다.", "퇴근 및 개인 시간", "다라 씨는 생일에 뭐 했어요?", "생일의 경우에도 양력을 기준으로 하는 사람이 있고, 음력을 기준으로 하는 사람이 있습니다. 이렇게 양력과 음력이 함께 쓰이고 있어서 진짜 생일이 아닌 날에 백화점이나 병원 등으로부터 \"고객님, 생일 축하합니다!\"라는 문자를 받는 해프닝이 일어나기도 합니다."], "answer": "‘예, 례’의 ‘ㅖ’는 반드시 이중모음으로 발음한다. 그러나 다른 자음 뒤에 있는 ‘ㅖ’는 [ㅔ]로도 발음할 수 있다.", "exp": "पाठमा भएको वाक्य नै सही हो: “‘예, 례’의 ‘ㅖ’는 반드시 이중모음으로 발음한다. 그러나 다른 자음 뒤에 있는 ‘ㅖ’는 [ㅔ]로도 발음할 수 있다.” — अर्थ: “‘예, 례’ को ‘ㅖ’ द्विस्वर [ye] जस्तै उच्चारण गर्नुपर्छ। अन्य ठाउँमा ‘ㅖ’ लाई [e] जस्तै पनि उच्चारण गर्न सकिन्छ।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "한국은 봄, 여름, 가을, 겨울 사계절이 뚜렷한 나라입니다. 봄(3월~5월)은 따뜻하며, 벚꽃, 영산홍과 같은 아름다운 꽃이 많이 핍니다. 사람들은 봄맞이 꽃구경도 가고 아름다운 봄 경치를 즐깁니다. 여름(6월~8월)에는 덥고 비가 많이 옵니다. 장마가 끝나고 30도가 넘는 무더위가 시작되면 사람들은 아름다운 해변이나 계곡으로 휴가를 떠납니다. 밤에는 열대야로 잠을 설치기도 합니다. 가을(9월~11월)에는 맑고 시원한 날씨가 이어집니다. 형형색색으로 곱게 물든 단풍을 보기 위해 산으로 여행을 떠나는 사람들이 많습니다. 날씨가 좋아 학교 운동회나 축제 등과 같은 중요한 행사가 많이 열립니다.", "options": ["날짜를 묻고 대답할 수 있다.", "생일에 뭐 했어요?", "한국은 봄, 여름, 가을, 겨울 사계절이 뚜렷한 나라입니다. 봄(3월~5월)은 따뜻하며, 벚꽃, 영산홍과 같은 아름다운 꽃이 많이 핍니다. 사람들은 봄맞이 꽃구경도 가고 아름다운 봄 경치를 즐깁니다.", "그럼 커피 두 잔하고 케이크 주세요."], "answer": "한국은 봄, 여름, 가을, 겨울 사계절이 뚜렷한 나라입니다. 봄(3월~5월)은 따뜻하며, 벚꽃, 영산홍과 같은 아름다운 꽃이 많이 핍니다. 사람들은 봄맞이 꽃구경도 가고 아름다운 봄 경치를 즐깁니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “한국은 봄, 여름, 가을, 겨울 사계절이 뚜렷한 나라입니다. 봄(3월~5월)은 따뜻하며, 벚꽃, 영산홍과 같은 아름다운 꽃이 많이 핍니다. 사람들은 봄맞이 꽃구경도 가고 아름다운 봄 경치를 즐깁니다.” — अर्थ: “कोरियामा वसन्त, गर्मी, शरद र जाडो गरी चार स्पष्ट ऋतु छन्। वसन्त (मार्च~मे) न्यानो हुन्छ र चेरी फूल, गुराँसजस्ता सुन्दर फूल फुल्छन्। मानिसहरू वसन्तका फूल र सुन्दर दृश्य हेरेर रमाउँछन्।”"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "지난 밤에 술을 __________ 마셨더니 속이 거북했다.", "options": ["많이", "저녁", "있다", "부지런하다"], "answer": "많이", "exp": "पूरा वाक्य: “지난 밤에 술을 많이 마셨더니 속이 거북했다.” — ‘많이’ भनेको ‘धेरै’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "지금이 삼월인데 아직도 __________처럼 춥기만 하다.", "options": ["똑똑하다", "별로", "겨울", "머리가 길다"], "answer": "겨울", "exp": "पूरा वाक्य: “지금이 삼월인데 아직도 겨울처럼 춥기만 하다.” — ‘겨울’ भनेको ‘जाडो याम’ हो।"}];
+const KEY='eps-reading-ch7';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>

@@ -1,70 +1,100 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 8 — 가족과 친구</title>
+<title>Chapter-8-가족과 친구</title>
 <style>
-body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0;padding:16px}
-.wrap{max-width:820px;margin:0 auto}
-h1{color:#312e81;font-size:22px} .sub{color:#475569;margin-bottom:16px}
-.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
-.tag{display:inline-block;background:#312e81;color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;margin-bottom:6px}
-.qt{font-weight:700;margin:4px 0 10px;font-size:17px}
-.passage{border:2px solid #374151;border-radius:10px;padding:14px;margin:10px 0;text-align:center;font-size:18px;font-weight:600;white-space:pre-line;background:#fafafa}
-label{display:block;padding:9px 12px;border:1px solid #e5e7eb;border-radius:8px;margin:6px 0;cursor:pointer;font-size:16px}
+body{font-family:'Noto Sans CJK KR','Noto Sans Devanagari',sans-serif;background:#f3f4f6;color:#111827;margin:0}
+header{background:#312e81;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0}
+header b{font-size:17px} .stat{font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.q{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:18px}
+.qt{font-weight:700;font-size:18px;margin-bottom:12px}
+.passage{border:2px solid #374151;border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:19px;font-weight:600;white-space:pre-line;background:#fafafa}
+label{display:block;padding:11px 14px;border:1px solid #e5e7eb;border-radius:8px;margin:8px 0;cursor:pointer;font-size:17px}
+label.sel{border-color:#312e81;background:#eef2ff}
 label.correct{background:#dcfce7;border-color:#16a34a}
 label.wrong{background:#fee2e2;border-color:#dc2626}
-.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:10px 12px;margin-top:10px;font-family:'Noto Sans Devanagari',sans-serif}
-button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:14px 28px;font-size:17px;cursor:pointer;width:100%;margin:14px 0}
-button.reset{background:#fff;color:#312e81;border:2px solid #312e81}
-#score{font-size:20px;font-weight:800;color:#312e81;text-align:center}
+.exp{display:none;background:#fff7ed;border:1px solid #ea580c;border-radius:8px;padding:12px;margin-top:12px;font-family:'Noto Sans Devanagari',sans-serif}
+nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0}
+button{background:#312e81;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer}
+button.ghost{background:#fff;color:#312e81;border:2px solid #312e81}
+#index{display:none;background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:16px;margin:12px 0}
+#index button{margin:4px;padding:9px 13px}
+#index button.done{background:#16a34a}
+#index button.cur{outline:3px solid #f59e0b}
+#score{font-size:21px;font-weight:800;color:#312e81;text-align:center;margin:14px 0}
 a{color:#312e81}
-</style></head><body><div class="wrap">
-<h1>Chapter 8 — 가족과 친구</h1><div class="sub">परिवार र साथीहरू • 총 20문제 • 답을 고른 뒤 제출하면 해설이 나옵니다. 답은 자동 저장됩니다.</div>
+</style></head><body>
+<header><b>Chapter-8-가족과 친구</b><span class="stat">Attempted (<span id="att">0</span>) · Unattempted (<span id="unatt">20</span>) · ⏱ <span id="timer">25:00</span></span></header>
+<div class="wrap">
+<div id="index"><b>Reading</b><div id="idxbtns"></div>
+<button onclick="submitQuiz()" style="width:100%;margin-top:12px">Submit And Finish Exam</button></div>
 <div id="quiz"></div>
-<button onclick="submitQuiz()">제출하기 (Submit)</button>
+<nav><button class="ghost" onclick="move(-1)">‹ Previous</button>
+<button class="ghost" onclick="toggleIndex()">☰ All Question</button>
+<button onclick="move(1)">Next ›</button></nav>
 <div id="score"></div>
-<button class="reset" onclick="resetQuiz()">다시 풀기 (Reset)</button>
+<button class="ghost" onclick="resetQuiz()" style="width:100%">다시 풀기 (Reset)</button>
 <p><a href="index.html">← 모든 Chapter</a></p>
 </div>
 <script>
-const QS=[{"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?\n__________", "options": ["한 번 더 말씀해 주시겠어요?", "프엉 씨, 어머니께서 한국에 계세요?", "네, 같이 살아요.", "아버지께서는 경찰관이세요."], "answer": "아버지께서는 경찰관이세요.", "exp": "प्रश्न: “아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?” (तपाईंको बुबा धेरै अग्लो र राम्रो देखिनुहुन्छ। उहाँ के गर्नुहुन्छ?) — सही जवाफ: “아버지께서는 경찰관이세요.” (मेरो बुबा प्रहरी हुनुहुन्छ।)"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "‘ㅂ, ㅃ, ㅍ’는 입술에서 공기가 파열되어 발음되는 자음이다. ‘ㅃ’는 공기의 세기가 가장 약한 자음이고, ‘ㅍ’는 공기의 세기가 가장 센 자음이다. ‘ㅂ’는 평음으로 공기의 세기가 두 자음의 중간 정도이다. 가족사진이네요. 이분이 어머니세요? 네, 이분이 어머니시고, 이분이 아버지세요.", "options": ["‘ㅂ, ㅃ, ㅍ’는 입술에서 공기가 파열되어 발음되는 자음이다. ‘ㅃ’는 공기의 세기가 가장 약한 자음이고, ‘ㅍ’는 공기의 세기가 가장 센 자음이다. ‘ㅂ’는 평음으로 공기의 세기가 두 자음의 중간 정도이다.", "저는 김치찌개 주세요.", "칼로 씨, 지금 몇 시입니까?", "마트에서 장을 봤습니다. 그리고 친구를 만났습니다. 유진 씨는 뭘 했습니까?"], "answer": "‘ㅂ, ㅃ, ㅍ’는 입술에서 공기가 파열되어 발음되는 자음이다. ‘ㅃ’는 공기의 세기가 가장 약한 자음이고, ‘ㅍ’는 공기의 세기가 가장 센 자음이다. ‘ㅂ’는 평음으로 공기의 세기가 두 자음의 중간 정도이다.", "exp": "पाठमा भएको वाक्य नै सही हो: “‘ㅂ, ㅃ, ㅍ’는 입술에서 공기가 파열되어 발음되는 자음이다. ‘ㅃ’는 공기의 세기가 가장 약한 자음이고, ‘ㅍ’는 공기의 세기가 가장 센 자음이다. ‘ㅂ’는 평음으로 공기의 세기가 두 자음의 중간 정도이다.” — अर्थ: “‘ㅂ, ㅃ, ㅍ’ दुवै ओठबाट उच्चारण हुने स्पर्श व्यञ्जन हुन्। ‘ㅃ’ सबैभन्दा कम हावासहित, ‘ㅍ’ सबैभन्दा बढी हावासहित र ‘ㅂ’ मध्यम हावासहित उच्चारण हुन्छ।”"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요? 아버지께서는 경찰관이세요. 한 번 더 말씀해 주시겠어요?", "options": ["키오스크를 이용하면 터치스크린을 통해 메뉴를 선택하고 결제까지 한 번에 할 수 있어 매우 편리합니다. 키오스크를 이용하는 방법은 간단합니다. 원하는 메뉴와 개수, 옵션을 선택한 후 결제 버튼을 누르고, 카드나 모바일 결제를 통해 결제하면 됩니다. 주문이 완료되면 영수증이 출력됩니다.", "아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?", "키오스크를 이용하면 메뉴를 자세히 볼 수 있고, 주문을 빠르게 할 수 있습니다. 키오스크 덕분에 사람들이 간편하게 음식을 주문할 수 있게 되었습니다.", "저는 공원에서 운동했습니다."], "answer": "아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?", "exp": "पाठमा भएको वाक्य नै सही हो: “아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?” — अर्थ: “तपाईंको बुबा धेरै अग्लो र राम्रो देखिनुहुन्छ। उहाँ के गर्नुहुन्छ?”"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "이름", "options": ["접시", "라면", "명", "다섯"], "answer": "명", "exp": "‘이름’ (नाम) सँग सम्बन्धित शब्द ‘명’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________을 엽니다.", "options": ["겨울", "셋", "병", "창문"], "answer": "창문", "exp": "पूरा वाक्य: “창문을 엽니다.” — ‘창문’ भनेको ‘झ्याल’ हो।"}, {"type": "글 읽기", "q": "다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "네, 같이 살아요. 어머니께서는 한국에서 무슨 일을 하세요? 베트남 식당에서 일하세요. 어머니께서 요리를 잘하세요.", "options": ["몽골의 겨울은 어때요?", "몇 시에 집에 갑니까?", "키오스크를 이용하면 터치스크린을 통해 메뉴를 선택하고 결제까지 한 번에 할 수 있어 매우 편리합니다. 키오스크를 이용하는 방법은 간단합니다. 원하는 메뉴와 개수, 옵션을 선택한 후 결제 버튼을 누르고, 카드나 모바일 결제를 통해 결제하면 됩니다. 주문이 완료되면 영수증이 출력됩니다.", "네, 같이 살아요."], "answer": "네, 같이 살아요.", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 같이 살아요.” — अर्थ: “हो, उहाँ मसँगै बस्नुहुन्छ।”"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "저는 __________에 갑니다.", "options": ["남편", "집", "착하다", "누나/언니"], "answer": "집", "exp": "पूरा वाक्य: “저는 집에 갑니다.” — ‘집’ भनेको ‘घर’ हो।"}, {"type": "맞는 문장", "q": "다음 중 맞는 문장을 고르십시오.", "passage": null, "options": ["비가 그치다사진이네요. 이분이 어머니세요?", "할아버지사진이네요. 이분이 어머니세요?", "가족사진이네요. 이분이 어머니세요?", "공기사진이네요. 이분이 어머니세요?"], "answer": "가족사진이네요. 이분이 어머니세요?", "exp": "सही वाक्य: “가족사진이네요. 이분이 어머니세요?” — अर्थ: “अहो, परिवारको फोटो। यो तपाईंकी आमा हो?”। अरू वाक्यमा शब्द नमिलेकाले अर्थ बिग्रिएको छ।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "딸", "options": ["계시다", "여아", "가을", "나이"], "answer": "여아", "exp": "‘딸’ (छोरी) सँग सम्बन्धित शब्द ‘여아’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________가 몇 살입니까?", "options": ["시원하다", "재미있다", "나이", "좀"], "answer": "나이", "exp": "पूरा वाक्य: “나이가 몇 살입니까?” — ‘나이’ भनेको ‘उमेर’ हो।"}, {"type": "관계있는 단어", "q": "다음 단어와 관계있는 것은 무엇입니까?", "passage": "아내", "options": ["먹다", "계시다", "돈가스", "처"], "answer": "처", "exp": "‘아내’ (श्रीमती) सँग सम्बन्धित शब्द ‘처’ हो।"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "남편", "options": ["어렵다", "아내", "영어", "별로"], "answer": "아내", "exp": "‘남편’ (श्रीमान्) को विपरीतार्थी ‘아내’ हो।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "딸", "options": ["여아", "권", "아들", "잔"], "answer": "여아", "exp": "‘딸’ (छोरी) को समानार्थी ‘여아’ हो।"}, {"type": "비슷한 말", "q": "다음 단어와 의미가 비슷한 것은 무엇입니까?", "passage": "연세", "options": ["맛없다", "나이", "부모님", "치킨"], "answer": "나이", "exp": "‘연세’ (उमेर (आदरार्थी)) को समानार्थी ‘나이’ हो।"}, {"type": "반대말", "q": "다음 단어와 의미가 반대인 것은 무엇입니까?", "passage": "아내", "options": ["남편", "하나", "닦다", "맑다"], "answer": "남편", "exp": "‘아내’ (श्रीमती) को विपरीतार्थी ‘남편’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________사진이네요. 이분이 어머니세요?", "options": ["가족", "숫자", "자매", "마리"], "answer": "가족", "exp": "पूरा वाक्य: “가족사진이네요. 이분이 어머니세요?” — अर्थ: “अहो, परिवारको फोटो। यो तपाईंकी आमा हो?”। ‘가족’ भनेको ‘परिवार’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "__________이 한국에 있습니다.", "options": ["할머니", "아홉", "그릇", "가족"], "answer": "가족", "exp": "पूरा वाक्य: “가족이 한국에 있습니다.” — ‘가족’ भनेको ‘परिवार’ हो।"}, {"type": "빈칸", "q": "빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "나는 __________이 하나 있다.", "options": ["여동생", "키가 크다", "나이", "얌전하다"], "answer": "여동생", "exp": "पूरा वाक्य: “나는 여동생이 하나 있다.” — ‘여동생’ भनेको ‘बहिनी’ हो।"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "한 번 더 말씀해 주시겠어요?\n__________", "options": ["프엉 씨, 어머니께서 한국에 계세요?", "베트남 식당에서 일하세요. 어머니께서 요리를 잘하세요.", "죄송하지만 한 번 더 말씀해 주시겠어요? 제가 잘 못 들었어요.", "네, 같이 살아요."], "answer": "죄송하지만 한 번 더 말씀해 주시겠어요? 제가 잘 못 들었어요.", "exp": "प्रश्न: “한 번 더 말씀해 주시겠어요?” (फेरि भनिदिनुहुन्छ?) — सही जवाफ: “죄송하지만 한 번 더 말씀해 주시겠어요? 제가 잘 못 들었어요.” (माफ गर्नुहोस्, फेरि भनिदिनुहुन्छ? मैले राम्रोसँग सुनिनँ।)"}, {"type": "대화", "q": "다음 대화의 빈칸에 들어갈 가장 알맞은 것을 고르십시오.", "passage": "프엉 씨, 어머니께서 한국에 계세요?\n__________", "options": ["아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?", "한 번 더 말씀해 주시겠어요?", "네, 같이 살아요.", "아버지께서는 경찰관이세요."], "answer": "네, 같이 살아요.", "exp": "प्रश्न: “프엉 씨, 어머니께서 한국에 계세요?” (फुओङ, तपाईंकी आमा कोरियामा हुनुहुन्छ?) — सही जवाफ: “네, 같이 살아요.” (हो, उहाँ मसँगै बस्नुहुन्छ।)"}];
-const KEY='eps-quiz-ch8';
+const QS=[{"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "형제", "options": ["병", "다섯", "음식", "동기"], "answer": "동기", "exp": "‘형제’ (दाजुभाइ) सँग सम्बन्धित शब्द ‘동기’ हो।"}, {"type": "관계있는 단어", "q": "[1~2] 다음 내용과 관계있는 것을 고르십시오.", "passage": "가족", "options": ["식구", "닦다", "쉽다", "형제"], "answer": "식구", "exp": "‘가족’ (परिवार) सँग सम्बन्धित शब्द ‘식구’ हो।"}, {"type": "관계있는 단어", "q": "[3~4] 다음 단어와 관계있는 것은 무엇입니까?", "passage": "아들", "options": ["계시다", "남아", "가을", "나이"], "answer": "남아", "exp": "‘아들’ (छोरा) सँग सम्बन्धित शब्द ‘남아’ हो।"}, {"type": "반대말", "q": "[3~4] 다음 단어의 반대말은 무엇입니까?", "passage": "남편", "options": ["차갑다", "흐리다", "아내", "멋있다"], "answer": "아내", "exp": "‘남편’ (श्रीमान्) को विपरीतार्थी ‘아내’ हो।"}, {"type": "빈칸", "q": "[5] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________을 엽니다.", "options": ["창문", "키가 크다", "분류사", "권"], "answer": "창문", "exp": "पूरा वाक्य: “창문을 엽니다.” — ‘창문’ भनेको ‘झ्याल’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________이 무엇입니까?", "options": ["재미있다", "김치찌개", "숫자", "이름"], "answer": "이름", "exp": "पूरा वाक्य: “이름이 무엇입니까?” — ‘이름’ भनेको ‘नाम’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "저는 __________에 갑니다.", "options": ["여섯", "재미있다", "집", "맛있다"], "answer": "집", "exp": "पूरा वाक्य: “저는 집에 갑니다.” — ‘집’ भनेको ‘घर’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "__________이 한국에 있습니다.", "options": ["접시", "가족", "따뜻하다", "집"], "answer": "가족", "exp": "पूरा वाक्य: “가족이 한국에 있습니다.” — ‘가족’ भनेको ‘परिवार’ हो।"}, {"type": "빈칸", "q": "[6~9] 빈칸에 들어갈 알맞은 것을 고르십시오.", "passage": "나는 __________이 하나 있다.", "options": ["남편", "된장찌개", "여동생", "눈이 오다"], "answer": "여동생", "exp": "पूरा वाक्य: “나는 여동생이 하나 있다.” — ‘여동생’ भनेको ‘बहिनी’ हो।"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 보고 맞는 것을 고르십시오.", "passage": "아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요? 아버지께서는 경찰관이세요. 한 번 더 말씀해 주시겠어요?", "options": ["그럼 많이 더워요?", "아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?", "키오스크를 이용하면 메뉴를 자세히 볼 수 있고, 주문을 빠르게 할 수 있습니다. 키오스크 덕분에 사람들이 간편하게 음식을 주문할 수 있게 되었습니다.", "감사합니다. 종이 가방에 넣어 주세요."], "answer": "아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?", "exp": "पाठमा भएको वाक्य नै सही हो: “아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?” — अर्थ: “तपाईंको बुबा धेरै अग्लो र राम्रो देखिनुहुन्छ। उहाँ के गर्नुहुन्छ?”"}, {"type": "글 읽기", "q": "[10~13] 다음 글을 읽고 맞는 것을 고르십시오.", "passage": "네, 같이 살아요. 어머니께서는 한국에서 무슨 일을 하세요? 베트남 식당에서 일하세요. 어머니께서 요리를 잘하세요.", "options": ["‘ㄱ, ㄲ, ㅋ’는 연구개에서 공기가 파열되어 발음되는 자음이다. ‘ㄲ’는 공기의 세기가 가장 약한 자음이고, ‘ㅋ’는 공기의 세기가 가장 센 자음이다. ‘ㄱ’는 평음으로 공기의 세기가 두 자음의 중간 정도이다.", "그럼 딸기 한 상자하고 오렌지 다섯 개 주세요.", "네, 같이 살아요.", "점심부터 먹고 일할까요?"], "answer": "네, 같이 살아요.", "exp": "पाठमा भएको वाक्य नै सही हो: “네, 같이 살아요.” — अर्थ: “हो, उहाँ मसँगै बस्नुहुन्छ।”"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?\n__________", "options": ["어머니께서는 한국에서 무슨 일을 하세요?", "네, 이분이 어머니시고, 이분이 아버지세요.", "아버지께서는 경찰관이세요.", "프엉 씨, 어머니께서 한국에 계세요?"], "answer": "아버지께서는 경찰관이세요.", "exp": "प्रश्न: “아버지께서 키가 크고 멋있으세요. 아버지께서는 무슨 일을 하세요?” (तपाईंको बुबा धेरै अग्लो र राम्रो देखिनुहुन्छ। उहाँ के गर्नुहुन्छ?) — सही जवाफ: “아버지께서는 경찰관이세요.” (मेरो बुबा प्रहरी हुनुहुन्छ।)"}, {"type": "대화", "q": "[10~13] 다음 질문에 답하십시오.", "passage": "어머니께서는 한국에서 무슨 일을 하세요?\n__________", "options": ["아, 이천 원 더 주셔야 돼요.", "베트남 식당에서 일하세요. 어머니께서 요리를 잘하세요.", "가족사진이네요. 이분이 어머니세요?", "한 번 더 말씀해 주시겠어요?"], "answer": "베트남 식당에서 일하세요. 어머니께서 요리를 잘하세요.", "exp": "प्रश्न: “어머니께서는 한국에서 무슨 일을 하세요?” (तपाईंकी आमा कोरियामा के गर्नुहुन्छ?) — सही जवाफ: “베트남 식당에서 일하세요. 어머니께서 요리를 잘하세요.” (उहाँ भियतनामी रेस्टुरेन्टमा काम गर्नुहुन्छ। उहाँ खाना पकाउन सिपालु हुनुहुन्छ।)"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "__________가 몇 살입니까?", "options": ["재미있다", "나이", "우동", "머리가 짧다"], "answer": "나이", "exp": "पूरा वाक्य: “나이가 몇 살입니까?” — ‘나이’ भनेको ‘उमेर’ हो।"}, {"type": "빈칸", "q": "[14~15] 빈칸에 들어갈 알맞은 표현을 골라 문장을 완성하십시오.", "passage": "오빠와 나는 열 살 터울의 __________ 지간이다.", "options": ["겨울", "셋", "병", "남매"], "answer": "남매", "exp": "पूरा वाक्य: “오빠와 나는 열 살 터울의 남매 지간이다.” — ‘남매’ भनेको ‘दाजुबहिनी’ हो।"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "‘ㅂ, ㅃ, ㅍ’는 입술에서 공기가 파열되어 발음되는 자음이다. ‘ㅃ’는 공기의 세기가 가장 약한 자음이고, ‘ㅍ’는 공기의 세기가 가장 센 자음이다. ‘ㅂ’는 평음으로 공기의 세기가 두 자음의 중간 정도이다. 가족사진이네요. 이분이 어머니세요? 네, 이분이 어머니시고, 이분이 아버지세요.", "options": ["‘ㅂ, ㅃ, ㅍ’는 입술에서 공기가 파열되어 발음되는 자음이다. ‘ㅃ’는 공기의 세기가 가장 약한 자음이고, ‘ㅍ’는 공기의 세기가 가장 센 자음이다. ‘ㅂ’는 평음으로 공기의 세기가 두 자음의 중간 정도이다.", "겨울(12월~2월)은 영하 10도까지 내려갈 정도로 매우 춥고, 강물이 얼기도 합니다. 높은 지대에는 눈이 많이 내려 스키나 스노보드 등 겨울 스포츠를 즐기는 사람들이 많습니다. 3일은 춥고, 4일은 따뜻한 ‘삼한사온’ 현상이 나타나기도 합니다.", "알았어요. 사만 원 주세요.", "아니요, 비가 안 와요."], "answer": "‘ㅂ, ㅃ, ㅍ’는 입술에서 공기가 파열되어 발음되는 자음이다. ‘ㅃ’는 공기의 세기가 가장 약한 자음이고, ‘ㅍ’는 공기의 세기가 가장 센 자음이다. ‘ㅂ’는 평음으로 공기의 세기가 두 자음의 중간 정도이다.", "exp": "पाठमा भएको वाक्य नै सही हो: “‘ㅂ, ㅃ, ㅍ’는 입술에서 공기가 파열되어 발음되는 자음이다. ‘ㅃ’는 공기의 세기가 가장 약한 자음이고, ‘ㅍ’는 공기의 세기가 가장 센 자음이다. ‘ㅂ’는 평음으로 공기의 세기가 두 자음의 중간 정도이다.” — अर्थ: “‘ㅂ, ㅃ, ㅍ’ दुवै ओठबाट उच्चारण हुने स्पर्श व्यञ्जन हुन्। ‘ㅃ’ सबैभन्दा कम हावासहित, ‘ㅍ’ सबैभन्दा बढी हावासहित र ‘ㅂ’ मध्यम हावासहित उच्चारण हुन्छ।”"}, {"type": "글 읽기", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "한국어에는 높임말(존댓말)과 반말이 있습니다. 높임말은 자신보다 나이가 많거나 지위가 높은 사람에게 사용하며, 반말은 나이가 적은 사람에게 사용합니다. 그러나 자신보다 나이가 적어도 처음 만난 사람이나 가깝지 않은 사람에게는 상대를 존중하는 의미로 높임말을 사용하는 것이 좋습니다. 최근에는 직장에서도 자신보다 나이가 어리거나 지위가 낮은 사람에게 높임말을 사용하는 경우가 많습니다. 한국어로 말할 때는 대화 상대방이나 대화 상황에 따라 높임말과 반말을 잘 구별해서 사용해야 합니다. 그렇지 않으면 상대방을 불편하게 할 수 있습니다. 한편, 자신보다 나이가 많아도 가족과 같이 아주 가까운 관계라면 반말을 사용하기도 합니다. 딸이나 아들이 부모님께 반말을 하는 것을 쉽게 들을 수 있는 것도 이 때문입니다. 이와 같이 높임말과 반말은 존중의 정도뿐만 아니라 친밀감의 정도를 드러내는 중요한 역할을 합니다. 프엉 씨, 어머니께서 한국에 계세요?", "options": ["한국어에는 높임말(존댓말)과 반말이 있습니다. 높임말은 자신보다 나이가 많거나 지위가 높은 사람에게 사용하며, 반말은 나이가 적은 사람에게 사용합니다. 그러나 자신보다 나이가 적어도 처음 만난 사람이나 가깝지 않은 사람에게는 상대를 존중하는 의미로 높임말을 사용하는 것이 좋습니다. 최근에는 직장에서도 자신보다 나이가 어리거나 지위가 낮은 사람에게 높임말을 사용하는 경우가 많습니다. 한국어로 말할 때는 대화 상대방이나 대화 상황에 따라 높임말과 반말을 잘 구별해서 사용해야 합니다. 그렇지 않으면 상대방을 불편하게 할 수 있습니다.", "최근에는 외식이 증가하면서 다양한 음식을 제공하는 식당이 많아지고, 편의를 위해 키오스크를 사용하여 음식을 주문하는 가게가 늘어나고 있습니다.", "몇 시에 집에 갑니까?", "이건 한국말로 뭐예요?"], "answer": "한국어에는 높임말(존댓말)과 반말이 있습니다. 높임말은 자신보다 나이가 많거나 지위가 높은 사람에게 사용하며, 반말은 나이가 적은 사람에게 사용합니다. 그러나 자신보다 나이가 적어도 처음 만난 사람이나 가깝지 않은 사람에게는 상대를 존중하는 의미로 높임말을 사용하는 것이 좋습니다. 최근에는 직장에서도 자신보다 나이가 어리거나 지위가 낮은 사람에게 높임말을 사용하는 경우가 많습니다. 한국어로 말할 때는 대화 상대방이나 대화 상황에 따라 높임말과 반말을 잘 구별해서 사용해야 합니다. 그렇지 않으면 상대방을 불편하게 할 수 있습니다.", "exp": "पाठमा भएको वाक्य नै सही हो: “한국어에는 높임말(존댓말)과 반말이 있습니다. 높임말은 자신보다 나이가 많거나 지위가 높은 사람에게 사용하며, 반말은 나이가 적은 사람에게 사용합니다. 그러나 자신보다 나이가 적어도 처음 만난 사람이나 가깝지 않은 사람에게는 상대를 존중하는 의미로 높임말을 사용하는 것이 좋습니다. 최근에는 직장에서도 자신보다 나이가 어리거나 지위가 낮은 사람에게 높임말을 사용하는 경우가 많습니다. 한국어로 말할 때는 대화 상대방이나 대화 상황에 따라 높임말과 반말을 잘 구별해서 사용해야 합니다. 그렇지 않으면 상대방을 불편하게 할 수 있습니다.” — अर्थ: “कोरियालीमा आदरार्थी (शिष्ट) भाषा र अनादरार्थी भाषा हुन्छ। आदरार्थी भाषा आफूभन्दा जेठा वा उच्च पदका व्यक्तिका लागि प्रयोग हुन्छ। अनादरार्थी भाषा आफूभन्दा कान्छा व्यक्तिका लागि प्रयोग हुन्छ। तर कान्छो भए पनि पहिलो पटक भेटेको वा नजिकको सम्बन्ध नभए आदर देखाउन आदरार्थी भाषा प्रयोग गर्नु राम्रो हुन्छ। आजकल कार्यस्थलमा कान्छा वा तल्लो पदका सहकर्मीसँग पनि आदरार्थी भाषा प्रयोग गर्ने चलन छ। कोरियाली बोल्दा कुराकानी गर्ने व्यक्ति र अवस्था अनुसार आदरार्थी वा अनादरार्थी भाषा राम्रोसँग छान्नु महत्त्वपूर्ण हुन्छ, नत्र अर्को व्यक्तिलाई असजिलो हुन सक्छ।”"}, {"type": "빈칸", "q": "[16~18] 다음 글을 읽고 내용과 같은 것을 고르십시오.", "passage": "우리 __________는 손자인 나를 무척이나 아끼신다.", "options": ["먹다", "계시다", "돈가스", "할아버지"], "answer": "할아버지", "exp": "पूरा वाक्य: “우리 할아버지는 손자인 나를 무척이나 아끼신다.” — ‘할아버지’ भनेको ‘हजुरबुबा’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "__________가 많으신 분들은 건강에 유의해야 합니다.", "options": ["연세", "명", "춥다", "어때요?"], "answer": "연세", "exp": "पूरा वाक्य: “연세가 많으신 분들은 건강에 유의해야 합니다.” — ‘연세’ भनेको ‘उमेर (आदरार्थी)’ हो।"}, {"type": "빈칸", "q": "[19~20] 다음은 무엇에 대한 설명입니까?", "passage": "__________사진이네요. 이분이 어머니세요?", "options": ["주무시다", "눈이 그치다", "키가 크다", "가족"], "answer": "가족", "exp": "पूरा वाक्य: “가족사진이네요. 이분이 어머니세요?” — अर्थ: “अहो, परिवारको फोटो। यो तपाईंकी आमा हो?”। ‘가족’ भनेको ‘परिवार’ हो।"}];
+const KEY='eps-reading-ch8';
+let cur=0, submitted=false, remain=25*60;
 const quiz=document.getElementById('quiz');
-const CIRC=['①','②','③','④'];
-QS.forEach((q,i)=>{
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML='<span class="tag">'+q.type+'</span><div class="qt">'+(i+1)+'. '+q.q+'</div>'+
+const LET=['A','B','C','D'];
+function answers(){return QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});}
+function save(){localStorage.setItem(KEY,JSON.stringify({ans:answers(),submitted:submitted,cur:cur}));}
+function stats(){const a=answers().filter(v=>v>=0).length;document.getElementById('att').textContent=a;document.getElementById('unatt').textContent=QS.length-a;
+  document.querySelectorAll('#idxbtns button').forEach((b,i)=>{b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
+function render(){
+  quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
+    '<div class="qt">'+(i+1)+'. '+q.q+'</div>'+
     (q.passage?'<div class="passage">'+q.passage+'</div>':'')+
-    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+CIRC[j]+' '+o+'</label>').join('')+
-    '<div class="exp" id="e'+i+'"></div>';
-  quiz.appendChild(d);
-});
-function save(submitted){
-  const ans=QS.map((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');return s?+s.value:-1;});
-  localStorage.setItem(KEY,JSON.stringify({ans:ans,submitted:!!submitted}));
+    q.options.map((o,j)=>'<label id="l'+i+'_'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"> '+LET[j]+'. '+o+'</label>').join('')+
+    '<div class="exp" id="e'+i+'"></div></div>').join('');
+  quiz.addEventListener('change',e=>{
+    const i=+e.target.name.slice(1);
+    document.querySelectorAll('#qq'+i+' label').forEach(l=>l.classList.remove('sel'));
+    e.target.closest('label').classList.add('sel');
+    stats();save();
+  });
+  const ib=document.getElementById('idxbtns');
+  ib.innerHTML=QS.map((q,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('');
+  stats();
 }
-quiz.addEventListener('change',()=>save(false));
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));
+  QS.forEach((q,j)=>document.getElementById('qq'+j).style.display=j===cur?'block':'none');
+  document.getElementById('index').style.display='none';stats();save();}
+function move(d){go(cur+d);}
+function toggleIndex(){const el=document.getElementById('index');el.style.display=el.style.display==='block'?'none':'block';stats();}
 function submitQuiz(){
-  let score=0;
+  submitted=true;let score=0;
   QS.forEach((q,i)=>{
     const sel=document.querySelector('input[name=q'+i+']:checked');
     const ai=q.options.indexOf(q.answer);
     document.getElementById('l'+i+'_'+ai).classList.add('correct');
     let ok=false;
-    if(sel){const v=+sel.value; if(v===ai){score++;ok=true;} else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
-    const e=document.getElementById('e'+i);
-    e.style.display='block';
+    if(sel){const v=+sel.value;if(v===ai){score++;ok=true;}else document.getElementById('l'+i+'_'+v).classList.add('wrong');}
+    const e=document.getElementById('e'+i);e.style.display='block';
     e.innerHTML=(ok?'✅ सही! ':'❌ गलत। सही उत्तर: <b>'+q.answer+'</b><br>')+q.exp;
   });
   document.getElementById('score').textContent='점수: '+score+' / '+QS.length;
-  save(true);
+  document.getElementById('index').style.display='none';
+  save();
 }
 function resetQuiz(){localStorage.removeItem(KEY);location.reload();}
+render();
 (function restore(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(!s)return;
-    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');if(r)r.checked=true;}});
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(!s)return;
+    s.ans.forEach((v,i)=>{if(v>=0){const r=document.querySelector('input[name=q'+i+'][value="'+v+'"]');
+      if(r){r.checked=true;r.closest('label').classList.add('sel');}}});
+    cur=s.cur||0;go(cur);
     if(s.submitted)submitQuiz();
   }catch(e){}
 })();
+setInterval(()=>{if(submitted||remain<=0)return;remain--;
+  const m=String(Math.floor(remain/60)).padStart(2,'0'),s=String(remain%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;
+  if(remain===0)submitQuiz();
+},1000);
 </script></body></html>
