@@ -55,7 +55,12 @@ document.getElementById('att').textContent=a;document.getElementById('unatt').te
 document.getElementById('sumSolved').textContent=a;document.getElementById('sumRemain').textContent=QS.length-a;
 document.getElementById('section').textContent=cur<20?'Reading':'Listening';
 document.querySelectorAll('.idx button').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('done',answers()[i]>=0);b.classList.toggle('cur',i===cur);});}
-function speak(t){const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}
+let curAudio=null;
+function speak(t){if(curAudio){curAudio.pause();}
+curAudio=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q='+encodeURIComponent(t));
+curAudio.play().catch(()=>{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;
+const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if(v)u.voice=v;
+speechSynthesis.cancel();speechSynthesis.speak(u);});}
 function render(){
 quiz.innerHTML=QS.map((q,i)=>'<div class="q" id="qq'+i+'" style="display:'+(i===cur?'block':'none')+'">'+
 '<div class="qt">'+(i+1)+'. '+q.q+'<div style="font-size:15px;color:#2563eb;font-weight:600;margin-top:4px">'+(q.qne||'')+'</div></div>'+
